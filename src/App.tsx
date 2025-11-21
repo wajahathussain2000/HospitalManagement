@@ -18,9 +18,34 @@ import DoctorManagementPage from "./pages/Admin/DoctorManagementPage";
 import BillingFinancePage from "./pages/Admin/BillingFinancePage";
 import AnalyticsAIPage from "./pages/Admin/AnalyticsAIPage";
 import SettingsPage from "./pages/Admin/SettingsPage";
+import RoleManagementPage from "./pages/Admin/RoleManagementPage";
 import WardManagementPage from "./pages/Admin/WardManagementPage";
 import EquipmentManagementPage from "./pages/Admin/EquipmentManagementPage";
 import InventoryManagementPage from "./pages/Admin/InventoryManagementPage";
+import EmergencyDashboardPage from "./pages/Emergency/EmergencyDashboardPage";
+import CodeBluePage from "./pages/Emergency/CodeBluePage";
+import ICUManagementPage from "./pages/ICU/ICUManagementPage";
+import MedicationSafetyPage from "./pages/MedicationSafety/MedicationSafetyPage";
+import ClinicalDecisionSupportPage from "./pages/ClinicalDecisionSupport/ClinicalDecisionSupportPage";
+import InfectionControlPage from "./pages/InfectionControl/InfectionControlPage";
+import CompliancePage from "./pages/Compliance/CompliancePage";
+import QualityMetricsPage from "./pages/QualityMetrics/QualityMetricsPage";
+import MessagingPage from "./pages/Messaging/MessagingPage";
+import NotificationCenterPage from "./pages/Notifications/NotificationCenterPage";
+import ORManagementPage from "./pages/OR/ORManagementPage";
+import StaffSchedulingPage from "./pages/StaffScheduling/StaffSchedulingPage";
+import EnhancedPatientPortalPage from "./pages/PatientPortal/EnhancedPatientPortalPage";
+import PatientEducationPage from "./pages/PatientEducation/PatientEducationPage";
+import CarePlansPage from "./pages/CarePlans/CarePlansPage";
+import DischargePlanningPage from "./pages/DischargePlanning/DischargePlanningPage";
+import ChronicDiseasePage from "./pages/ChronicDisease/ChronicDiseasePage";
+import AdvancedInventoryPage from "./pages/Inventory/AdvancedInventoryPage";
+import ProcurementPage from "./pages/Procurement/ProcurementPage";
+import VideoConferencingPage from "./pages/VideoConferencing/VideoConferencingPage";
+import PredictiveAnalyticsPage from "./pages/PredictiveAnalytics/PredictiveAnalyticsPage";
+import AIImageAnalysisPage from "./pages/AIImageAnalysis/AIImageAnalysisPage";
+import StaffTrainingPage from "./pages/StaffTraining/StaffTrainingPage";
+import HL7FHIRPage from "./pages/HL7FHIR/HL7FHIRPage";
 import AppointmentManagementPage from "./pages/Doctor/AppointmentManagementPage";
 import PatientRecordsPage from "./pages/Doctor/PatientRecordsPage";
 import DoctorLoginDemoPage from "./pages/Doctor/DoctorLoginDemoPage";
@@ -41,6 +66,7 @@ import DoctorNotificationsPage from "./pages/Doctor/DoctorNotificationsPage";
 import DoctorProfilePage from "./pages/Doctor/DoctorProfilePage";
 import PharmacyDashboardPage from "./pages/Pharmacy/PharmacyDashboardPage";
 import PharmacyRolesPage from "./pages/Pharmacy/PharmacyRolesPage";
+import CatalogPage from "./pages/Pharmacy/CatalogPage";
 import PrescriptionsPage from "./pages/Pharmacy/PrescriptionsPage";
 import SalesPage from "./pages/Pharmacy/SalesPage";
 import PharmacyInventoryManagementPage from "./pages/Pharmacy/InventoryManagementPage";
@@ -73,6 +99,12 @@ import SecurityAuditPage from "./pages/Lab/SecurityAuditPage";
 import OptionalModulesPage from "./pages/Lab/OptionalModulesPage";
 import GoLiveOperationsPage from "./pages/Lab/GoLiveOperationsPage";
 import LoginCredentialsPage from "./pages/Auth/LoginCredentialsPage";
+import AttendanceManagementPage from "./pages/HR/AttendanceManagementPage";
+import PayrollProcessingPage from "./pages/HR/PayrollProcessingPage";
+import LeaveManagementPage from "./pages/HR/LeaveManagementPage";
+import PerformanceManagementPage from "./pages/HR/PerformanceManagementPage";
+import TrainingCertificationPage from "./pages/HR/TrainingCertificationPage";
+import EmployeeManagementPage from "./pages/HR/EmployeeManagementPage";
 import { TranslationTest } from './components/TranslationTest';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
@@ -133,6 +165,11 @@ function AppRoutes() {
           <SettingsPage />
         </ProtectedRoute>
       } />
+      <Route path="/admin/roles" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+          <RoleManagementPage />
+        </ProtectedRoute>
+      } />
       <Route path="/admin/wards" element={
         <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
           <WardManagementPage />
@@ -146,6 +183,127 @@ function AppRoutes() {
       <Route path="/admin/inventory" element={
         <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
           <InventoryManagementPage />
+        </ProtectedRoute>
+      } />
+      {/* Emergency Routes */}
+      <Route path="/emergency/dashboard" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.NURSE]}>
+          <EmergencyDashboardPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/emergency/code-blue" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.NURSE]}>
+          <CodeBluePage />
+        </ProtectedRoute>
+      } />
+      <Route path="/icu/management" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.NURSE]}>
+          <ICUManagementPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/medication/safety" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.NURSE, UserRole.PHARMACIST]}>
+          <MedicationSafetyPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/clinical/decision-support" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR]}>
+          <ClinicalDecisionSupportPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/infection/control" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.NURSE]}>
+          <InfectionControlPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/compliance" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+          <CompliancePage />
+        </ProtectedRoute>
+      } />
+      <Route path="/quality/metrics" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+          <QualityMetricsPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/messaging" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.NURSE]}>
+          <MessagingPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/notifications" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.NURSE]}>
+          <NotificationCenterPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/or/management" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR]}>
+          <ORManagementPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/staff/scheduling" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.HR_MANAGER]}>
+          <StaffSchedulingPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/patient/portal" element={
+        <ProtectedRoute allowedRoles={[UserRole.PATIENT]}>
+          <EnhancedPatientPortalPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/patient/education" element={
+        <ProtectedRoute allowedRoles={[UserRole.PATIENT, UserRole.DOCTOR, UserRole.NURSE]}>
+          <PatientEducationPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/care/plans" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.NURSE]}>
+          <CarePlansPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/discharge/planning" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.NURSE]}>
+          <DischargePlanningPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/chronic/disease" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR]}>
+          <ChronicDiseasePage />
+        </ProtectedRoute>
+      } />
+      <Route path="/inventory/advanced" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+          <AdvancedInventoryPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/procurement" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+          <ProcurementPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/video/conferencing" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.PATIENT]}>
+          <VideoConferencingPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/analytics/predictive" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+          <PredictiveAnalyticsPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/ai/image-analysis" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.RADIOLOGIST]}>
+          <AIImageAnalysisPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/staff/training" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.HR_MANAGER]}>
+          <StaffTrainingPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/integration/hl7-fhir" element={
+        <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+          <HL7FHIRPage />
         </ProtectedRoute>
       } />
       
@@ -243,6 +401,11 @@ function AppRoutes() {
     <Route path="/pharmacy/dashboard" element={
       <ProtectedRoute allowedRoles={[UserRole.PHARMACIST, UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
         <PharmacyDashboardPage />
+      </ProtectedRoute>
+    } />
+    <Route path="/pharmacy/catalog" element={
+      <ProtectedRoute allowedRoles={[UserRole.PHARMACIST, UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+        <CatalogPage />
       </ProtectedRoute>
     } />
     <Route path="/pharmacy/roles" element={
@@ -420,6 +583,38 @@ function AppRoutes() {
     <Route path="/lab/go-live" element={
       <ProtectedRoute allowedRoles={[UserRole.LAB_TECHNICIAN, UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
         <GoLiveOperationsPage />
+      </ProtectedRoute>
+    } />
+    
+    {/* HR Routes */}
+    <Route path="/hr/employees" element={
+      <ProtectedRoute allowedRoles={[UserRole.HR_MANAGER, UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+        <EmployeeManagementPage />
+      </ProtectedRoute>
+    } />
+    <Route path="/hr/attendance" element={
+      <ProtectedRoute allowedRoles={[UserRole.HR_MANAGER, UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+        <AttendanceManagementPage />
+      </ProtectedRoute>
+    } />
+    <Route path="/hr/payroll" element={
+      <ProtectedRoute allowedRoles={[UserRole.HR_MANAGER, UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+        <PayrollProcessingPage />
+      </ProtectedRoute>
+    } />
+    <Route path="/hr/leaves" element={
+      <ProtectedRoute allowedRoles={[UserRole.HR_MANAGER, UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+        <LeaveManagementPage />
+      </ProtectedRoute>
+    } />
+    <Route path="/hr/performance" element={
+      <ProtectedRoute allowedRoles={[UserRole.HR_MANAGER, UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+        <PerformanceManagementPage />
+      </ProtectedRoute>
+    } />
+    <Route path="/hr/training" element={
+      <ProtectedRoute allowedRoles={[UserRole.HR_MANAGER, UserRole.ADMIN, UserRole.SUPER_ADMIN]}>
+        <TrainingCertificationPage />
       </ProtectedRoute>
     } />
     

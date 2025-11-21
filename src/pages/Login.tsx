@@ -140,6 +140,25 @@ export default function Login() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    
+    // Frontend validation
+    if (!loginData.email || !loginData.password) {
+      setError('Please enter both email and password');
+      return;
+    }
+    
+    // Basic email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(loginData.email)) {
+      setError('Please enter a valid email address');
+      return;
+    }
+    
+    if (loginData.password.length < 6) {
+      setError('Password must be at least 6 characters');
+      return;
+    }
+    
     setIsLoading(true);
 
     try {
@@ -151,7 +170,7 @@ export default function Login() {
         });
         navigate('/dashboard');
       } else {
-        setError('Invalid email or password');
+        setError('Invalid email or password. Please check your credentials and try again.');
       }
     } catch (err) {
       setError('Login failed. Please try again.');
@@ -213,16 +232,64 @@ export default function Login() {
     }
   };
 
-  const fillCredentials = (credential: typeof loginCredentials[0]) => {
+  const fillCredentials = async (credential: typeof loginCredentials[0]) => {
+    // Trim whitespace from credentials to prevent issues
+    const trimmedEmail = credential.email.trim();
+    const trimmedPassword = credential.password.trim();
+    
+    // Set form data for display
     setLoginData({
-      email: credential.email,
-      password: credential.password
+      email: trimmedEmail,
+      password: trimmedPassword
     });
     setError('');
-    toast({
-      title: t('auth.credentialsFilled'),
-      description: `${t('auth.loggedInAs')} ${credential.role}`,
-    });
+    
+    // Auto-submit after filling credentials
+    setIsLoading(true);
+    
+    try {
+      console.log('Login - Attempting login with:', trimmedEmail);
+      console.log('Login - Password:', JSON.stringify(trimmedPassword), 'Length:', trimmedPassword.length);
+      console.log('Login - Credential object:', { email: trimmedEmail, password: trimmedPassword });
+      
+      const success = await login({
+        email: trimmedEmail,
+        password: trimmedPassword
+      });
+      
+      console.log('Login - Result:', success);
+      
+      if (success) {
+        toast({
+          title: "Login Successful",
+          description: `Welcome, ${credential.role}!`,
+        });
+        // Small delay to show success message before navigation
+        setTimeout(() => {
+          navigate('/dashboard');
+        }, 100);
+      } else {
+        const errorMsg = `Failed to login as ${credential.role}. Email: ${credential.email}`;
+        setError(errorMsg);
+        toast({
+          title: "Login Failed",
+          description: `Invalid credentials for ${credential.role}. Please check and try again.`,
+          variant: "destructive",
+        });
+        console.error('Login - Failed for:', credential.email);
+      }
+    } catch (err) {
+      const errorMsg = err instanceof Error ? err.message : 'An unexpected error occurred during login.';
+      setError(errorMsg);
+      toast({
+        title: "Login Error",
+        description: errorMsg,
+        variant: "destructive",
+      });
+      console.error('Login - Exception:', err);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const copyCredential = async (credential: typeof loginCredentials[0]) => {

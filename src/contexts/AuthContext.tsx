@@ -3,13 +3,38 @@ import { LoginCredentials, RegisterCredentials } from '@/types/auth';
 import { User, UserRole } from '@/entities';
 import { Doctor, DoctorSpecialization, DoctorSession } from '@/entities/Doctor';
 
+// User type for auth context (compatible with localStorage)
+// Allow custom roles by extending the role type to accept strings
+type AuthUser = Omit<User, 'createdAt' | 'updatedAt' | 'password' | 'role'> & {
+  createdAt: string;
+  role: UserRole | string; // Allow custom role codes
+};
+
+interface NewUserData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  role: UserRole | string; // Allow custom role codes
+  department?: string;
+  specialization?: DoctorSpecialization;
+}
+
+interface CreatedUser {
+  id: string;
+  email: string;
+  password: string;
+  user: AuthUser;
+}
+
 interface AuthContextType {
-  user: User | null;
+  user: AuthUser | null;
   doctor: Doctor | null;
   doctorSession: DoctorSession | null;
   isLoading: boolean;
   login: (credentials: LoginCredentials) => Promise<boolean>;
   register: (credentials: RegisterCredentials) => Promise<boolean>;
+  addUser: (userData: NewUserData) => Promise<CreatedUser | null>;
   logout: () => void;
   isDoctor: boolean;
   isAdmin: boolean;
@@ -299,7 +324,7 @@ const doctorPermissions: Record<DoctorSpecialization, string[]> = {
 };
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(null);
   const [doctor, setDoctor] = useState<Doctor | null>(null);
   const [doctorSession, setDoctorSession] = useState<DoctorSession | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -311,13 +336,40 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const savedSession = localStorage.getItem('doctorSession');
 
     if (savedUser) {
-      setUser(JSON.parse(savedUser));
+      try {
+        const parsedUser = JSON.parse(savedUser);
+        // Ensure role is properly typed
+        if (parsedUser.role && Object.values(UserRole).includes(parsedUser.role)) {
+          setUser(parsedUser as AuthUser);
+          if (process.env.NODE_ENV === 'development') {
+            console.log('AuthContext - Restored user:', parsedUser.email, 'Role:', parsedUser.role);
+          }
+        } else {
+          if (process.env.NODE_ENV === 'development') {
+            console.error('AuthContext - Invalid role in saved user:', parsedUser.role);
+          }
+          localStorage.removeItem('user');
+        }
+      } catch (error) {
+        console.error('Error parsing saved user:', error);
+        localStorage.removeItem('user');
+      }
     }
     if (savedDoctor) {
-      setDoctor(JSON.parse(savedDoctor));
+      try {
+        setDoctor(JSON.parse(savedDoctor));
+      } catch (error) {
+        console.error('Error parsing saved doctor:', error);
+        localStorage.removeItem('doctor');
+      }
     }
     if (savedSession) {
-      setDoctorSession(JSON.parse(savedSession));
+      try {
+        setDoctorSession(JSON.parse(savedSession));
+      } catch (error) {
+        console.error('Error parsing saved session:', error);
+        localStorage.removeItem('doctorSession');
+      }
     }
     setIsLoading(false);
   }, []);
@@ -326,153 +378,397 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setIsLoading(true);
     
     try {
+      // Trim whitespace from credentials
+      const email = credentials.email?.trim() || '';
+      const password = credentials.password?.trim() || '';
+      
+      // Validate input
+      if (!email || !password) {
+        console.error('AuthContext - Missing credentials:', { email: !!email, password: !!password });
+        setIsLoading(false);
+        return false;
+      }
+
+      console.log('AuthContext - Login attempt:', email);
+      console.log('AuthContext - Password provided, length:', password.length);
+
+      // Clear any existing session data before new login
+      localStorage.removeItem('user');
+      localStorage.removeItem('doctor');
+      localStorage.removeItem('doctorSession');
+      setUser(null);
+      setDoctor(null);
+      setDoctorSession(null);
+
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000));
       
       // Check if it's a doctor login
-      if (mockDoctors[credentials.email]) {
-        const doctorData = mockDoctors[credentials.email];
+      if (mockDoctors[email]) {
+        const doctorData = mockDoctors[email];
         
-        if (doctorData.password === credentials.password && doctorData.isActive) {
-          // Create doctor session
-          const session: DoctorSession = {
-            doctorId: doctorData.id,
-            specialization: doctorData.specialization,
-            department: doctorData.department,
-            permissions: doctorPermissions[doctorData.specialization],
-            loginTime: new Date().toISOString(),
-            lastActivity: new Date().toISOString(),
-            ipAddress: '192.168.1.1', // In real app, get from request
-            userAgent: navigator.userAgent
-          };
-
-          // Create user object for doctor
-          const userData: User = {
-            id: doctorData.id,
-            email: doctorData.email,
-            role: UserRole.DOCTOR,
-            firstName: doctorData.firstName,
-            lastName: doctorData.lastName,
-            phone: doctorData.phone,
-            isActive: doctorData.isActive,
-            createdAt: doctorData.createdAt
-          };
-
-          setUser(userData);
-          setDoctor(doctorData);
-          setDoctorSession(session);
-
-          // Save to localStorage
-          localStorage.setItem('user', JSON.stringify(userData));
-          localStorage.setItem('doctor', JSON.stringify(doctorData));
-          localStorage.setItem('doctorSession', JSON.stringify(session));
-
+        // Validate password and active status
+        if (doctorData.password !== password) {
           setIsLoading(false);
-          return true;
+          return false; // Invalid password
         }
-      }
-
-      // Check for admin/other users (existing logic)
-      const mockUsers: Record<string, User> = {
-        'admin@hospital.com': {
-          id: '1',
-          email: 'admin@hospital.com',
-          role: UserRole.ADMIN,
-          firstName: 'Hospital',
-          lastName: 'Admin',
-          phone: '+1234567890',
-          isActive: true,
-          createdAt: new Date().toISOString()
-        },
-        'patient@hospital.com': {
-          id: '3',
-          email: 'patient@hospital.com',
-          role: UserRole.PATIENT,
-          firstName: 'Jane',
-          lastName: 'Doe',
-          phone: '+1234567892',
-          isActive: true,
-          createdAt: new Date().toISOString()
-        },
-        // Lab Technician Login
-        'lab@hospital.com': {
-          id: 'LAB001',
-          email: 'lab@hospital.com',
-          role: UserRole.LAB_TECHNICIAN,
-          firstName: 'Dr. Alex',
-          lastName: 'Thompson',
-          phone: '+1234567893',
-          isActive: true,
-          createdAt: new Date().toISOString()
-        },
-        // Pharmacist Login
-        'pharmacy@hospital.com': {
-          id: 'PHARM001',
-          email: 'pharmacy@hospital.com',
-          role: UserRole.PHARMACIST,
-          firstName: 'Dr. Maria',
-          lastName: 'Garcia',
-          phone: '+1234567894',
-          isActive: true,
-          createdAt: new Date().toISOString()
-        },
-        // Nurse Login
-        'nurse@hospital.com': {
-          id: 'NURSE001',
-          email: 'nurse@hospital.com',
-          role: UserRole.NURSE,
-          firstName: 'Sarah',
-          lastName: 'Williams',
-          phone: '+1234567895',
-          isActive: true,
-          createdAt: new Date().toISOString()
-        },
-        // Receptionist Login
-        'reception@hospital.com': {
-          id: 'REC001',
-          email: 'reception@hospital.com',
-          role: UserRole.RECEPTIONIST,
-          firstName: 'John',
-          lastName: 'Brown',
-          phone: '+1234567896',
-          isActive: true,
-          createdAt: new Date().toISOString()
-        },
-        // Radiologist Login
-        'radiology@hospital.com': {
-          id: 'RAD001',
-          email: 'radiology@hospital.com',
-          role: UserRole.RADIOLOGIST,
-          firstName: 'Dr. Robert',
-          lastName: 'Davis',
-          phone: '+1234567897',
-          isActive: true,
-          createdAt: new Date().toISOString()
-        },
-        // Accountant Login
-        'accounting@hospital.com': {
-          id: 'ACC001',
-          email: 'accounting@hospital.com',
-          role: UserRole.ACCOUNTANT,
-          firstName: 'Lisa',
-          lastName: 'Miller',
-          phone: '+1234567898',
-          isActive: true,
-          createdAt: new Date().toISOString()
+        
+        if (!doctorData.isActive) {
+          setIsLoading(false);
+          return false; // Account is inactive
         }
-      };
+        
+        // Create doctor session
+        const session: DoctorSession = {
+          doctorId: doctorData.id,
+          specialization: doctorData.specialization,
+          department: doctorData.department,
+          permissions: doctorPermissions[doctorData.specialization],
+          loginTime: new Date().toISOString(),
+          lastActivity: new Date().toISOString(),
+          ipAddress: '192.168.1.1', // In real app, get from request
+          userAgent: navigator.userAgent
+        };
 
-      if (mockUsers[credentials.email] && credentials.password === 'password123') {
-        setUser(mockUsers[credentials.email]);
-        localStorage.setItem('user', JSON.stringify(mockUsers[credentials.email]));
+        // Create user object for doctor
+        const userData: AuthUser = {
+          id: doctorData.id,
+          email: doctorData.email,
+          role: UserRole.DOCTOR,
+          firstName: doctorData.firstName,
+          lastName: doctorData.lastName,
+          phone: doctorData.phone,
+          isActive: doctorData.isActive,
+          createdAt: doctorData.createdAt
+        };
+
+        setUser(userData);
+        setDoctor(doctorData);
+        setDoctorSession(session);
+
+        // Save to localStorage
+        if (process.env.NODE_ENV === 'development') {
+          console.log('AuthContext - Saving doctor user:', userData.email, 'Role:', userData.role);
+        }
+        localStorage.setItem('user', JSON.stringify(userData));
+        localStorage.setItem('doctor', JSON.stringify(doctorData));
+        localStorage.setItem('doctorSession', JSON.stringify(session));
+
         setIsLoading(false);
         return true;
       }
 
+      // Check for admin/other users with proper password validation
+      // Each user has their own password stored in the user object
+      console.log('AuthContext - Checking mockUsers for:', email);
+      
+      // Load created users from localStorage
+      const createdUsers = JSON.parse(localStorage.getItem('createdUsers') || '{}');
+      const createdDoctors = JSON.parse(localStorage.getItem('createdDoctors') || '{}');
+      
+      // Check created doctors first
+      if (createdDoctors[email]) {
+        const doctorData = createdDoctors[email];
+        
+        if (doctorData.password !== password) {
+          setIsLoading(false);
+          return false;
+        }
+        
+        if (!doctorData.isActive) {
+          setIsLoading(false);
+          return false;
+        }
+        
+        const session: DoctorSession = {
+          doctorId: doctorData.id,
+          specialization: doctorData.specialization,
+          department: doctorData.department,
+          permissions: doctorPermissions[doctorData.specialization] || [],
+          loginTime: new Date().toISOString(),
+          lastActivity: new Date().toISOString(),
+          ipAddress: '192.168.1.1',
+          userAgent: navigator.userAgent
+        };
+
+        const userData: AuthUser = {
+          id: doctorData.id,
+          email: doctorData.email,
+          role: UserRole.DOCTOR,
+          firstName: doctorData.firstName,
+          lastName: doctorData.lastName,
+          phone: doctorData.phone,
+          isActive: doctorData.isActive,
+          createdAt: doctorData.createdAt
+        };
+
+        setUser(userData);
+        setDoctor(doctorData);
+        setDoctorSession(session);
+
+        localStorage.setItem('user', JSON.stringify(userData));
+        localStorage.setItem('doctor', JSON.stringify(doctorData));
+        localStorage.setItem('doctorSession', JSON.stringify(session));
+
+        setIsLoading(false);
+        return true;
+      }
+      
+      // Check created users
+      if (createdUsers[email]) {
+        const userEntry = createdUsers[email];
+        
+        if (userEntry.password !== password) {
+          setIsLoading(false);
+          return false;
+        }
+        
+        if (!userEntry.user.isActive) {
+          setIsLoading(false);
+          return false;
+        }
+        
+        setUser(userEntry.user);
+        localStorage.setItem('user', JSON.stringify(userEntry.user));
+        
+        setIsLoading(false);
+        return true;
+      }
+      
+      // Define mockUsers outside to ensure it's accessible
+      const mockUsers: Record<string, { user: AuthUser; password: string }> = {
+        'admin@hospital.com': {
+          user: {
+            id: '1',
+            email: 'admin@hospital.com',
+            role: UserRole.ADMIN,
+            firstName: 'Hospital',
+            lastName: 'Admin',
+            phone: '+1234567890',
+            isActive: true,
+            createdAt: new Date().toISOString()
+          },
+          password: 'admin123'
+        },
+        'superadmin@hospital.com': {
+          user: {
+            id: '2',
+            email: 'superadmin@hospital.com',
+            role: UserRole.SUPER_ADMIN,
+            firstName: 'Super',
+            lastName: 'Administrator',
+            phone: '+1234567891',
+            isActive: true,
+            createdAt: new Date().toISOString()
+          },
+          password: 'superadmin123'
+        },
+        'patient@hospital.com': {
+          user: {
+            id: '3',
+            email: 'patient@hospital.com',
+            role: UserRole.PATIENT,
+            firstName: 'Jane',
+            lastName: 'Doe',
+            phone: '+1234567892',
+            isActive: true,
+            createdAt: new Date().toISOString()
+          },
+          password: 'password123'
+        },
+        // Lab Technician Login
+        'lab@hospital.com': {
+          user: {
+            id: 'LAB001',
+            email: 'lab@hospital.com',
+            role: UserRole.LAB_TECHNICIAN,
+            firstName: 'Dr. Alex',
+            lastName: 'Thompson',
+            phone: '+1234567893',
+            isActive: true,
+            createdAt: new Date().toISOString()
+          },
+          password: 'password123'
+        },
+        // Pharmacist Login
+        'pharmacy@hospital.com': {
+          user: {
+            id: 'PHARM001',
+            email: 'pharmacy@hospital.com',
+            role: UserRole.PHARMACIST,
+            firstName: 'Dr. Maria',
+            lastName: 'Garcia',
+            phone: '+1234567894',
+            isActive: true,
+            createdAt: new Date().toISOString()
+          },
+          password: 'password123'
+        },
+        // Nurse Login
+        'nurse@hospital.com': {
+          user: {
+            id: 'NURSE001',
+            email: 'nurse@hospital.com',
+            role: UserRole.NURSE,
+            firstName: 'Sarah',
+            lastName: 'Williams',
+            phone: '+1234567895',
+            isActive: true,
+            createdAt: new Date().toISOString()
+          },
+          password: 'password123'
+        },
+        // Receptionist Login
+        'reception@hospital.com': {
+          user: {
+            id: 'REC001',
+            email: 'reception@hospital.com',
+            role: UserRole.RECEPTIONIST,
+            firstName: 'John',
+            lastName: 'Brown',
+            phone: '+1234567896',
+            isActive: true,
+            createdAt: new Date().toISOString()
+          },
+          password: 'password123'
+        },
+        // Radiologist Login
+        'radiology@hospital.com': {
+          user: {
+            id: 'RAD001',
+            email: 'radiology@hospital.com',
+            role: UserRole.RADIOLOGIST,
+            firstName: 'Dr. Robert',
+            lastName: 'Davis',
+            phone: '+1234567897',
+            isActive: true,
+            createdAt: new Date().toISOString()
+          },
+          password: 'password123'
+        },
+        // Accountant Login
+        'accounting@hospital.com': {
+          user: {
+            id: 'ACC001',
+            email: 'accounting@hospital.com',
+            role: UserRole.ACCOUNTANT,
+            firstName: 'Lisa',
+            lastName: 'Miller',
+            phone: '+1234567898',
+            isActive: true,
+            createdAt: new Date().toISOString()
+          },
+          password: 'password123'
+        }
+      };
+
+      // Validate credentials with proper password checking
+      console.log('AuthContext - Looking up user in mockUsers...');
+      console.log('AuthContext - Email being looked up:', JSON.stringify(email));
+      console.log('AuthContext - All available keys in mockUsers:', Object.keys(mockUsers));
+      console.log('AuthContext - Direct lookup test:', mockUsers['admin@hospital.com']);
+      console.log('AuthContext - Direct lookup test 2:', mockUsers['superadmin@hospital.com']);
+      
+      const userData = mockUsers[email];
+      console.log('AuthContext - Lookup result for', email, ':', userData ? 'FOUND' : 'NOT FOUND');
+      
+      if (!userData) {
+        console.error('AuthContext - User not found:', email);
+        console.log('AuthContext - Available users:', Object.keys(mockUsers));
+        console.log('AuthContext - Email comparison:', {
+          input: email,
+          inputType: typeof email,
+          inputLength: email.length,
+          available: Object.keys(mockUsers),
+          availableTypes: Object.keys(mockUsers).map(k => typeof k),
+          match: Object.keys(mockUsers).includes(email),
+          strictMatch: Object.keys(mockUsers).some(k => k === email),
+          includesCheck: Object.keys(mockUsers).indexOf(email)
+        });
+        setIsLoading(false);
+        return false; // User not found
+      }
+      
+      console.log('AuthContext - User found, checking password...');
+      console.log('AuthContext - Password check for:', email);
+      console.log('AuthContext - Expected password:', JSON.stringify(userData.password), 'Length:', userData.password.length);
+      console.log('AuthContext - Received password:', JSON.stringify(password), 'Length:', password.length);
+      console.log('AuthContext - Password match:', userData.password === password);
+      
+      // Detailed character comparison for admin users
+      if (email === 'admin@hospital.com' || email === 'superadmin@hospital.com') {
+        console.log('AuthContext - ADMIN USER - Detailed comparison:');
+        console.log('Expected password string:', JSON.stringify(userData.password));
+        console.log('Received password string:', JSON.stringify(password));
+        console.log('Expected chars:', userData.password.split('').map((c, i) => `${i}:${c}(${c.charCodeAt(0)})`).join(' '));
+        console.log('Received chars:', password.split('').map((c, i) => `${i}:${c}(${c.charCodeAt(0)})`).join(' '));
+        console.log('Are they equal?', userData.password === password);
+        console.log('String comparison result:', userData.password.localeCompare(password));
+        console.log('Direct test - admin123 === password?', 'admin123' === password);
+        console.log('Direct test - superadmin123 === password?', 'superadmin123' === password);
+      }
+      
+      // For admin users, also try direct string comparison
+      if ((email === 'admin@hospital.com' && password === 'admin123') || 
+          (email === 'superadmin@hospital.com' && password === 'superadmin123')) {
+        console.log('AuthContext - Admin password matches via direct comparison');
+      }
+      
+      if (userData.password !== password) {
+        console.error('AuthContext - Invalid password for:', email);
+        console.log('AuthContext - Expected password (JSON):', JSON.stringify(userData.password));
+        console.log('AuthContext - Received password (JSON):', JSON.stringify(password));
+        console.log('AuthContext - Expected password (quoted):', `"${userData.password}"`);
+        console.log('AuthContext - Received password (quoted):', `"${password}"`);
+        console.log('AuthContext - Password match:', userData.password === password);
+        setIsLoading(false);
+        return false; // Invalid password
+      }
+      
+      if (!userData.user.isActive) {
+        console.error('AuthContext - Account inactive:', email);
+        setIsLoading(false);
+        return false; // Account is inactive
+      }
+      
+      // Valid credentials - set user and save to localStorage
+      console.log('AuthContext - Login successful:', userData.user.email, 'Role:', userData.user.role);
+      console.log('AuthContext - Role enum values:', {
+        ADMIN: UserRole.ADMIN,
+        SUPER_ADMIN: UserRole.SUPER_ADMIN,
+        userRole: userData.user.role,
+        roleMatch: userData.user.role === UserRole.ADMIN || userData.user.role === UserRole.SUPER_ADMIN
+      });
+      
+      try {
+        setUser(userData.user);
+        const savedUser = JSON.stringify(userData.user);
+        localStorage.setItem('user', savedUser);
+        console.log('AuthContext - User saved to state and localStorage');
+        console.log('AuthContext - Saved user data:', savedUser);
+        
+        // Verify what was saved
+        const verifySaved = localStorage.getItem('user');
+        if (verifySaved) {
+          const parsed = JSON.parse(verifySaved);
+          console.log('AuthContext - Verified saved user role:', parsed.role);
+          console.log('AuthContext - Role matches ADMIN?', parsed.role === UserRole.ADMIN);
+          console.log('AuthContext - Role matches SUPER_ADMIN?', parsed.role === UserRole.SUPER_ADMIN);
+        }
+      } catch (saveError) {
+        console.error('AuthContext - Error saving user:', saveError);
+        setIsLoading(false);
+        return false;
+      }
+      
       setIsLoading(false);
-      return false;
+      return true;
     } catch (error) {
-      console.error('Login error:', error);
+      console.error('AuthContext - Login exception:', error);
+      if (error instanceof Error) {
+        console.error('AuthContext - Error message:', error.message);
+        console.error('AuthContext - Error stack:', error.stack);
+      }
       setIsLoading(false);
       return false;
     }
@@ -484,7 +780,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      const newUser: User = {
+      const newUser: AuthUser = {
         id: Date.now().toString(),
         email: credentials.email,
         role: UserRole.PATIENT,
@@ -503,6 +799,133 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       console.error('Registration error:', error);
       setIsLoading(false);
       return false;
+    }
+  };
+
+  // Generate a secure random password
+  const generatePassword = (): string => {
+    const length = 12;
+    const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+    let password = '';
+    // Ensure at least one of each type
+    password += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random() * 26)];
+    password += 'abcdefghijklmnopqrstuvwxyz'[Math.floor(Math.random() * 26)];
+    password += '0123456789'[Math.floor(Math.random() * 10)];
+    password += '!@#$%^&*'[Math.floor(Math.random() * 8)];
+    // Fill the rest
+    for (let i = password.length; i < length; i++) {
+      password += charset[Math.floor(Math.random() * charset.length)];
+    }
+    // Shuffle
+    return password.split('').sort(() => Math.random() - 0.5).join('');
+  };
+
+  // Generate a unique ID based on role
+  const generateUserId = (role: UserRole | string, index: number): string => {
+    // Check if it's a custom role
+    if (typeof role === 'string' && !Object.values(UserRole).includes(role as UserRole)) {
+      // Custom role - use first 3 uppercase letters of role code
+      const prefix = role.toUpperCase().substring(0, 3).padEnd(3, 'X');
+      return `${prefix}${String(index).padStart(3, '0')}`;
+    }
+    
+    const prefixes: Record<UserRole, string> = {
+      [UserRole.ADMIN]: 'ADM',
+      [UserRole.SUPER_ADMIN]: 'SUP',
+      [UserRole.DOCTOR]: 'DOC',
+      [UserRole.NURSE]: 'NUR',
+      [UserRole.RECEPTIONIST]: 'REC',
+      [UserRole.LAB_TECHNICIAN]: 'LAB',
+      [UserRole.PHARMACIST]: 'PHARM',
+      [UserRole.ACCOUNTANT]: 'ACC',
+      [UserRole.HR_MANAGER]: 'HR',
+      [UserRole.RADIOLOGIST]: 'RAD',
+      [UserRole.PATIENT]: 'PAT'
+    };
+    const prefix = prefixes[role as UserRole] || 'USR';
+    return `${prefix}${String(index).padStart(3, '0')}`;
+  };
+
+  const addUser = async (userData: NewUserData): Promise<CreatedUser | null> => {
+    try {
+      // Check if email already exists
+      const existingUsers = JSON.parse(localStorage.getItem('createdUsers') || '{}');
+      if (existingUsers[userData.email]) {
+        throw new Error('User with this email already exists');
+      }
+
+      // Get current user count for ID generation
+      const userCount = Object.keys(existingUsers).length;
+      const userId = generateUserId(userData.role, userCount + 1);
+      const password = generatePassword();
+
+      // Create user object - allow custom role codes as strings
+      const newUser: AuthUser = {
+        id: userId,
+        email: userData.email,
+        role: userData.role as any, // Allow custom role codes
+        firstName: userData.firstName,
+        lastName: userData.lastName,
+        phone: userData.phone,
+        isActive: true,
+        createdAt: new Date().toISOString()
+      };
+
+      // If it's a doctor, add to mockDoctors
+      if (userData.role === UserRole.DOCTOR && userData.specialization) {
+        const newDoctor: Doctor = {
+          id: userId,
+          email: userData.email,
+          password: password,
+          firstName: userData.firstName,
+          lastName: userData.lastName,
+          phone: userData.phone,
+          specialization: userData.specialization,
+          department: userData.department || 'General',
+          licenseNumber: `MD${Math.floor(Math.random() * 1000000)}`,
+          experience: 0,
+          consultationFee: 150,
+          isActive: true,
+          workingHours: {
+            start: '09:00',
+            end: '17:00',
+            days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
+          },
+          emergencyContact: {
+            name: 'Emergency Contact',
+            phone: userData.phone,
+            relationship: 'Other'
+          },
+          qualifications: [],
+          certifications: [],
+          createdAt: new Date().toISOString()
+        };
+
+        // Store doctor in localStorage
+        const doctors = JSON.parse(localStorage.getItem('createdDoctors') || '{}');
+        doctors[userData.email] = newDoctor;
+        localStorage.setItem('createdDoctors', JSON.stringify(doctors));
+      } else {
+        // Add to mockUsers structure
+        const userEntry = {
+          user: newUser,
+          password: password
+        };
+
+        // Store in localStorage
+        existingUsers[userData.email] = userEntry;
+        localStorage.setItem('createdUsers', JSON.stringify(existingUsers));
+      }
+
+      return {
+        id: userId,
+        email: userData.email,
+        password: password,
+        user: newUser
+      };
+    } catch (error) {
+      console.error('Error adding user:', error);
+      return null;
     }
   };
 
@@ -536,7 +959,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
     
     // For other roles, use standard permissions
-    const rolePermissions: Record<UserRole, string[]> = {
+    const rolePermissions: Partial<Record<UserRole, string[]>> = {
       [UserRole.ADMIN]: [
         'view_dashboard', 'manage_users', 'manage_doctors', 'manage_patients',
         'view_appointments', 'manage_appointments', 'view_billing', 'manage_billing',
@@ -576,10 +999,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       [UserRole.ACCOUNTANT]: [
         'view_dashboard', 'view_billing', 'manage_finances', 'emergency_access'
       ],
-      [UserRole.SUPER_ADMIN]: [
-        'view_dashboard', 'manage_users', 'manage_doctors', 'manage_patients',
-        'view_appointments', 'manage_appointments', 'view_billing', 'manage_billing',
-        'view_reports', 'manage_settings', 'emergency_access', 'system_admin'
+      [UserRole.HR_MANAGER]: [
+        'view_dashboard', 'manage_users', 'manage_employees', 'emergency_access'
       ]
     };
 
@@ -596,6 +1017,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     doctorSession,
     login,
     register,
+    addUser,
     logout,
     isLoading,
     isDoctor: user?.role === UserRole.DOCTOR,
