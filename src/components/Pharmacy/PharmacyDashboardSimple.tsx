@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -256,8 +258,8 @@ export default function PharmacyDashboardSimple() {
                     <p className="text-xs text-gray-500">Dr. {prescription.doctor} • {prescription.time}</p>
                   </div>
                   <Badge className={
-                    prescription.status === 'Ready' ? 'bg-green-100 text-green-800' : 
-                    prescription.status === 'Processing' ? 'bg-yellow-100 text-yellow-800' : 
+                    prescription.status === 'Ready' ? 'bg-secondary text-green-800' : 
+                    prescription.status === 'Processing' ? 'bg-secondary text-yellow-800' : 
                     'bg-gray-100 text-gray-800'
                   }>
                     {prescription.status}
@@ -287,8 +289,8 @@ export default function PharmacyDashboardSimple() {
                     </p>
                   </div>
                   <Badge className={
-                    alert.status === 'Critical' ? 'bg-red-100 text-red-800' : 
-                    'bg-yellow-100 text-yellow-800'
+                    alert.status === 'Critical' ? 'bg-secondary text-red-800' : 
+                    'bg-secondary text-yellow-800'
                   }>
                     {alert.status}
                   </Badge>

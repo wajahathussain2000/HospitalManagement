@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -433,9 +435,9 @@ export default function PatientFollowUp() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Overdue': return 'bg-red-100 text-red-800';
-      case 'Completed': return 'bg-green-100 text-green-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Overdue': return 'bg-secondary text-red-800';
+      case 'Completed': return 'bg-secondary text-green-800';
       case 'Cancelled': return 'bg-gray-100 text-gray-800';
       default: return 'bg-gray-100 text-gray-800';
     }
@@ -443,9 +445,9 @@ export default function PatientFollowUp() {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-green-100 text-green-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'Low': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -556,7 +558,7 @@ export default function PatientFollowUp() {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-4">
                           <Avatar className="h-12 w-12">
-                            <AvatarFallback className="bg-blue-100 text-blue-800">
+                            <AvatarFallback className="bg-secondary text-blue-800">
                               {followUp.patient.name.split(' ').map(n => n[0]).join('')}
                             </AvatarFallback>
                           </Avatar>
@@ -617,7 +619,7 @@ export default function PatientFollowUp() {
                                 <span className="text-sm font-medium">{reminder.type}</span>
                                 <span className="text-sm text-gray-600">- {reminder.sentDate}</span>
                               </div>
-                              <Badge className={reminder.status === 'Sent' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                              <Badge className={reminder.status === 'Sent' ? 'bg-secondary text-green-800' : 'bg-secondary text-red-800'}>
                                 {reminder.status}
                               </Badge>
                             </div>
@@ -830,7 +832,7 @@ export default function PatientFollowUp() {
             <DialogTitle className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                  <AvatarFallback className="bg-secondary text-blue-800">
                     {selectedPatient?.patient.name.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>

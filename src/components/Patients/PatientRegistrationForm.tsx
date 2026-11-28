@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -2129,7 +2131,7 @@ export function PatientRegistrationForm({ onSubmit, onCancel, onEnrollPHR }: Pat
             Authorization (by Insurance Co.)
           </AccordionTrigger>
           <AccordionContent>
-            <div className="pt-2 mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+            <div className="pt-2 mb-4 p-3 bg-secondary border border-border rounded-lg">
               <p className="text-xs text-blue-800">
                 Please enter Authorization Number in Visits (Billing Options / Prior Authorization Number) for these counts to be accurate.
               </p>

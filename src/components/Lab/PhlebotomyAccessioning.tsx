@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -524,14 +526,14 @@ export default function PhlebotomyAccessioning() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'In Progress': return 'bg-blue-100 text-blue-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Accessioned': return 'bg-green-100 text-green-800';
-      case 'Exception': return 'bg-red-100 text-red-800';
-      case 'Good': return 'bg-green-100 text-green-800';
-      case 'Minor': return 'bg-yellow-100 text-yellow-800';
-      case 'Major': return 'bg-red-100 text-red-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'In Progress': return 'bg-secondary text-blue-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Accessioned': return 'bg-secondary text-green-800';
+      case 'Exception': return 'bg-secondary text-red-800';
+      case 'Good': return 'bg-secondary text-green-800';
+      case 'Minor': return 'bg-secondary text-yellow-800';
+      case 'Major': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -872,7 +874,7 @@ export default function PhlebotomyAccessioning() {
                             <Badge className={getStatusColor(exception.severity)}>
                               {exception.severity}
                             </Badge>
-                            <Badge className={exception.resolved ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                            <Badge className={exception.resolved ? 'bg-secondary text-green-800' : 'bg-secondary text-red-800'}>
                               {exception.resolved ? 'Resolved' : 'Open'}
                             </Badge>
                           </div>

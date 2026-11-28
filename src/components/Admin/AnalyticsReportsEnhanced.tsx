@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -380,9 +382,9 @@ export default function AnalyticsReportsEnhanced() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'Active':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'Draft':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'Archived':
         return 'bg-gray-100 text-gray-800';
       default:
@@ -544,7 +546,7 @@ export default function AnalyticsReportsEnhanced() {
 
       {/* Analytics Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -559,7 +561,7 @@ export default function AnalyticsReportsEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -574,7 +576,7 @@ export default function AnalyticsReportsEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -589,7 +591,7 @@ export default function AnalyticsReportsEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -657,7 +659,7 @@ export default function AnalyticsReportsEnhanced() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center space-x-2">
-                    <div className="p-2 bg-blue-100 rounded-full">
+                    <div className="p-2 bg-secondary rounded-full">
                       {getCategoryIcon(kpi.category)}
                     </div>
                     <span className="text-lg">{kpi.name}</span>
@@ -795,7 +797,7 @@ export default function AnalyticsReportsEnhanced() {
                   </CardTitle>
                   <div className="flex items-center space-x-2">
                     {dashboard.isPublic && (
-                      <Badge className="bg-green-100 text-green-800">Public</Badge>
+                      <Badge className="bg-secondary text-green-800">Public</Badge>
                     )}
                     <Badge variant="outline">{dashboard.widgets.length} widgets</Badge>
                   </div>
@@ -867,7 +869,7 @@ export default function AnalyticsReportsEnhanced() {
                 {reports.slice(0, 5).map((report) => (
                   <div key={report.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                     <div className="flex items-center space-x-3">
-                      <div className="p-2 bg-blue-100 rounded-full">
+                      <div className="p-2 bg-secondary rounded-full">
                         {getReportTypeIcon(report.type)}
                       </div>
                       <div>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -95,9 +97,9 @@ export default function CodeBlueSystem() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active':
-        return 'bg-red-500 text-white animate-pulse';
+        return 'bg-red-500 text-white ';
       case 'resolved':
-        return 'bg-green-500 text-white';
+        return 'bg-primary text-white';
       case 'cancelled':
         return 'bg-gray-500 text-white';
       default:
@@ -108,13 +110,13 @@ export default function CodeBlueSystem() {
   const getTeamMemberStatusColor = (status: string) => {
     switch (status) {
       case 'arrived':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'en_route':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'dispatched':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'not_available':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -126,11 +128,11 @@ export default function CodeBlueSystem() {
     <div className="space-y-6">
       {/* Alert Banner for Active Codes */}
       {activeCount > 0 && (
-        <Card className="border-red-500 border-2 bg-red-50">
+        <Card className="border-red-500 border-2 bg-secondary">
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Bell className="h-8 w-8 text-red-500 animate-pulse" />
+                <Bell className="h-8 w-8 text-red-500 " />
                 <div>
                   <h3 className="text-xl font-bold text-red-700">
                     {activeCount} ACTIVE CODE BLUE{activeCount > 1 ? 'S' : ''}
@@ -228,7 +230,7 @@ export default function CodeBlueSystem() {
                         <div className="flex justify-between items-start">
                           <div>
                             <CardTitle className="flex items-center gap-2">
-                              <Bell className="h-5 w-5 text-red-500 animate-pulse" />
+                              <Bell className="h-5 w-5 text-red-500 " />
                               CODE BLUE - {code.patientName}
                             </CardTitle>
                             <div className="flex items-center gap-4 mt-2 text-sm">

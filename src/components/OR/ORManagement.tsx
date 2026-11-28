@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -164,9 +166,9 @@ export default function ORManagement() {
                       <TableCell>{room.type}</TableCell>
                       <TableCell>
                         <Badge className={
-                          room.status === 'in_use' ? 'bg-blue-100 text-blue-800' :
-                          room.status === 'available' ? 'bg-green-100 text-green-800' :
-                          'bg-yellow-100 text-yellow-800'
+                          room.status === 'in_use' ? 'bg-secondary text-blue-800' :
+                          room.status === 'available' ? 'bg-secondary text-green-800' :
+                          'bg-secondary text-yellow-800'
                         }>
                           {room.status.replace('_', ' ')}
                         </Badge>
@@ -212,8 +214,8 @@ export default function ORManagement() {
                       </TableCell>
                       <TableCell>
                         <Badge className={
-                          caseItem.status === 'in_progress' ? 'bg-blue-100 text-blue-800' :
-                          caseItem.status === 'completed' ? 'bg-green-100 text-green-800' :
+                          caseItem.status === 'in_progress' ? 'bg-secondary text-blue-800' :
+                          caseItem.status === 'completed' ? 'bg-secondary text-green-800' :
                           'bg-gray-100 text-gray-800'
                         }>
                           {caseItem.status.replace('_', ' ')}

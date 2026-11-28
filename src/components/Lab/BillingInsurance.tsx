@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -555,16 +557,16 @@ export default function BillingInsurance() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'Submitted': return 'bg-yellow-100 text-yellow-800';
-      case 'Approved': return 'bg-green-100 text-green-800';
-      case 'Rejected': return 'bg-red-100 text-red-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Credit Card': return 'bg-blue-100 text-blue-800';
-      case 'Cash': return 'bg-green-100 text-green-800';
-      case 'Check': return 'bg-purple-100 text-purple-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'Submitted': return 'bg-secondary text-yellow-800';
+      case 'Approved': return 'bg-secondary text-green-800';
+      case 'Rejected': return 'bg-secondary text-red-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Credit Card': return 'bg-secondary text-blue-800';
+      case 'Cash': return 'bg-secondary text-green-800';
+      case 'Check': return 'bg-secondary text-purple-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -791,7 +793,7 @@ export default function BillingInsurance() {
                           <div className="flex items-center space-x-2 mb-2">
                             <h3 className="font-medium text-gray-900">{bundle.name}</h3>
                             <Badge variant="outline">{bundle.status}</Badge>
-                            <Badge className="bg-green-100 text-green-800">
+                            <Badge className="bg-secondary text-green-800">
                               Save ${bundle.savings}
                             </Badge>
                           </div>
@@ -849,7 +851,7 @@ export default function BillingInsurance() {
                             <Badge className={getStatusColor(claim.status)}>
                               {claim.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               ${claim.totalAmount}
                             </Badge>
                           </div>
@@ -910,7 +912,7 @@ export default function BillingInsurance() {
                             <Badge className={getStatusColor(payment.status)}>
                               {payment.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               ${payment.amount}
                             </Badge>
                           </div>
@@ -962,7 +964,7 @@ export default function BillingInsurance() {
                           <div className="flex items-center space-x-2 mb-2">
                             <h3 className="font-medium text-gray-900">{provider.name}</h3>
                             <Badge variant="outline">{provider.status}</Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {provider.coverageRate}% coverage
                             </Badge>
                           </div>
@@ -1017,7 +1019,7 @@ export default function BillingInsurance() {
                           <div className="flex items-center space-x-2 mb-2">
                             <h3 className="font-medium text-gray-900">{report.type}</h3>
                             <Badge variant="outline">{report.period}</Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {report.generatedBy}
                             </Badge>
                           </div>

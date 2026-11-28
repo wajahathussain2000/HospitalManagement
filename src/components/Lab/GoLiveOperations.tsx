@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -553,17 +555,17 @@ export default function GoLiveOperations() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'In Progress': return 'bg-yellow-100 text-yellow-800';
-      case 'Scheduled': return 'bg-blue-100 text-blue-800';
-      case 'Failed': return 'bg-red-100 text-red-800';
-      case 'Passed': return 'bg-green-100 text-green-800';
-      case 'Active': return 'bg-green-100 text-green-800';
-      case 'Open': return 'bg-red-100 text-red-800';
-      case 'In Progress': return 'bg-yellow-100 text-yellow-800';
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-green-100 text-green-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'In Progress': return 'bg-secondary text-yellow-800';
+      case 'Scheduled': return 'bg-secondary text-blue-800';
+      case 'Failed': return 'bg-secondary text-red-800';
+      case 'Passed': return 'bg-secondary text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
+      case 'Open': return 'bg-secondary text-red-800';
+      case 'In Progress': return 'bg-secondary text-yellow-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'Low': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -852,7 +854,7 @@ export default function GoLiveOperations() {
                             <Badge className={getStatusColor(session.status)}>
                               {session.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {session.duration}
                             </Badge>
                           </div>

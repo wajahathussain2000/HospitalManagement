@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -554,19 +556,19 @@ export default function PortalsNotifications() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Sent': return 'bg-green-100 text-green-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Failed': return 'bg-red-100 text-red-800';
-      case 'Published': return 'bg-green-100 text-green-800';
-      case 'Draft': return 'bg-yellow-100 text-yellow-800';
-      case 'General': return 'bg-blue-100 text-blue-800';
-      case 'System': return 'bg-orange-100 text-orange-800';
-      case 'Urgent': return 'bg-red-100 text-red-800';
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Normal': return 'bg-green-100 text-green-800';
-      case 'Low': return 'bg-blue-100 text-blue-800';
+      case 'Sent': return 'bg-secondary text-green-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Failed': return 'bg-secondary text-red-800';
+      case 'Published': return 'bg-secondary text-green-800';
+      case 'Draft': return 'bg-secondary text-yellow-800';
+      case 'General': return 'bg-secondary text-blue-800';
+      case 'System': return 'bg-secondary text-orange-800';
+      case 'Urgent': return 'bg-secondary text-red-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Normal': return 'bg-secondary text-green-800';
+      case 'Low': return 'bg-secondary text-blue-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -854,7 +856,7 @@ export default function PortalsNotifications() {
                             <Badge className={getStatusColor(notification.status)}>
                               {notification.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {notification.channel}
                             </Badge>
                           </div>
@@ -912,7 +914,7 @@ export default function PortalsNotifications() {
                             <Badge className={getStatusColor(announcement.status)}>
                               {announcement.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {announcement.views} views
                             </Badge>
                           </div>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -71,7 +73,7 @@ interface PredictiveInsight {
   prediction: string;
   confidence: number;
   timeframe: string;
-  impact: 'low' | 'medium' | 'high';
+  impact: 'low' | 'medium' | 'high' | 'critical';
 }
 
 export default function AnalyticsAI() {
@@ -236,13 +238,13 @@ export default function AnalyticsAI() {
   const getRiskLevelColor = (level: string) => {
     switch (level) {
       case 'critical':
-        return 'bg-red-100 text-red-800 border-red-200';
+        return 'bg-secondary text-red-800 border-border';
       case 'high':
-        return 'bg-orange-100 text-orange-800 border-orange-200';
+        return 'bg-secondary text-orange-800 border-border';
       case 'medium':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+        return 'bg-secondary text-yellow-800 border-border';
       case 'low':
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-secondary text-green-800 border-border';
       default:
         return 'bg-gray-100 text-gray-800 border-gray-200';
     }
@@ -351,21 +353,21 @@ export default function AnalyticsAI() {
                         <div className="w-8 text-sm text-gray-600">{data.hour}:00</div>
                         <div className="flex-1">
                           <div className="flex space-x-2">
-                            <div className="flex-1 bg-blue-100 rounded h-2">
+                            <div className="flex-1 bg-secondary rounded h-2">
                               <div 
-                                className="bg-blue-500 h-2 rounded" 
+                                className="bg-primary h-2 rounded" 
                                 style={{ width: `${(data.incoming / 60) * 100}%` }}
                               />
                             </div>
-                            <div className="flex-1 bg-green-100 rounded h-2">
+                            <div className="flex-1 bg-secondary rounded h-2">
                               <div 
-                                className="bg-green-500 h-2 rounded" 
+                                className="bg-primary h-2 rounded" 
                                 style={{ width: `${(data.outgoing / 60) * 100}%` }}
                               />
                             </div>
-                            <div className="flex-1 bg-yellow-100 rounded h-2">
+                            <div className="flex-1 bg-secondary rounded h-2">
                               <div 
-                                className="bg-yellow-500 h-2 rounded" 
+                                className="bg-primary h-2 rounded" 
                                 style={{ width: `${(data.waiting / 60) * 100}%` }}
                               />
                             </div>
@@ -380,15 +382,15 @@ export default function AnalyticsAI() {
                 </div>
                 <div className="flex justify-center space-x-6 mt-4 text-sm">
                   <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 bg-blue-500 rounded"></div>
+                    <div className="w-3 h-3 bg-primary rounded"></div>
                     <span>Incoming</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 bg-green-500 rounded"></div>
+                    <div className="w-3 h-3 bg-primary rounded"></div>
                     <span>Outgoing</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 bg-yellow-500 rounded"></div>
+                    <div className="w-3 h-3 bg-primary rounded"></div>
                     <span>Waiting</span>
                   </div>
                 </div>
@@ -413,7 +415,7 @@ export default function AnalyticsAI() {
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2">
                         <div 
-                          className="bg-green-500 h-2 rounded-full" 
+                          className="bg-primary h-2 rounded-full" 
                           style={{ width: `${(data.revenue / 250000) * 100}%` }}
                         />
                       </div>
@@ -439,7 +441,7 @@ export default function AnalyticsAI() {
                       <Brain className="h-5 w-5 mr-2" />
                       {insight.type}
                     </CardTitle>
-                    <Badge className="bg-blue-100 text-blue-800">
+                    <Badge className="bg-secondary text-blue-800">
                       {insight.confidence}% confidence
                     </Badge>
                   </div>
@@ -513,7 +515,7 @@ export default function AnalyticsAI() {
                 {diseaseTrends.map((disease, index) => (
                   <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                         <Stethoscope className="h-6 w-6 text-blue-600" />
                       </div>
                       <div>
@@ -523,9 +525,9 @@ export default function AnalyticsAI() {
                     </div>
                     <div className="flex items-center space-x-4">
                       <Badge className={
-                        disease.severity === 'high' ? 'bg-red-100 text-red-800' :
-                        disease.severity === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-green-100 text-green-800'
+                        disease.severity === 'high' ? 'bg-secondary text-red-800' :
+                        disease.severity === 'medium' ? 'bg-secondary text-yellow-800' :
+                        'bg-secondary text-green-800'
                       }>
                         {disease.severity}
                       </Badge>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -160,7 +162,7 @@ export default function ComplianceDashboard() {
                       <TableCell>{log.resourceType}</TableCell>
                       <TableCell>{log.patientId || 'N/A'}</TableCell>
                       <TableCell>
-                        <Badge className={log.success ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                        <Badge className={log.success ? 'bg-secondary text-green-800' : 'bg-secondary text-red-800'}>
                           {log.success ? 'Success' : 'Failed'}
                         </Badge>
                       </TableCell>
@@ -195,8 +197,8 @@ export default function ComplianceDashboard() {
                       <TableCell>
                         <Badge className={
                           alert.severity === 'critical' ? 'bg-red-500 text-white' :
-                          alert.severity === 'high' ? 'bg-orange-500 text-white' :
-                          'bg-yellow-500 text-black'
+                          alert.severity === 'high' ? 'bg-primary text-white' :
+                          'bg-primary text-black'
                         }>
                           {alert.severity}
                         </Badge>
@@ -204,7 +206,7 @@ export default function ComplianceDashboard() {
                       <TableCell>{alert.title}</TableCell>
                       <TableCell>{format(alert.detectedAt, 'PPpp')}</TableCell>
                       <TableCell>
-                        <Badge className={alert.status === 'open' ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}>
+                        <Badge className={alert.status === 'open' ? 'bg-secondary text-red-800' : 'bg-secondary text-green-800'}>
                           {alert.status}
                         </Badge>
                       </TableCell>

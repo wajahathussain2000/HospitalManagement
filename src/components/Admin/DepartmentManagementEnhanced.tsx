@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -339,9 +341,9 @@ export default function DepartmentManagementEnhanced() {
   };
 
   const getOccupancyColor = (occupancy: number) => {
-    if (occupancy >= 90) return 'bg-red-100 text-red-800';
-    if (occupancy >= 75) return 'bg-yellow-100 text-yellow-800';
-    return 'bg-green-100 text-green-800';
+    if (occupancy >= 90) return 'bg-secondary text-red-800';
+    if (occupancy >= 75) return 'bg-secondary text-yellow-800';
+    return 'bg-secondary text-green-800';
   };
 
   const analytics = {
@@ -501,7 +503,7 @@ export default function DepartmentManagementEnhanced() {
 
       {/* Analytics Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -516,7 +518,7 @@ export default function DepartmentManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -531,7 +533,7 @@ export default function DepartmentManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -546,7 +548,7 @@ export default function DepartmentManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -610,12 +612,12 @@ export default function DepartmentManagementEnhanced() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center space-x-2">
-                    <div className="p-2 bg-blue-100 rounded-full">
+                    <div className="p-2 bg-secondary rounded-full">
                       {getDepartmentIcon(dept.name)}
                     </div>
                     <span>{dept.name}</span>
                   </CardTitle>
-                  <Badge className={dept.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                  <Badge className={dept.isActive ? 'bg-secondary text-green-800' : 'bg-secondary text-red-800'}>
                     {dept.isActive ? 'Active' : 'Inactive'}
                   </Badge>
                 </div>
@@ -712,7 +714,7 @@ export default function DepartmentManagementEnhanced() {
                     <TableCell>{member.department}</TableCell>
                     <TableCell>{member.specialization || '-'}</TableCell>
                     <TableCell>
-                      <Badge className={member.shift === 'Day' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800'}>
+                      <Badge className={member.shift === 'Day' ? 'bg-secondary text-blue-800' : 'bg-secondary text-purple-800'}>
                         {member.shift}
                       </Badge>
                     </TableCell>

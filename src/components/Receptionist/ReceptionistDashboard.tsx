@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -205,13 +207,13 @@ export default function ReceptionistDashboard() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'completed':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'in_progress':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'scheduled':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'cancelled':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'no_show':
         return 'bg-gray-100 text-gray-800';
       default:
@@ -222,13 +224,13 @@ export default function ReceptionistDashboard() {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'urgent':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'high':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       case 'medium':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'low':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -237,11 +239,11 @@ export default function ReceptionistDashboard() {
   const getQueueStatusColor = (status: string) => {
     switch (status) {
       case 'waiting':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'called':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'in_consultation':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'completed':
         return 'bg-gray-100 text-gray-800';
       default:
@@ -408,7 +410,7 @@ export default function ReceptionistDashboard() {
                 <p className="text-sm font-medium text-gray-600">Today's Appointments</p>
                 <p className="text-2xl font-bold text-blue-600">{todayStats.totalAppointments}</p>
               </div>
-              <div className="p-3 rounded-full bg-blue-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Calendar className="h-6 w-6 text-blue-600" />
               </div>
             </div>
@@ -421,7 +423,7 @@ export default function ReceptionistDashboard() {
                 <p className="text-sm font-medium text-gray-600">Completed</p>
                 <p className="text-2xl font-bold text-green-600">{todayStats.completedAppointments}</p>
               </div>
-              <div className="p-3 rounded-full bg-green-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <CheckCircle className="h-6 w-6 text-green-600" />
               </div>
             </div>
@@ -434,7 +436,7 @@ export default function ReceptionistDashboard() {
                 <p className="text-sm font-medium text-gray-600">Pending</p>
                 <p className="text-2xl font-bold text-yellow-600">{todayStats.pendingAppointments}</p>
               </div>
-              <div className="p-3 rounded-full bg-yellow-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Clock className="h-6 w-6 text-yellow-600" />
               </div>
             </div>
@@ -447,7 +449,7 @@ export default function ReceptionistDashboard() {
                 <p className="text-sm font-medium text-gray-600">New Patients</p>
                 <p className="text-2xl font-bold text-purple-600">{todayStats.newPatients}</p>
               </div>
-              <div className="p-3 rounded-full bg-purple-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <UserPlus className="h-6 w-6 text-purple-600" />
               </div>
             </div>
@@ -460,7 +462,7 @@ export default function ReceptionistDashboard() {
                 <p className="text-sm font-medium text-gray-600">Revenue</p>
                 <p className="text-2xl font-bold text-emerald-600">₹{todayStats.totalRevenue}</p>
               </div>
-              <div className="p-3 rounded-full bg-emerald-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <TrendingUp className="h-6 w-6 text-emerald-600" />
               </div>
             </div>
@@ -473,7 +475,7 @@ export default function ReceptionistDashboard() {
                 <p className="text-sm font-medium text-gray-600">Avg Wait Time</p>
                 <p className="text-2xl font-bold text-orange-600">{todayStats.averageWaitTime} min</p>
               </div>
-              <div className="p-3 rounded-full bg-orange-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Clock className="h-6 w-6 text-orange-600" />
               </div>
             </div>
@@ -505,7 +507,7 @@ export default function ReceptionistDashboard() {
                   {todayAppointments.map((appointment) => (
                     <div key={appointment.id} className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                           <User className="h-6 w-6 text-blue-600" />
                         </div>
                         <div>
@@ -551,7 +553,7 @@ export default function ReceptionistDashboard() {
                   {currentQueue.map((queue) => (
                     <div key={queue.id} className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                           <span className="font-bold text-yellow-600">#{queue.tokenNumber}</span>
                         </div>
                         <div>
@@ -614,7 +616,7 @@ export default function ReceptionistDashboard() {
                 {todayAppointments.map((appointment) => (
                   <div key={appointment.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                         <User className="h-6 w-6 text-blue-600" />
                       </div>
                       <div>
@@ -631,7 +633,7 @@ export default function ReceptionistDashboard() {
                             {appointment.priority}
                           </Badge>
                           {appointment.isTelemedicine && (
-                            <Badge className="bg-purple-100 text-purple-800">
+                            <Badge className="bg-secondary text-purple-800">
                               Telemedicine
                             </Badge>
                           )}
@@ -672,7 +674,7 @@ export default function ReceptionistDashboard() {
                 {currentQueue.map((queue) => (
                   <div key={queue.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                         <span className="font-bold text-yellow-600">#{queue.tokenNumber}</span>
                       </div>
                       <div>
@@ -726,7 +728,7 @@ export default function ReceptionistDashboard() {
                 {recentPayments.map((payment) => (
                   <div key={payment.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                         <CreditCard className="h-6 w-6 text-green-600" />
                       </div>
                       <div>
@@ -742,9 +744,9 @@ export default function ReceptionistDashboard() {
                     <div className="text-right">
                       <p className="font-medium">₹{payment.amount}</p>
                       <Badge className={
-                        payment.status === 'completed' ? 'bg-green-100 text-green-800' :
-                        payment.status === 'failed' ? 'bg-red-100 text-red-800' :
-                        'bg-yellow-100 text-yellow-800'
+                        payment.status === 'completed' ? 'bg-secondary text-green-800' :
+                        payment.status === 'failed' ? 'bg-secondary text-red-800' :
+                        'bg-secondary text-yellow-800'
                       }>
                         {payment.status}
                       </Badge>

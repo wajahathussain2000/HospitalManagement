@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -466,7 +468,7 @@ export default function DoctorManagementEnhanced() {
 
       {/* Analytics Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -481,7 +483,7 @@ export default function DoctorManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -496,7 +498,7 @@ export default function DoctorManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -511,7 +513,7 @@ export default function DoctorManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -602,7 +604,7 @@ export default function DoctorManagementEnhanced() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center space-x-2">
-                    <div className="p-2 bg-blue-100 rounded-full">
+                    <div className="p-2 bg-secondary rounded-full">
                       {getSpecializationIcon(doctor.specialization)}
                     </div>
                     <span>Dr. {doctor.lastName}</span>
@@ -664,11 +666,11 @@ export default function DoctorManagementEnhanced() {
                 
                 <div className="flex items-center justify-between pt-2 border-t">
                   <div className="flex space-x-2">
-                    <Badge className={doctor.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                    <Badge className={doctor.isActive ? 'bg-secondary text-green-800' : 'bg-secondary text-red-800'}>
                       {doctor.isActive ? 'Active' : 'Inactive'}
                     </Badge>
                     {doctor.isApproved && (
-                      <Badge className="bg-blue-100 text-blue-800">Approved</Badge>
+                      <Badge className="bg-secondary text-blue-800">Approved</Badge>
                     )}
                   </div>
                   <div className="flex space-x-1">

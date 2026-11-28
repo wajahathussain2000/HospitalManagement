@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
@@ -66,7 +68,7 @@ export function InsuranceStep({ data, onUpdate }: InsuranceStepProps) {
       case 'checking':
         return <Badge variant="secondary">Checking...</Badge>;
       case 'active':
-        return <Badge className="bg-green-100 text-green-800">Active</Badge>;
+        return <Badge className="bg-secondary text-green-800">Active</Badge>;
       case 'inactive':
         return <Badge variant="destructive">Inactive</Badge>;
       default:
@@ -105,11 +107,11 @@ export function InsuranceStep({ data, onUpdate }: InsuranceStepProps) {
           </div>
 
           {primaryInsurance && (
-            <Card className="border-blue-200 bg-blue-50">
+            <Card className="border-border bg-secondary">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <div className="bg-blue-100 p-2 rounded-full">
+                    <div className="bg-secondary p-2 rounded-full">
                       <Shield className="h-5 w-5 text-blue-600" />
                     </div>
                     <div>
@@ -199,7 +201,7 @@ export function InsuranceStep({ data, onUpdate }: InsuranceStepProps) {
             />
           </div>
           
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+          <div className="bg-secondary border border-border rounded-lg p-4">
             <div className="flex items-start space-x-2">
               <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
               <div>

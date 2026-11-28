@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -442,17 +444,17 @@ export default function InventoryManagementEnhanced() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'In Stock':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'Low Stock':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'Out of Stock':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'Expired':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'Damaged':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       case 'Quarantine':
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-secondary text-purple-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -461,13 +463,13 @@ export default function InventoryManagementEnhanced() {
   const getAlertSeverityColor = (severity: string) => {
     switch (severity) {
       case 'Low':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'Medium':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'High':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       case 'Critical':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -665,7 +667,7 @@ export default function InventoryManagementEnhanced() {
 
       {/* Analytics Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -680,7 +682,7 @@ export default function InventoryManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -695,7 +697,7 @@ export default function InventoryManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -710,7 +712,7 @@ export default function InventoryManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-red-50 to-red-100 border-red-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -795,7 +797,7 @@ export default function InventoryManagementEnhanced() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center space-x-2">
-                      <div className="p-2 bg-blue-100 rounded-full">
+                      <div className="p-2 bg-secondary rounded-full">
                         {getCategoryIcon(item.category)}
                       </div>
                       <span>{item.name}</span>
@@ -968,9 +970,9 @@ export default function InventoryManagementEnhanced() {
                     <TableCell>${order.totalAmount.toFixed(2)}</TableCell>
                     <TableCell>
                       <Badge className={
-                        order.status === 'Delivered' ? 'bg-green-100 text-green-800' :
-                        order.status === 'Shipped' ? 'bg-blue-100 text-blue-800' :
-                        order.status === 'Confirmed' ? 'bg-yellow-100 text-yellow-800' :
+                        order.status === 'Delivered' ? 'bg-secondary text-green-800' :
+                        order.status === 'Shipped' ? 'bg-secondary text-blue-800' :
+                        order.status === 'Confirmed' ? 'bg-secondary text-yellow-800' :
                         'bg-gray-100 text-gray-800'
                       }>
                         {order.status}
@@ -1036,10 +1038,10 @@ export default function InventoryManagementEnhanced() {
                   <div key={alert.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                     <div className="flex items-center space-x-3">
                       <div className={`p-2 rounded-full ${
-                        alert.severity === 'Critical' ? 'bg-red-100' :
-                        alert.severity === 'High' ? 'bg-orange-100' :
-                        alert.severity === 'Medium' ? 'bg-yellow-100' :
-                        'bg-blue-100'
+                        alert.severity === 'Critical' ? 'bg-secondary' :
+                        alert.severity === 'High' ? 'bg-secondary' :
+                        alert.severity === 'Medium' ? 'bg-secondary' :
+                        'bg-secondary'
                       }`}>
                         <AlertTriangle className={`h-4 w-4 ${
                           alert.severity === 'Critical' ? 'text-red-600' :
@@ -1058,7 +1060,7 @@ export default function InventoryManagementEnhanced() {
                         {alert.severity}
                       </Badge>
                       {alert.acknowledged && (
-                        <Badge className="bg-green-100 text-green-800">Acknowledged</Badge>
+                        <Badge className="bg-secondary text-green-800">Acknowledged</Badge>
                       )}
                     </div>
                   </div>

@@ -1,3 +1,5 @@
+'use client';
+
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -125,7 +127,7 @@ export function ReviewStep({ data }: ReviewStepProps) {
                   <div className="flex items-center space-x-2">
                     <Badge>{diagnosis.icdCode}</Badge>
                     {diagnosis.primary && (
-                      <Badge variant="default" className="bg-blue-100 text-blue-800">
+                      <Badge variant="default" className="bg-secondary text-blue-800">
                         <Star className="h-3 w-3 mr-1" />
                         Primary
                       </Badge>
@@ -198,7 +200,7 @@ export function ReviewStep({ data }: ReviewStepProps) {
       </Card>
 
       {/* Summary */}
-      <Card className="border-blue-200 bg-blue-50">
+      <Card className="border-border bg-secondary">
         <CardHeader>
           <CardTitle className="flex items-center">
             <DollarSign className="h-5 w-5 mr-2" />

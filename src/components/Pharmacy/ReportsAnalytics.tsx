@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -412,15 +414,15 @@ export default function ReportsAnalytics() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'Current': return 'bg-blue-100 text-blue-800';
-      case 'Analyzed': return 'bg-purple-100 text-purple-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'Current': return 'bg-secondary text-blue-800';
+      case 'Analyzed': return 'bg-secondary text-purple-800';
       case 'Recorded': return 'bg-gray-100 text-gray-800';
-      case 'Recommended': return 'bg-blue-100 text-blue-800';
-      case 'Urgent': return 'bg-red-100 text-red-800';
-      case 'Above Target': return 'bg-green-100 text-green-800';
-      case 'Below Target': return 'bg-red-100 text-red-800';
-      case 'On Target': return 'bg-blue-100 text-blue-800';
+      case 'Recommended': return 'bg-secondary text-blue-800';
+      case 'Urgent': return 'bg-secondary text-red-800';
+      case 'Above Target': return 'bg-secondary text-green-800';
+      case 'Below Target': return 'bg-secondary text-red-800';
+      case 'On Target': return 'bg-secondary text-blue-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };

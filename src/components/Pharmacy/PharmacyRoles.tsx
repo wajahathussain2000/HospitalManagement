@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -255,7 +257,7 @@ export default function PharmacyRoles() {
         'manage_prescriptions', 'manage_suppliers', 'view_reports', 'manage_settings',
         'approve_orders', 'manage_returns', 'view_audit_logs', 'emergency_access'
       ],
-      color: 'bg-red-100 text-red-800'
+      color: 'bg-secondary text-red-800'
     },
     pharmacist: {
       name: 'Pharmacist',
@@ -264,7 +266,7 @@ export default function PharmacyRoles() {
         'view_dashboard', 'manage_prescriptions', 'manage_sales', 'view_inventory',
         'manage_patients', 'view_reports', 'emergency_access'
       ],
-      color: 'bg-blue-100 text-blue-800'
+      color: 'bg-secondary text-blue-800'
     },
     assistant: {
       name: 'Pharmacy Assistant',
@@ -273,7 +275,7 @@ export default function PharmacyRoles() {
         'view_dashboard', 'view_inventory', 'process_sales', 'view_prescriptions',
         'manage_customers', 'view_reports'
       ],
-      color: 'bg-green-100 text-green-800'
+      color: 'bg-secondary text-green-800'
     },
     cashier: {
       name: 'Cashier',
@@ -282,7 +284,7 @@ export default function PharmacyRoles() {
         'view_dashboard', 'process_sales', 'handle_payments', 'view_inventory',
         'print_receipts', 'process_returns'
       ],
-      color: 'bg-yellow-100 text-yellow-800'
+      color: 'bg-secondary text-yellow-800'
     }
   };
 
@@ -399,11 +401,11 @@ export default function PharmacyRoles() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Suspended': return 'bg-red-100 text-red-800';
-      case 'Success': return 'bg-green-100 text-green-800';
-      case 'Failed': return 'bg-red-100 text-red-800';
+      case 'Suspended': return 'bg-secondary text-red-800';
+      case 'Success': return 'bg-secondary text-green-800';
+      case 'Failed': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };

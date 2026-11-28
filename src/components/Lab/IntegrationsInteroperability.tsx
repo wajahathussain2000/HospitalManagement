@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -551,14 +553,14 @@ export default function IntegrationsInteroperability() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Connected': return 'bg-green-100 text-green-800';
-      case 'Disconnected': return 'bg-red-100 text-red-800';
-      case 'Compliant': return 'bg-green-100 text-green-800';
-      case 'Non-compliant': return 'bg-red-100 text-red-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Failed': return 'bg-red-100 text-red-800';
+      case 'Connected': return 'bg-secondary text-green-800';
+      case 'Disconnected': return 'bg-secondary text-red-800';
+      case 'Compliant': return 'bg-secondary text-green-800';
+      case 'Non-compliant': return 'bg-secondary text-red-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Failed': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -736,7 +738,7 @@ export default function IntegrationsInteroperability() {
                             <Badge className={getStatusColor(integration.status)}>
                               {integration.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {integration.successRate}% success
                             </Badge>
                           </div>
@@ -794,7 +796,7 @@ export default function IntegrationsInteroperability() {
                             <Badge className={getStatusColor(fhir.status)}>
                               {fhir.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {fhir.successRate}% success
                             </Badge>
                           </div>
@@ -852,7 +854,7 @@ export default function IntegrationsInteroperability() {
                             <Badge className={getStatusColor(emr.status)}>
                               {emr.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {emr.successRate}% success
                             </Badge>
                           </div>
@@ -965,7 +967,7 @@ export default function IntegrationsInteroperability() {
                             <Badge className={getStatusColor(api.status)}>
                               {api.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {api.successRate}% success
                             </Badge>
                           </div>
@@ -1023,7 +1025,7 @@ export default function IntegrationsInteroperability() {
                             <Badge className={getStatusColor(mapping.status)}>
                               {mapping.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {mapping.fields} fields
                             </Badge>
                           </div>

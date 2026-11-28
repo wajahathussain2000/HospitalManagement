@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -370,13 +372,13 @@ export default function EquipmentManagementEnhanced() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'Operational':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'Maintenance':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'Out of Service':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'Calibration Due':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       case 'Retired':
         return 'bg-gray-100 text-gray-800';
       default:
@@ -404,13 +406,13 @@ export default function EquipmentManagementEnhanced() {
   const getAlertSeverityColor = (severity: string) => {
     switch (severity) {
       case 'Low':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'Medium':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'High':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       case 'Critical':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -599,7 +601,7 @@ export default function EquipmentManagementEnhanced() {
 
       {/* Analytics Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -614,7 +616,7 @@ export default function EquipmentManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -629,7 +631,7 @@ export default function EquipmentManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -644,7 +646,7 @@ export default function EquipmentManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-red-50 to-red-100 border-red-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -727,7 +729,7 @@ export default function EquipmentManagementEnhanced() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center space-x-2">
-                    <div className="p-2 bg-blue-100 rounded-full">
+                    <div className="p-2 bg-secondary rounded-full">
                       {getEquipmentTypeIcon(item.type)}
                     </div>
                     <span>{item.name}</span>
@@ -838,8 +840,8 @@ export default function EquipmentManagementEnhanced() {
                     <TableCell>{record.duration}h</TableCell>
                     <TableCell>
                       <Badge className={
-                        record.status === 'Completed' ? 'bg-green-100 text-green-800' :
-                        record.status === 'In Progress' ? 'bg-yellow-100 text-yellow-800' :
+                        record.status === 'Completed' ? 'bg-secondary text-green-800' :
+                        record.status === 'In Progress' ? 'bg-secondary text-yellow-800' :
                         'bg-gray-100 text-gray-800'
                       }>
                         {record.status}
@@ -897,11 +899,11 @@ export default function EquipmentManagementEnhanced() {
                     <TableCell>{alert.date.toLocaleDateString()}</TableCell>
                     <TableCell>
                       <div className="flex items-center space-x-2">
-                        <Badge className={alert.acknowledged ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800'}>
+                        <Badge className={alert.acknowledged ? 'bg-secondary text-blue-800' : 'bg-gray-100 text-gray-800'}>
                           {alert.acknowledged ? 'Acknowledged' : 'New'}
                         </Badge>
                         {alert.resolved && (
-                          <Badge className="bg-green-100 text-green-800">Resolved</Badge>
+                          <Badge className="bg-secondary text-green-800">Resolved</Badge>
                         )}
                       </div>
                     </TableCell>

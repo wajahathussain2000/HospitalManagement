@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -224,16 +226,16 @@ export function PatientSearchSystem({ patients, onPatientSelect }: PatientSearch
 
   const getRiskBadgeColor = (riskLevel: string) => {
     switch (riskLevel) {
-      case 'low': return 'bg-green-100 text-green-800';
-      case 'medium': return 'bg-yellow-100 text-yellow-800';
-      case 'high': return 'bg-red-100 text-red-800';
+      case 'low': return 'bg-secondary text-green-800';
+      case 'medium': return 'bg-secondary text-yellow-800';
+      case 'high': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getStatusBadgeColor = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-blue-100 text-blue-800';
+      case 'active': return 'bg-secondary text-blue-800';
       case 'inactive': return 'bg-gray-100 text-gray-800';
       default: return 'bg-gray-100 text-gray-800';
     }
@@ -242,14 +244,14 @@ export function PatientSearchSystem({ patients, onPatientSelect }: PatientSearch
   const renderPatientCard = (patient: Patient) => (
     <Card 
       key={patient.id} 
-      className="hover:shadow-lg transition-all duration-200 cursor-pointer border-l-4 border-l-blue-500"
+      className="hover:shadow-lg transition-colors duration-200 cursor-pointer border-l-4 border-l-blue-500"
       onClick={() => onPatientSelect(patient)}
     >
       <CardContent className="p-6">
         <div className="flex items-start justify-between">
           <div className="flex items-start space-x-4">
             <Avatar className="h-12 w-12">
-              <AvatarFallback className="bg-blue-100 text-blue-600 font-semibold">
+              <AvatarFallback className="bg-secondary text-blue-600 font-semibold">
                 {patient.name.split(' ').map(n => n[0]).join('').toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -305,7 +307,7 @@ export function PatientSearchSystem({ patients, onPatientSelect }: PatientSearch
               </div>
 
               {patient.nextAppointment && (
-                <div className="mt-3 bg-blue-50 p-3 rounded-lg">
+                <div className="mt-3 bg-secondary p-3 rounded-lg">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 text-blue-600 mr-2" />
@@ -342,7 +344,7 @@ export function PatientSearchSystem({ patients, onPatientSelect }: PatientSearch
     >
       <div className="flex items-center space-x-4">
         <Avatar className="h-10 w-10">
-          <AvatarFallback className="bg-blue-100 text-blue-600">
+          <AvatarFallback className="bg-secondary text-blue-600">
             {patient.name.split(' ').map(n => n[0]).join('').toUpperCase()}
           </AvatarFallback>
         </Avatar>
@@ -405,14 +407,14 @@ export function PatientSearchSystem({ patients, onPatientSelect }: PatientSearch
           variant="outline"
           onClick={() => setShowFilters(!showFilters)}
             className={cn(
-              hasActiveFilters ? 'bg-blue-50 border-blue-200 text-blue-700' : '',
+              hasActiveFilters ? 'bg-secondary border-border text-blue-700' : '',
               isRTL && "flex-row-reverse"
             )}
         >
           <Filter className={cn("h-4 w-4", isRTL ? "ml-2" : "mr-2")} />
           {t('patient.filterPatients')}
           {hasActiveFilters && (
-              <Badge variant="secondary" className={cn("bg-blue-100 text-blue-700", isRTL ? "mr-2" : "ml-2")}>
+              <Badge variant="secondary" className={cn("bg-secondary text-blue-700", isRTL ? "mr-2" : "ml-2")}>
                 {Object.values(filters).filter(f => f !== 'all' && f !== 'name' && f !== 'asc').length}
             </Badge>
           )}
@@ -562,7 +564,7 @@ export function PatientSearchSystem({ patients, onPatientSelect }: PatientSearch
             )}
           </span>
           {hasActiveFilters && (
-            <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+            <Badge variant="outline" className="bg-secondary text-blue-700 border-border">
               <Activity className="h-3 w-3 mr-1" />
               Filtered
             </Badge>
@@ -616,7 +618,7 @@ export function PatientSearchSystem({ patients, onPatientSelect }: PatientSearch
 
       {/* Performance Warning for Grid View */}
       {viewMode === 'grid' && filteredPatients.length > 100 && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4">
+        <div className="bg-secondary border border-border rounded-lg p-3 mb-4">
           <div className="flex items-center">
             <AlertCircle className="h-4 w-4 text-yellow-600 mr-2" />
             <span className="text-sm text-yellow-800">

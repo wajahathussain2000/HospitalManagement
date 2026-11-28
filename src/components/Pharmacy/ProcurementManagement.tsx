@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -400,18 +402,18 @@ export default function ProcurementManagement() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Suspended': return 'bg-red-100 text-red-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Approved': return 'bg-green-100 text-green-800';
-      case 'Rejected': return 'bg-red-100 text-red-800';
-      case 'Received': return 'bg-blue-100 text-blue-800';
-      case 'Processed': return 'bg-green-100 text-green-800';
-      case 'Excellent': return 'bg-green-100 text-green-800';
-      case 'Good': return 'bg-blue-100 text-blue-800';
-      case 'Fair': return 'bg-yellow-100 text-yellow-800';
-      case 'Poor': return 'bg-red-100 text-red-800';
+      case 'Suspended': return 'bg-secondary text-red-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Approved': return 'bg-secondary text-green-800';
+      case 'Rejected': return 'bg-secondary text-red-800';
+      case 'Received': return 'bg-secondary text-blue-800';
+      case 'Processed': return 'bg-secondary text-green-800';
+      case 'Excellent': return 'bg-secondary text-green-800';
+      case 'Good': return 'bg-secondary text-blue-800';
+      case 'Fair': return 'bg-secondary text-yellow-800';
+      case 'Poor': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -844,7 +846,7 @@ export default function ProcurementManagement() {
                     {procurementData.performance.topVendors.map((vendor, index) => (
                       <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                         <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                          <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
                             <span className="text-sm font-bold text-blue-600">#{index + 1}</span>
                           </div>
                           <div>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -79,11 +81,11 @@ export default function PortalsNotificationsSimple() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Info': return 'bg-blue-100 text-blue-800';
-      case 'Warning': return 'bg-yellow-100 text-yellow-800';
-      case 'Error': return 'bg-red-100 text-red-800';
+      case 'Info': return 'bg-secondary text-blue-800';
+      case 'Warning': return 'bg-secondary text-yellow-800';
+      case 'Error': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -258,7 +260,7 @@ export default function PortalsNotificationsSimple() {
             <CardContent>
               <div className="space-y-4">
                 {portalData.notifications.map((notification) => (
-                  <div key={notification.id} className={`border rounded-lg p-4 ${!notification.read ? 'bg-blue-50' : ''}`}>
+                  <div key={notification.id} className={`border rounded-lg p-4 ${!notification.read ? 'bg-secondary' : ''}`}>
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex-1">
                         <div className="flex items-center space-x-2 mb-2">
@@ -267,7 +269,7 @@ export default function PortalsNotificationsSimple() {
                             {notification.type}
                           </Badge>
                           {!notification.read && (
-                            <Badge variant="outline" className="bg-blue-100 text-blue-800">
+                            <Badge variant="outline" className="bg-secondary text-blue-800">
                               New
                             </Badge>
                           )}

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -387,27 +389,27 @@ export default function PatientRecords() {
 
   const getStatusColor = (status: string) => {
     switch (status.toLowerCase()) {
-      case 'active': return 'bg-green-100 text-green-800';
+      case 'active': return 'bg-secondary text-green-800';
       case 'inactive': return 'bg-gray-100 text-gray-800';
-      case 'deceased': return 'bg-red-100 text-red-800';
+      case 'deceased': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getConditionSeverityColor = (severity: string) => {
     switch (severity.toLowerCase()) {
-      case 'severe': return 'bg-red-100 text-red-800';
-      case 'moderate': return 'bg-yellow-100 text-yellow-800';
-      case 'mild': return 'bg-green-100 text-green-800';
+      case 'severe': return 'bg-secondary text-red-800';
+      case 'moderate': return 'bg-secondary text-yellow-800';
+      case 'mild': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getLabResultColor = (status: string) => {
     switch (status.toLowerCase()) {
-      case 'normal': return 'bg-green-100 text-green-800';
-      case 'slightly elevated': return 'bg-yellow-100 text-yellow-800';
-      case 'abnormal': return 'bg-red-100 text-red-800';
+      case 'normal': return 'bg-secondary text-green-800';
+      case 'slightly elevated': return 'bg-secondary text-yellow-800';
+      case 'abnormal': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -520,7 +522,7 @@ export default function PatientRecords() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-4">
                       <Avatar className="h-12 w-12">
-                        <AvatarFallback className="bg-blue-100 text-blue-800">
+                        <AvatarFallback className="bg-secondary text-blue-800">
                           {patient.personalInfo.name.split(' ').map(n => n[0]).join('')}
                         </AvatarFallback>
                       </Avatar>
@@ -587,7 +589,7 @@ export default function PatientRecords() {
             <DialogTitle className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                  <AvatarFallback className="bg-secondary text-blue-800">
                     {selectedPatient?.personalInfo.name.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>

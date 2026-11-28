@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -154,13 +156,13 @@ export default function ICUManagement() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'available':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'occupied':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'maintenance':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'reserved':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -171,11 +173,11 @@ export default function ICUManagement() {
       case 'critical':
         return 'bg-red-500 text-white';
       case 'high':
-        return 'bg-orange-500 text-white';
+        return 'bg-primary text-white';
       case 'moderate':
-        return 'bg-yellow-500 text-black';
+        return 'bg-primary text-black';
       case 'low':
-        return 'bg-green-500 text-white';
+        return 'bg-primary text-white';
       default:
         return 'bg-gray-500 text-white';
     }
@@ -356,7 +358,7 @@ export default function ICUManagement() {
                       )}
                       {bed.monitoring.alarms.filter(a => a.status === 'active').length > 0 && (
                         <div className="flex items-center gap-2 text-sm text-red-600">
-                          <Bell className="h-4 w-4 animate-pulse" />
+                          <Bell className="h-4 w-4 " />
                           <span>
                             {bed.monitoring.alarms.filter(a => a.status === 'active').length} active alarm(s)
                           </span>
@@ -377,7 +379,7 @@ export default function ICUManagement() {
       </Card>
 
       {/* Bed Detail Dialog */}
-      <Dialog open={!!selectedBed} onOpenChange={() => setSelectedBed(null)}>
+      <Dialog open={selectedBed} onOpenChange={() => setSelectedBed(null)}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           {selectedBed && (
             <>
@@ -436,8 +438,8 @@ export default function ICUManagement() {
                                 </p>
                                 <Badge className={
                                   eq.status === 'operational' 
-                                    ? 'bg-green-100 text-green-800' 
-                                    : 'bg-yellow-100 text-yellow-800'
+                                    ? 'bg-secondary text-green-800' 
+                                    : 'bg-secondary text-yellow-800'
                                 }>
                                   {eq.status}
                                 </Badge>
@@ -595,8 +597,8 @@ export default function ICUManagement() {
                               alarm.type === 'critical' 
                                 ? 'bg-red-500 text-white'
                                 : alarm.type === 'warning'
-                                ? 'bg-yellow-500 text-black'
-                                : 'bg-blue-500 text-white'
+                                ? 'bg-primary text-black'
+                                : 'bg-primary text-white'
                             }>
                               {alarm.type}
                             </Badge>
@@ -609,10 +611,10 @@ export default function ICUManagement() {
                           <TableCell>
                             <Badge className={
                               alarm.status === 'active'
-                                ? 'bg-red-100 text-red-800'
+                                ? 'bg-secondary text-red-800'
                                 : alarm.status === 'acknowledged'
-                                ? 'bg-yellow-100 text-yellow-800'
-                                : 'bg-green-100 text-green-800'
+                                ? 'bg-secondary text-yellow-800'
+                                : 'bg-secondary text-green-800'
                             }>
                               {alarm.status}
                             </Badge>

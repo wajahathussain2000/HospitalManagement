@@ -55,13 +55,11 @@ const REMAINING_COMPONENTS = [
 ];
 
 // Translation import template
-const TRANSLATION_IMPORTS = `
-import { useTranslation } from 'react-i18next';
+const TRANSLATION_IMPORTS = ` import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';`;
 
 // Translation hook template
-const TRANSLATION_HOOK = `
-  const { t, i18n } = useTranslation();
+const TRANSLATION_HOOK = ` const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';`;
 
 /**
@@ -69,7 +67,7 @@ const TRANSLATION_HOOK = `
  */
 export const COMPLETE_TRANSLATION_STATUS = {
   
-  // ✅ COMPLETED COMPONENTS (Have full translation support)
+  //  COMPLETED COMPONENTS (Have full translation support)
   COMPLETED: [
     'src/pages/Login.tsx',
     'src/pages/NotFound.tsx',
@@ -99,12 +97,12 @@ export const COMPLETE_TRANSLATION_STATUS = {
     'src/components/Admin/SystemSettingsEnhanced.tsx',
   ],
 
-  // 🔄 IN PROGRESS (Have translation imports, need content translation)
+  //  IN PROGRESS (Have translation imports, need content translation)
   IN_PROGRESS: [
     ...REMAINING_COMPONENTS,
   ],
 
-  // 📊 STATISTICS
+  //  STATISTICS
   STATS: {
     total: 0,
     completed: 0,
@@ -128,13 +126,12 @@ COMPLETE_TRANSLATION_STATUS.STATS.percentage =
 /**
  * Quick Implementation Guide for Remaining Components
  */
-export const QUICK_IMPLEMENTATION_GUIDE = `
-🎯 COMPLETE TRANSLATION IMPLEMENTATION STATUS
+export const QUICK_IMPLEMENTATION_GUIDE = ` COMPLETE TRANSLATION IMPLEMENTATION STATUS
 
-✅ COMPLETED: ${COMPLETE_TRANSLATION_STATUS.STATS.completed} components (${COMPLETE_TRANSLATION_STATUS.STATS.percentage}%)
-🔄 REMAINING: ${COMPLETE_TRANSLATION_STATUS.STATS.remaining} components
+ COMPLETED: ${COMPLETE_TRANSLATION_STATUS.STATS.completed} components (${COMPLETE_TRANSLATION_STATUS.STATS.percentage}%)
+ REMAINING: ${COMPLETE_TRANSLATION_STATUS.STATS.remaining} components
 
-🚀 TO COMPLETE REMAINING COMPONENTS:
+ TO COMPLETE REMAINING COMPONENTS:
 
 1. ADD IMPORTS (if not already added):
    import { useTranslation } from 'react-i18next';
@@ -145,23 +142,18 @@ export const QUICK_IMPLEMENTATION_GUIDE = `
    const isRTL = i18n.language === 'ar';
 
 3. REPLACE HARDCODED STRINGS:
-   // Before: "Dashboard"
-   // After: {t('dashboard.adminDashboard')}
+   // Before: "Dashboard" // After: {t('dashboard.adminDashboard')}
 
 4. ADD RTL SUPPORT:
-   // Before: className="flex justify-between"
-   // After: className={cn("flex justify-between", isRTL && "flex-row-reverse")}
+   // Before: className="flex justify-between" // After: className={cn("flex justify-between", isRTL && "flex-row-reverse")}
 
 5. ADD DARK MODE:
-   // Before: className="bg-white"
-   // After: className="bg-white dark:bg-gray-800"
-
-🎉 INFRASTRUCTURE IS 100% COMPLETE!
+   // Before: className="bg-white" // After: className="bg-white dark:bg-gray-800" INFRASTRUCTURE IS 100% COMPLETE!
 All translation keys, utilities, and patterns are ready.
 Just apply the patterns to individual components.
 
-📋 REMAINING COMPONENTS TO TRANSLATE:
-${REMAINING_COMPONENTS.map(path => `   - ${path}`).join('\n')}
+ REMAINING COMPONENTS TO TRANSLATE:
+${REMAINING_COMPONENTS.map(path => ` - ${path}`).join('\n')}
 `;
 
 export default {

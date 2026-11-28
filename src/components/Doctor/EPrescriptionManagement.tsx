@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -480,9 +482,9 @@ export default function EPrescriptionManagement() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
-      case 'Completed': return 'bg-blue-100 text-blue-800';
-      case 'Cancelled': return 'bg-red-100 text-red-800';
+      case 'Active': return 'bg-secondary text-green-800';
+      case 'Completed': return 'bg-secondary text-blue-800';
+      case 'Cancelled': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -571,11 +573,11 @@ export default function EPrescriptionManagement() {
                           <div className="flex items-center space-x-3 mb-2">
                             <h3 className="font-medium text-gray-900">{medicine.name}</h3>
                             <Badge variant="outline">{medicine.category}</Badge>
-                            <Badge className="bg-blue-100 text-blue-800">{medicine.form}</Badge>
+                            <Badge className="bg-secondary text-blue-800">{medicine.form}</Badge>
                             {medicine.inStock ? (
-                              <Badge className="bg-green-100 text-green-800">In Stock</Badge>
+                              <Badge className="bg-secondary text-green-800">In Stock</Badge>
                             ) : (
-                              <Badge className="bg-red-100 text-red-800">Out of Stock</Badge>
+                              <Badge className="bg-secondary text-red-800">Out of Stock</Badge>
                             )}
                           </div>
                           <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
@@ -709,7 +711,7 @@ export default function EPrescriptionManagement() {
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center space-x-3">
                         <Avatar className="h-10 w-10">
-                          <AvatarFallback className="bg-blue-100 text-blue-800">
+                          <AvatarFallback className="bg-secondary text-blue-800">
                             {patient.name.split(' ').map(n => n[0]).join('')}
                           </AvatarFallback>
                         </Avatar>
@@ -764,7 +766,7 @@ export default function EPrescriptionManagement() {
             <DialogTitle className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                  <AvatarFallback className="bg-secondary text-blue-800">
                     {selectedPatient?.name.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>

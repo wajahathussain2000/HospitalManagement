@@ -1,5 +1,7 @@
-import { ReactNode } from 'react';
-import { Navigate } from 'react-router-dom';
+'use client';
+
+import { ReactNode, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { UserRole } from '@/entities';
 
@@ -9,27 +11,35 @@ interface ProtectedRouteProps {
   redirectTo?: string;
 }
 
-export function ProtectedRoute({ 
-  children, 
-  allowedRoles, 
-  redirectTo = '/login' 
+export function ProtectedRoute({
+  children,
+  allowedRoles,
+  redirectTo = '/login',
 }: ProtectedRouteProps) {
   const { user, isLoading } = useAuth();
+  const router = useRouter();
 
-  if (isLoading) {
+  useEffect(() => {
+    if (isLoading) return;
+    if (!user) {
+      router.replace(redirectTo);
+      return;
+    }
+    if (allowedRoles && !allowedRoles.includes(user.role as UserRole)) {
+      router.replace('/unauthorized');
+    }
+  }, [user, isLoading, allowedRoles, redirectTo, router]);
+
+  if (isLoading || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-sm text-muted-foreground">Loading</div>
       </div>
     );
   }
 
-  if (!user) {
-    return <Navigate to={redirectTo} replace />;
-  }
-
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/unauthorized" replace />;
+  if (allowedRoles && !allowedRoles.includes(user.role as UserRole)) {
+    return null;
   }
 
   return <>{children}</>;

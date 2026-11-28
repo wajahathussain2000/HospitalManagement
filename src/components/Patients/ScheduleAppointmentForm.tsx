@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -219,7 +221,7 @@ export function ScheduleAppointmentForm({
           </Card>
 
           {/* Quick Actions */}
-          <div className="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-secondary rounded-lg">
             <div>
               <h4 className="font-medium text-blue-900">Quick Schedule</h4>
               <p className="text-sm text-blue-700">Set next available appointment</p>
@@ -228,7 +230,7 @@ export function ScheduleAppointmentForm({
               type="button" 
               variant="outline" 
               onClick={getNextAvailableTime}
-              className="border-blue-200 text-blue-700 hover:bg-blue-100"
+              className="border-border text-blue-700 hover:bg-secondary"
             >
               <Plus className="h-4 w-4 mr-2" />
               Next Available

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -62,7 +64,7 @@ export default function DischargePlanning() {
                         <div className="flex items-center gap-2">
                           <div className="w-24 bg-gray-200 rounded-full h-2">
                             <div 
-                              className="bg-blue-500 h-2 rounded-full" 
+                              className="bg-primary h-2 rounded-full" 
                               style={{ width: `${progress}%` }}
                             />
                           </div>
@@ -70,7 +72,7 @@ export default function DischargePlanning() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge className={plan.completed ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>
+                        <Badge className={plan.completed ? 'bg-secondary text-green-800' : 'bg-secondary text-yellow-800'}>
                           {plan.completed ? 'Completed' : 'In Progress'}
                         </Badge>
                       </TableCell>

@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -162,7 +164,7 @@ export function EligibilityVerification() {
           <div className="mt-6 space-y-4">
             <div className="flex items-center space-x-2">
               <h3 className="font-medium">Verification Results</h3>
-              <Badge className={result.isEligible ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>
+              <Badge className={result.isEligible ? "bg-secondary text-green-800" : "bg-secondary text-red-800"}>
                 {result.isEligible ? (
                   <>
                     <CheckCircle className="h-3 w-3 mr-1" />
@@ -207,12 +209,12 @@ export function EligibilityVerification() {
                 <div className="text-sm text-gray-600">Prior Auth Required</div>
                 <div className="font-medium">
                   {result.priorAuthRequired ? (
-                    <Badge className="bg-yellow-100 text-yellow-800">
+                    <Badge className="bg-secondary text-yellow-800">
                       <AlertTriangle className="h-3 w-3 mr-1" />
                       Required
                     </Badge>
                   ) : (
-                    <Badge className="bg-green-100 text-green-800">
+                    <Badge className="bg-secondary text-green-800">
                       <CheckCircle className="h-3 w-3 mr-1" />
                       Not Required
                     </Badge>
@@ -221,7 +223,7 @@ export function EligibilityVerification() {
               </div>
             </div>
 
-            <div className="bg-blue-50 p-4 rounded-lg">
+            <div className="bg-secondary p-4 rounded-lg">
               <div className="text-sm text-blue-600">Coverage Period</div>
               <div className="font-medium">{result.effectiveDate} to {result.terminationDate}</div>
             </div>

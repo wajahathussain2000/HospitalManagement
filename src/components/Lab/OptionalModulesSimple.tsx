@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -94,10 +96,10 @@ export default function OptionalModulesSimple() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Available': return 'bg-blue-100 text-blue-800';
-      case 'Installed': return 'bg-green-100 text-green-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Error': return 'bg-red-100 text-red-800';
+      case 'Available': return 'bg-secondary text-blue-800';
+      case 'Installed': return 'bg-secondary text-green-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Error': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };

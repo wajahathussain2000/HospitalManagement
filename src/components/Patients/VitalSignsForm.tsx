@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -101,20 +103,20 @@ export function VitalSignsForm({
     
     if (!sys || !dia) return { status: 'normal', color: 'bg-gray-100 text-gray-800' };
     
-    if (sys >= 140 || dia >= 90) return { status: 'high', color: 'bg-red-100 text-red-800' };
-    if (sys >= 120 || dia >= 80) return { status: 'elevated', color: 'bg-yellow-100 text-yellow-800' };
-    if (sys < 90 || dia < 60) return { status: 'low', color: 'bg-blue-100 text-blue-800' };
-    return { status: 'normal', color: 'bg-green-100 text-green-800' };
+    if (sys >= 140 || dia >= 90) return { status: 'high', color: 'bg-secondary text-red-800' };
+    if (sys >= 120 || dia >= 80) return { status: 'elevated', color: 'bg-secondary text-yellow-800' };
+    if (sys < 90 || dia < 60) return { status: 'low', color: 'bg-secondary text-blue-800' };
+    return { status: 'normal', color: 'bg-secondary text-green-800' };
   };
 
   const getBMICategory = (bmi: string) => {
     const bmiValue = parseFloat(bmi);
     if (!bmiValue) return { category: 'Unknown', color: 'bg-gray-100 text-gray-800' };
     
-    if (bmiValue < 18.5) return { category: 'Underweight', color: 'bg-blue-100 text-blue-800' };
-    if (bmiValue < 25) return { category: 'Normal', color: 'bg-green-100 text-green-800' };
-    if (bmiValue < 30) return { category: 'Overweight', color: 'bg-yellow-100 text-yellow-800' };
-    return { category: 'Obese', color: 'bg-red-100 text-red-800' };
+    if (bmiValue < 18.5) return { category: 'Underweight', color: 'bg-secondary text-blue-800' };
+    if (bmiValue < 25) return { category: 'Normal', color: 'bg-secondary text-green-800' };
+    if (bmiValue < 30) return { category: 'Overweight', color: 'bg-secondary text-yellow-800' };
+    return { category: 'Obese', color: 'bg-secondary text-red-800' };
   };
 
   const bpStatus = getBloodPressureStatus(formData.bloodPressureSystolic, formData.bloodPressureDiastolic);

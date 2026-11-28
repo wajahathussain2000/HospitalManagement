@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -544,18 +546,18 @@ export default function SecurityAudit() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Success': return 'bg-green-100 text-green-800';
-      case 'Failed': return 'bg-red-100 text-red-800';
-      case 'Compliant': return 'bg-green-100 text-green-800';
-      case 'Non-compliant': return 'bg-red-100 text-red-800';
-      case 'Under Investigation': return 'bg-yellow-100 text-yellow-800';
-      case 'Investigated': return 'bg-blue-100 text-blue-800';
-      case 'Low': return 'bg-green-100 text-green-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Critical': return 'bg-red-100 text-red-800';
+      case 'Success': return 'bg-secondary text-green-800';
+      case 'Failed': return 'bg-secondary text-red-800';
+      case 'Compliant': return 'bg-secondary text-green-800';
+      case 'Non-compliant': return 'bg-secondary text-red-800';
+      case 'Under Investigation': return 'bg-secondary text-yellow-800';
+      case 'Investigated': return 'bg-secondary text-blue-800';
+      case 'Low': return 'bg-secondary text-green-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Critical': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -733,7 +735,7 @@ export default function SecurityAudit() {
                             <Badge className={getStatusColor(access.status)}>
                               {access.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {access.mfaEnabled ? 'MFA' : 'No MFA'}
                             </Badge>
                           </div>
@@ -849,7 +851,7 @@ export default function SecurityAudit() {
                             <Badge className={getStatusColor(phi.complianceStatus)}>
                               {phi.complianceStatus}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {phi.encryption}
                             </Badge>
                           </div>

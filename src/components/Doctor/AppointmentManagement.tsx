@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -342,10 +344,10 @@ export default function AppointmentManagement() {
   // Get status color
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'confirmed': return 'bg-green-100 text-green-800 border-green-200';
-      case 'pending': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'urgent': return 'bg-red-100 text-red-800 border-red-200';
-      case 'completed': return 'bg-blue-100 text-blue-800 border-blue-200';
+      case 'confirmed': return 'bg-secondary text-green-800 border-border';
+      case 'pending': return 'bg-secondary text-yellow-800 border-border';
+      case 'urgent': return 'bg-secondary text-red-800 border-border';
+      case 'completed': return 'bg-secondary text-blue-800 border-border';
       case 'cancelled': return 'bg-gray-100 text-gray-800 border-gray-200';
       default: return 'bg-gray-100 text-gray-800 border-gray-200';
     }
@@ -354,9 +356,9 @@ export default function AppointmentManagement() {
   // Get priority color
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'high': return 'bg-red-50 border-red-200';
-      case 'normal': return 'bg-green-50 border-green-200';
-      case 'low': return 'bg-blue-50 border-blue-200';
+      case 'high': return 'bg-secondary border-border';
+      case 'normal': return 'bg-secondary border-border';
+      case 'low': return 'bg-secondary border-border';
       default: return 'bg-gray-50 border-gray-200';
     }
   };
@@ -364,10 +366,10 @@ export default function AppointmentManagement() {
   // Get queue status color
   const getQueueStatusColor = (status: string) => {
     switch (status) {
-      case 'checked-in': return 'bg-green-100 text-green-800';
-      case 'scheduled': return 'bg-blue-100 text-blue-800';
-      case 'emergency': return 'bg-red-100 text-red-800';
-      case 'waiting': return 'bg-yellow-100 text-yellow-800';
+      case 'checked-in': return 'bg-secondary text-green-800';
+      case 'scheduled': return 'bg-secondary text-blue-800';
+      case 'emergency': return 'bg-secondary text-red-800';
+      case 'waiting': return 'bg-secondary text-yellow-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -502,11 +504,11 @@ export default function AppointmentManagement() {
                       Patient Queue ({filteredAppointments.filter(apt => apt.queue.status === 'checked-in').length})
                     </div>
                     <div className="flex items-center space-x-2">
-                      <Badge variant="outline" className="bg-green-100 text-green-800">
+                      <Badge variant="outline" className="bg-secondary text-green-800">
                         <CheckCircle className="h-3 w-3 mr-1" />
                         {filteredAppointments.filter(apt => apt.queue.status === 'checked-in').length} Checked-in
                       </Badge>
-                      <Badge variant="outline" className="bg-blue-100 text-blue-800">
+                      <Badge variant="outline" className="bg-secondary text-blue-800">
                         <Clock className="h-3 w-3 mr-1" />
                         Avg Wait: 25 min
                       </Badge>
@@ -558,13 +560,13 @@ export default function AppointmentManagement() {
                             </div>
                             <div className="flex flex-col space-y-2">
                               {appointment.actions.canStart && (
-                                <Button size="sm" className="bg-green-600 hover:bg-green-700">
+                                <Button size="sm" className="">
                                   <Play className="h-4 w-4 mr-1" />
                                   Start
                                 </Button>
                               )}
                               {appointment.actions.canAccept && (
-                                <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
+                                <Button size="sm" className="">
                                   <CheckCircle className="h-4 w-4 mr-1" />
                                   Accept
                                 </Button>
@@ -722,7 +724,7 @@ export default function AppointmentManagement() {
                             </div>
                             <div className="flex flex-col space-y-2">
                               {appointment.actions.canStart && (
-                                <Button size="sm" className="bg-green-600 hover:bg-green-700">
+                                <Button size="sm" className="">
                                   <Play className="h-4 w-4 mr-1" />
                                   Start
                                 </Button>
@@ -791,7 +793,7 @@ export default function AppointmentManagement() {
                   {filteredAppointments
                     .filter(apt => apt.appointment.status === 'pending')
                     .map((appointment) => (
-                    <div key={appointment.id} className="p-4 border rounded-lg bg-yellow-50 border-yellow-200">
+                    <div key={appointment.id} className="p-4 border rounded-lg bg-secondary border-border">
                       <div className="flex items-center justify-between">
                         <div className="flex-1">
                           <div className="flex items-center space-x-3 mb-2">
@@ -814,7 +816,7 @@ export default function AppointmentManagement() {
                           </div>
                         </div>
                         <div className="flex space-x-2">
-                          <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => handleAccept(appointment.id)}>
+                          <Button size="sm" className="" onClick={() => handleAccept(appointment.id)}>
                             <CheckCircle className="h-4 w-4 mr-1" />
                             Accept
                           </Button>

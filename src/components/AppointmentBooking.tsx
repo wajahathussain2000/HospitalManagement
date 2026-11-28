@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -117,7 +119,7 @@ export function AppointmentBooking({ onBookAppointment, onCancel }: AppointmentB
   return (
     <div className="space-y-6">
       {/* Emergency Section */}
-      <Card className="border-red-200 bg-red-50">
+      <Card className="border-border bg-secondary">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -129,7 +131,7 @@ export function AppointmentBooking({ onBookAppointment, onCancel }: AppointmentB
             </div>
             <Button 
               onClick={handleEmergencyBooking}
-              className="bg-red-600 hover:bg-red-700"
+              className=""
             >
               <Phone className="h-4 w-4 mr-2" />
               Emergency Booking
@@ -249,7 +251,7 @@ export function AppointmentBooking({ onBookAppointment, onCancel }: AppointmentB
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center space-x-3">
-                <div className="bg-blue-100 p-3 rounded-full">
+                <div className="bg-secondary p-3 rounded-full">
                   <User className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>

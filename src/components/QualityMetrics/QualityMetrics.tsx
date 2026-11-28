@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -147,7 +149,7 @@ export default function QualityMetrics() {
                       <TableCell>{measure.rate}%</TableCell>
                       <TableCell>{measure.target}%</TableCell>
                       <TableCell>
-                        <Badge className={measure.metTarget ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                        <Badge className={measure.metTarget ? 'bg-secondary text-green-800' : 'bg-secondary text-red-800'}>
                           {measure.metTarget ? 'Met' : 'Not Met'}
                         </Badge>
                       </TableCell>
@@ -195,8 +197,8 @@ export default function QualityMetrics() {
                       <TableCell>{indicator.benchmark}</TableCell>
                       <TableCell>
                         <Badge className={
-                          indicator.trend === 'improving' ? 'bg-green-100 text-green-800' :
-                          indicator.trend === 'worsening' ? 'bg-red-100 text-red-800' :
+                          indicator.trend === 'improving' ? 'bg-secondary text-green-800' :
+                          indicator.trend === 'worsening' ? 'bg-secondary text-red-800' :
                           'bg-gray-100 text-gray-800'
                         }>
                           {indicator.trend}

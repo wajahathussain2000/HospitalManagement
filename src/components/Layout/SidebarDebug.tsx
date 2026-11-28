@@ -1,5 +1,8 @@
+'use client';
+
 import { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { 
   Activity, 
   Users, 
@@ -25,7 +28,7 @@ interface SidebarDebugProps {
 
 export function SidebarDebug({ isOpen, onToggle }: SidebarDebugProps) {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   
   // Simplified pharmacy navigation for debugging
   const pharmacyItems = [
@@ -46,17 +49,17 @@ export function SidebarDebug({ isOpen, onToggle }: SidebarDebugProps) {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    router.push('/login');
   };
 
   return (
     <div className={cn(
-      "fixed left-0 top-0 h-full bg-blue-900 text-white transition-all duration-300 z-50 flex flex-col",
+      "fixed left-0 top-0 h-full bg-blue-900 text-white transition-colors duration-300 z-50 flex flex-col",
       isOpen ? "w-64" : "w-16"
     )}>
       <div className="flex items-center justify-between p-4 border-b border-blue-800">
         <div className={cn("flex items-center space-x-3", !isOpen && "justify-center")}>
-          <div className="bg-blue-600 p-2 rounded-lg">
+          <div className="bg-primary p-2 rounded-lg">
             <Activity className="h-6 w-6" />
           </div>
           {isOpen && (
@@ -70,7 +73,7 @@ export function SidebarDebug({ isOpen, onToggle }: SidebarDebugProps) {
           variant="ghost"
           size="sm"
           onClick={onToggle}
-          className="text-white hover:bg-blue-800"
+          className=""
         >
           {isOpen ? '←' : '→'}
         </Button>
@@ -80,7 +83,7 @@ export function SidebarDebug({ isOpen, onToggle }: SidebarDebugProps) {
       {isOpen && user && (
         <div className="p-4 border-b border-blue-800">
           <div className="flex items-center space-x-3">
-            <div className="bg-blue-600 p-2 rounded-full">
+            <div className="bg-primary p-2 rounded-full">
               <Users className="h-4 w-4" />
             </div>
             <div className="flex-1 min-w-0">
@@ -98,20 +101,17 @@ export function SidebarDebug({ isOpen, onToggle }: SidebarDebugProps) {
       <nav className="flex-1 overflow-y-auto mt-6">
         <div className="px-2 pb-4">
         {pharmacyItems.map((item) => (
-          <NavLink
+          <Link
             key={item.path}
-            to={item.path}
-            className={({ isActive }) =>
-              cn(
-                  "flex items-center px-4 py-3 text-blue-100 hover:bg-blue-800 hover:text-white transition-colors rounded-lg mx-2 mb-1",
-                isActive && "bg-blue-800 text-white border-r-2 border-blue-400",
-                !isOpen && "justify-center px-4"
-              )
-            }
+            href={item.path}
+            className={cn(
+              "flex items-center px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors rounded-lg mx-2 mb-1",
+              !isOpen && "justify-center px-2"
+            )}
           >
-              <item.icon className="h-5 w-5 flex-shrink-0" />
-              {isOpen && <span className="ml-3 truncate">{item.label}</span>}
-          </NavLink>
+            <item.icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+            {isOpen && <span className="ml-2.5 truncate">{item.label}</span>}
+          </Link>
         ))}
         </div>
       </nav>

@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
@@ -80,11 +82,11 @@ export function PatientSelectionStep({ data, onUpdate }: PatientSelectionStepPro
 
       {/* Selected Patient */}
       {selectedPatient && (
-        <Card className="border-green-200 bg-green-50">
+        <Card className="border-border bg-secondary">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="bg-green-100 p-2 rounded-full">
+                <div className="bg-secondary p-2 rounded-full">
                   <User className="h-5 w-5 text-green-600" />
                 </div>
                 <div>
@@ -92,7 +94,7 @@ export function PatientSelectionStep({ data, onUpdate }: PatientSelectionStepPro
                   <p className="text-green-700">{selectedPatient.name}</p>
                 </div>
               </div>
-              <Badge className="bg-green-100 text-green-800">Selected</Badge>
+              <Badge className="bg-secondary text-green-800">Selected</Badge>
             </div>
             
             <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
@@ -109,7 +111,7 @@ export function PatientSelectionStep({ data, onUpdate }: PatientSelectionStepPro
                 <span>{selectedPatient.insurance}</span>
               </div>
               <div>
-                <Badge variant="outline" className="text-green-700 border-green-300">
+                <Badge variant="outline" className="text-green-700 border-border">
                   {selectedPatient.eligibility}
                 </Badge>
               </div>
@@ -133,7 +135,7 @@ export function PatientSelectionStep({ data, onUpdate }: PatientSelectionStepPro
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <div className="bg-blue-100 p-2 rounded-full">
+                    <div className="bg-secondary p-2 rounded-full">
                       <User className="h-4 w-4 text-blue-600" />
                     </div>
                     <div>

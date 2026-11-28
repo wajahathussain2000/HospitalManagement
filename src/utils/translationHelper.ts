@@ -1,3 +1,4 @@
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
@@ -14,18 +15,18 @@ export const useTranslationHelper = () => {
     // Flex direction
     flexRow: cn("flex", isRTL && "flex-row-reverse"),
     flexRowReverse: cn("flex-row-reverse", !isRTL && "flex-row"),
-    
+
     // Spacing
     spaceX: (size: string = '2') => cn(`space-x-${size}`, isRTL && `space-x-reverse`),
     spaceXReverse: (size: string = '2') => cn(`space-x-reverse space-x-${size}`),
-    
+
     // Margins
     marginLeft: (size: string = '2') => cn(isRTL ? `mr-${size}` : `ml-${size}`),
     marginRight: (size: string = '2') => cn(isRTL ? `ml-${size}` : `mr-${size}`),
-    
+
     // Text alignment
     textAlign: cn(isRTL && "text-right"),
-    
+
     // Padding
     paddingLeft: (size: string = '3') => cn(isRTL ? `pr-${size}` : `pl-${size}`),
     paddingRight: (size: string = '3') => cn(isRTL ? `pl-${size}` : `pr-${size}`),
@@ -53,13 +54,13 @@ export const useTranslationHelper = () => {
   const translate = {
     // Status translations
     status: (key: string) => t(`status.${key}`),
-    
+
     // Form translations
     form: (key: string) => t(`forms.${key}`),
-    
+
     // Validation translations
     validation: (key: string, params?: Record<string, any>) => t(`validation.${key}`, params),
-    
+
     // Common actions
     actions: {
       save: t('common.save'),
@@ -70,19 +71,19 @@ export const useTranslationHelper = () => {
       loading: t('common.loading'),
       search: t('common.search'),
     },
-    
+
     // Navigation
     nav: (key: string) => t(`navigation.${key}`),
-    
+
     // Dashboard specific
     dashboard: (key: string) => t(`dashboard.${key}`),
-    
+
     // Patient specific
     patient: (key: string) => t(`patient.${key}`),
-    
+
     // Doctor specific
     doctor: (key: string) => t(`doctor.${key}`),
-    
+
     // Admin specific
     admin: (key: string) => t(`admin.${key}`),
   };
@@ -108,7 +109,7 @@ export const withTranslation = <P extends object>(
 ) => {
   return (props: P) => {
     const translationHelper = useTranslationHelper();
-    return <Component {...props} translationHelper={translationHelper} />;
+    return React.createElement(Component, { ...props, translationHelper } as P & { translationHelper: ReturnType<typeof useTranslationHelper> });
   };
 };
 
@@ -124,7 +125,7 @@ export const getIconProps = (isRTL: boolean) => ({
  */
 export const getTableHeaderProps = (isRTL: boolean) => ({
   className: cn(
-    "px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider",
+    "px-6 py-3 text-xs font-medium text-muted-foreground",
     isRTL && "text-right"
   ),
 });

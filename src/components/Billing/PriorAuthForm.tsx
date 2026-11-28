@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -195,7 +197,7 @@ export function PriorAuthForm() {
 
         {/* Urgency Alert */}
         {authData.urgency === 'emergency' && (
-          <div className="bg-red-50 border border-red-200 p-4 rounded-lg">
+          <div className="bg-secondary border border-border p-4 rounded-lg">
             <div className="flex items-center space-x-2">
               <AlertTriangle className="h-5 w-5 text-red-600" />
               <span className="font-medium text-red-800">Emergency Request</span>

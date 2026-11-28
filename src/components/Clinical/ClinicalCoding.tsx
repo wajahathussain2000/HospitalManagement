@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -87,9 +89,9 @@ export function ClinicalCoding({ soapNotes }: ClinicalCodingProps) {
   };
 
   const getConfidenceColor = (confidence: number) => {
-    if (confidence >= 0.8) return 'text-green-600 bg-green-50';
-    if (confidence >= 0.6) return 'text-yellow-600 bg-yellow-50';
-    return 'text-red-600 bg-red-50';
+    if (confidence >= 0.8) return 'text-green-600 bg-secondary';
+    if (confidence >= 0.6) return 'text-yellow-600 bg-secondary';
+    return 'text-red-600 bg-secondary';
   };
 
   return (
@@ -171,7 +173,7 @@ export function ClinicalCoding({ soapNotes }: ClinicalCodingProps) {
           <CardContent>
             <div className="space-y-2">
               {selectedCodes.map((code, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-3 bg-secondary border border-border rounded-lg">
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-1">
                       <Badge variant="outline">{code.type}</Badge>

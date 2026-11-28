@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils';
   // 3. Use these patterns for common elements
   
   // Container with RTL support
-  container: (className: string = '') => cn('transition-all duration-300', className),
+  container: (className: string = '') => cn('transition-colors duration-300', className),
   
   // RTL-aware flex container
   flexRow: (className: string = '') => cn('flex', isRTL && 'flex-row-reverse', className),
@@ -56,7 +56,7 @@ import { cn } from '@/lib/utils';
   
   // RTL-aware button
   button: (className: string = '') => cn(
-    'flex items-center justify-center transition-all duration-300',
+    'flex items-center justify-center transition-colors duration-300',
     isRTL && 'flex-row-reverse',
     className
   ),

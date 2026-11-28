@@ -86,7 +86,7 @@ const TRANSLATION_IMPORTS = `import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';`;
 
 // Translation hook template
-const TRANSLATION_HOOK = `  const { t, i18n } = useTranslation();
+const TRANSLATION_HOOK = ` const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';`;
 
 // Function to add translation support to a component
@@ -97,7 +97,7 @@ export function addTranslationSupport(filePath: string): boolean {
 
     // Skip if already has translation support
     if (content.includes('useTranslation') || content.includes('TranslationWrapper')) {
-      console.log(`✅ ${filePath} already has translation support`);
+      console.log(` ${filePath} already has translation support`);
       return false;
     }
 
@@ -127,17 +127,17 @@ export function addTranslationSupport(filePath: string): boolean {
 
     // Write the updated content back to the file
     writeFileSync(fullPath, content, 'utf-8');
-    console.log(`✅ Added translation support to ${filePath}`);
+    console.log(` Added translation support to ${filePath}`);
     return true;
   } catch (error) {
-    console.error(`❌ Failed to add translation support to ${filePath}:`, error);
+    console.error(` Failed to add translation support to ${filePath}:`, error);
     return false;
   }
 }
 
 // Function to batch process all components
 export function batchTranslateComponents(): void {
-  console.log('🚀 Starting batch translation process...');
+  console.log(' Starting batch translation process...');
   
   let successCount = 0;
   let skipCount = 0;
@@ -151,19 +151,19 @@ export function batchTranslateComponents(): void {
         skipCount++;
       }
     } catch (error) {
-      console.error(`❌ Error processing ${filePath}:`, error);
+      console.error(` Error processing ${filePath}:`, error);
     }
   });
   
-  console.log(`\n📊 Batch Translation Results:`);
-  console.log(`✅ Successfully updated: ${successCount} components`);
+  console.log(`\n Batch Translation Results:`);
+  console.log(` Successfully updated: ${successCount} components`);
   console.log(`⏭️  Already had support: ${skipCount} components`);
-  console.log(`📝 Total processed: ${COMPONENTS_TO_TRANSLATE.length} components`);
+  console.log(` Total processed: ${COMPONENTS_TO_TRANSLATE.length} components`);
 }
 
 // Function to check which components need translation
 export function auditComponents(): void {
-  console.log('🔍 Auditing components for translation support...');
+  console.log(' Auditing components for translation support...');
   
   const needsTranslation: string[] = [];
   const hasTranslation: string[] = [];
@@ -179,17 +179,17 @@ export function auditComponents(): void {
         needsTranslation.push(filePath);
       }
     } catch (error) {
-      console.error(`❌ Error reading ${filePath}:`, error);
+      console.error(` Error reading ${filePath}:`, error);
     }
   });
   
-  console.log(`\n📊 Translation Audit Results:`);
-  console.log(`✅ Has translation support: ${hasTranslation.length} components`);
-  console.log(`❌ Needs translation support: ${needsTranslation.length} components`);
+  console.log(`\n Translation Audit Results:`);
+  console.log(` Has translation support: ${hasTranslation.length} components`);
+  console.log(` Needs translation support: ${needsTranslation.length} components`);
   
   if (needsTranslation.length > 0) {
-    console.log(`\n🔧 Components needing translation:`);
-    needsTranslation.forEach(path => console.log(`   - ${path}`));
+    console.log(`\n Components needing translation:`);
+    needsTranslation.forEach(path => console.log(` - ${path}`));
   }
 }
 

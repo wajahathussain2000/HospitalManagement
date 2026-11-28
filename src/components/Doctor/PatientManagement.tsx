@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -224,12 +226,12 @@ export default function PatientManagement() {
 
   const getConditionColor = (condition: string) => {
     const conditionColors: { [key: string]: string } = {
-      'Hypertension': 'bg-red-100 text-red-800',
-      'Diabetes Type 2': 'bg-blue-100 text-blue-800',
-      'Asthma': 'bg-green-100 text-green-800',
-      'Allergic Rhinitis': 'bg-yellow-100 text-yellow-800',
-      'Coronary Artery Disease': 'bg-red-100 text-red-800',
-      'High Cholesterol': 'bg-orange-100 text-orange-800'
+      'Hypertension': 'bg-secondary text-red-800',
+      'Diabetes Type 2': 'bg-secondary text-blue-800',
+      'Asthma': 'bg-secondary text-green-800',
+      'Allergic Rhinitis': 'bg-secondary text-yellow-800',
+      'Coronary Artery Disease': 'bg-secondary text-red-800',
+      'High Cholesterol': 'bg-secondary text-orange-800'
     };
     return conditionColors[condition] || 'bg-gray-100 text-gray-800';
   };
@@ -301,7 +303,7 @@ export default function PatientManagement() {
                 <TableRow key={patient.id}>
                   <TableCell>
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                      <div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
                         <User className="h-5 w-5 text-blue-600" />
                       </div>
                       <div>
@@ -457,7 +459,7 @@ export default function PatientManagement() {
                     <h4 className="font-medium mb-2">Allergies</h4>
                     <div className="flex flex-wrap gap-2">
                       {selectedPatient.allergies.map((allergy, index) => (
-                        <Badge key={index} className="bg-red-100 text-red-800">
+                        <Badge key={index} className="bg-secondary text-red-800">
                           {allergy}
                         </Badge>
                       ))}
@@ -528,7 +530,7 @@ export default function PatientManagement() {
                           <h4 className="font-medium">Prescription - {record.date.toLocaleDateString()}</h4>
                           <p className="text-sm text-gray-600">Prescribed by {record.doctorName}</p>
                         </div>
-                        <Badge className={record.prescriptions.some(p => p.isDispensed) ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>
+                        <Badge className={record.prescriptions.some(p => p.isDispensed) ? 'bg-secondary text-green-800' : 'bg-secondary text-yellow-800'}>
                           {record.prescriptions.some(p => p.isDispensed) ? 'Dispensed' : 'Pending'}
                         </Badge>
                       </div>
@@ -543,7 +545,7 @@ export default function PatientManagement() {
                                 </p>
                                 <p className="text-sm text-gray-600 mt-1">{prescription.instructions}</p>
                               </div>
-                              <Badge variant="outline" className={prescription.isDispensed ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>
+                              <Badge variant="outline" className={prescription.isDispensed ? 'bg-secondary text-green-800' : 'bg-secondary text-yellow-800'}>
                                 {prescription.isDispensed ? 'Dispensed' : 'Pending'}
                               </Badge>
                             </div>

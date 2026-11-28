@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -432,9 +434,9 @@ export default function DoctorBilling() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Paid': return 'bg-green-100 text-green-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Overdue': return 'bg-red-100 text-red-800';
+      case 'Paid': return 'bg-secondary text-green-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Overdue': return 'bg-secondary text-red-800';
       case 'Cancelled': return 'bg-gray-100 text-gray-800';
       default: return 'bg-gray-100 text-gray-800';
     }
@@ -554,21 +556,21 @@ export default function DoctorBilling() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                      <div className="w-3 h-3 bg-primary rounded-full"></div>
                       <span className="text-sm font-medium">Consultation Fees</span>
                     </div>
                     <span className="text-sm font-medium">{billingData.currentMonth.consultationFees.toLocaleString()}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                      <div className="w-3 h-3 bg-primary rounded-full"></div>
                       <span className="text-sm font-medium">Procedure Fees</span>
                     </div>
                     <span className="text-sm font-medium">{billingData.currentMonth.procedureFees.toLocaleString()}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                      <div className="w-3 h-3 bg-primary rounded-full"></div>
                       <span className="text-sm font-medium">Telemedicine Fees</span>
                     </div>
                     <span className="text-sm font-medium">{billingData.currentMonth.telemedicineFees.toLocaleString()}</span>
@@ -592,7 +594,7 @@ export default function DoctorBilling() {
                       <div className="flex items-center space-x-2">
                         <div className="w-20 bg-gray-200 rounded-full h-2">
                           <div 
-                            className="bg-blue-500 h-2 rounded-full" 
+                            className="bg-primary h-2 rounded-full" 
                             style={{ width: `${(month.earnings / 16000) * 100}%` }}
                           ></div>
                         </div>
@@ -667,7 +669,7 @@ export default function DoctorBilling() {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-4">
                           <Avatar className="h-12 w-12">
-                            <AvatarFallback className="bg-blue-100 text-blue-800">
+                            <AvatarFallback className="bg-secondary text-blue-800">
                               {consultation.patient.name.split(' ').map(n => n[0]).join('')}
                             </AvatarFallback>
                           </Avatar>
@@ -760,9 +762,9 @@ export default function DoctorBilling() {
                     <div key={index} className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
                         <div className={`w-3 h-3 rounded-full ${
-                          index === 0 ? 'bg-blue-500' : 
-                          index === 1 ? 'bg-green-500' : 
-                          index === 2 ? 'bg-purple-500' : 'bg-red-500'
+                          index === 0 ? 'bg-primary' : 
+                          index === 1 ? 'bg-primary' : 
+                          index === 2 ? 'bg-primary' : 'bg-red-500'
                         }`}></div>
                         <span className="text-sm font-medium">{type.type}</span>
                       </div>
@@ -789,8 +791,8 @@ export default function DoctorBilling() {
                     <div key={index} className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
                         <div className={`w-3 h-3 rounded-full ${
-                          index === 0 ? 'bg-blue-500' : 
-                          index === 1 ? 'bg-green-500' : 'bg-purple-500'
+                          index === 0 ? 'bg-primary' : 
+                          index === 1 ? 'bg-primary' : 'bg-primary'
                         }`}></div>
                         <span className="text-sm font-medium">{method.method}</span>
                       </div>
@@ -911,7 +913,7 @@ export default function DoctorBilling() {
             <DialogTitle className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                  <AvatarFallback className="bg-secondary text-blue-800">
                     {selectedPatient?.patient.name.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>

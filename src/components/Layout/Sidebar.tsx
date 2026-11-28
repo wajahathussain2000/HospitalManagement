@@ -1,5 +1,10 @@
+'use client';
 
-import { NavLink, useNavigate } from 'react-router-dom';
+
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { 
   Activity, 
   Users, 
@@ -51,7 +56,7 @@ import {
   Cpu,
   Truck,
   Globe,
-  Link,
+  Link as LinkIcon,
   Rocket,
   RotateCcw,
   ShoppingCart,
@@ -110,7 +115,7 @@ const getNavGroups = (userRole: string, t: any): NavGroup[] => {
         { icon: UserCheck, label: t('navigation.doctorManagement'), path: '/admin/doctors', roles: [UserRole.ADMIN, UserRole.SUPER_ADMIN] },
         { icon: Shield, label: t('navigation.systemSettings'), path: '/admin/settings', roles: [UserRole.ADMIN, UserRole.SUPER_ADMIN] },
         { icon: Shield, label: 'Compliance', path: '/compliance', roles: [UserRole.ADMIN, UserRole.SUPER_ADMIN] },
-        { icon: Link, label: 'HL7/FHIR Integration', path: '/integration/hl7-fhir', roles: [UserRole.ADMIN, UserRole.SUPER_ADMIN] }
+        { icon: LinkIcon, label: 'HL7/FHIR Integration', path: '/integration/hl7-fhir', roles: [UserRole.ADMIN, UserRole.SUPER_ADMIN] }
       ],
       roles: [UserRole.ADMIN, UserRole.SUPER_ADMIN]
     },
@@ -386,130 +391,142 @@ const getNavGroups = (userRole: string, t: any): NavGroup[] => {
 
 export function Sidebar({ isOpen, onToggle }: SidebarProps) {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
+  const pathname = usePathname();
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
-  
+
   const navGroups = getNavGroups(user?.role || 'patient', t);
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    router.push('/login');
   };
 
   const renderNavItem = (item: NavItem, isInGroup: boolean = false) => {
+    const isActive = pathname === item.path;
     return (
-      <NavLink
+      <Link
         key={item.path}
-        to={item.path}
-        className={({ isActive }) =>
-          cn(
-            "flex items-center px-4 py-2.5 text-blue-100 dark:text-gray-300 hover:bg-blue-800 dark:hover:bg-gray-700 hover:text-white transition-colors rounded-lg",
-            isActive && "bg-blue-800 dark:bg-blue-600 text-white",
-            !isOpen && "justify-center px-4",
-            isRTL && "flex-row-reverse",
-            isInGroup && "ml-4"
-          )
-        }
+        href={item.path}
+        className={cn(
+          'flex items-center h-8 px-3 text-sm rounded-lg transition-colors duration-150',
+          isActive
+            ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+            : 'text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
+          !isOpen && 'justify-center px-2',
+          isRTL && 'flex-row-reverse',
+          isInGroup && isOpen && (isRTL ? 'mr-3' : 'ml-3')
+        )}
       >
-        <item.icon className="h-4 w-4 flex-shrink-0" />
-        {isOpen && <span className={cn("truncate text-sm", isRTL ? "mr-3" : "ml-3")}>{item.label}</span>}
-      </NavLink>
+        <item.icon className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+        {isOpen && (
+          <span className={cn('truncate', isRTL ? 'mr-2.5' : 'ml-2.5')}>{item.label}</span>
+        )}
+      </Link>
     );
   };
 
   return (
-    <div className={cn(
-      "fixed top-0 h-full bg-blue-900 dark:bg-gray-900 text-white transition-all duration-300 z-50 flex flex-col",
-      isOpen ? "w-64" : "w-16",
-      isRTL ? "right-0" : "left-0"
-    )}>
-      <div className={cn("flex items-center justify-between p-4 border-b border-blue-800 dark:border-gray-700", isRTL && "flex-row-reverse")}>
-        <div className={cn("flex items-center", isRTL ? "space-x-reverse space-x-3" : "space-x-3", !isOpen && "justify-center")}>
-          <div className="bg-blue-600 dark:bg-blue-700 p-2 rounded-lg">
-            <Activity className="h-6 w-6" />
-          </div>
+    <aside
+      className={cn(
+        'fixed top-0 h-full bg-sidebar text-sidebar-foreground border-border transition-[width] duration-200 ease-unslop z-40 flex flex-col',
+        isOpen ? 'w-64' : 'w-16',
+        isRTL ? 'right-0 border-l' : 'left-0 border-r'
+      )}
+    >
+      <div
+        className={cn(
+          'h-14 flex items-center justify-between px-4 border-b border-sidebar-border',
+          isRTL && 'flex-row-reverse'
+        )}
+      >
+        <div
+          className={cn(
+            'flex items-center gap-2.5 min-w-0',
+            isRTL && 'flex-row-reverse',
+            !isOpen && 'justify-center w-full'
+          )}
+        >
+          <Activity className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.75} />
           {isOpen && (
-            <div className={cn("text-right", !isRTL && "text-left")}>
-              <h1 className="font-bold text-lg">{t('common.hospitalManagement')}</h1>
-              <p className="text-blue-200 dark:text-gray-300 text-sm">{t('common.healthcareSystem')}</p>
-            </div>
+            <span className="font-medium text-sm text-foreground truncate">
+              {t('common.hospitalManagement')}
+            </span>
           )}
         </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={onToggle}
-          className="text-white hover:bg-blue-800 dark:hover:bg-gray-700"
-        >
-          {isOpen ? (isRTL ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />) : (isRTL ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />)}
-        </Button>
+        {isOpen && (
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onToggle}
+            aria-label="Collapse sidebar"
+            className="h-7 w-7 text-muted-foreground hover:text-foreground shrink-0"
+          >
+            {isRTL ? <ChevronRight className="h-4 w-4" strokeWidth={1.5} /> : <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />}
+          </Button>
+        )}
       </div>
 
-      {/* User Info */}
       {isOpen && user && (
-        <div className="p-4 border-b border-blue-800 dark:border-gray-700">
-          <div className={cn("flex items-center", isRTL ? "space-x-reverse space-x-3" : "space-x-3")}>
-            <div className="bg-blue-600 dark:bg-blue-700 p-2 rounded-full">
-              <User className="h-4 w-4" />
+        <div className="px-4 py-3 border-b border-sidebar-border">
+          <div className={cn('flex items-center gap-2.5', isRTL && 'flex-row-reverse')}>
+            <div className="h-7 w-7 rounded-md bg-sidebar-accent flex items-center justify-center shrink-0">
+              <User className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className={cn("text-sm font-medium truncate", isRTL && "text-right")}>
+              <p className={cn('text-sm font-medium text-foreground truncate', isRTL && 'text-right')}>
                 {user.firstName} {user.lastName}
               </p>
-              <p className={cn("text-xs text-blue-200 dark:text-gray-300 capitalize", isRTL && "text-right")}>
-                {user.role.replace('_', ' ')}
+              <p className={cn('text-xs text-muted-foreground capitalize truncate', isRTL && 'text-right')}>
+                {String(user.role).replace(/_/g, ' ')}
               </p>
             </div>
           </div>
         </div>
       )}
 
-      <nav className="flex-1 overflow-y-auto mt-2 scrollbar-hide">
-        <div className="px-2 pb-4">
+      <nav className="flex-1 overflow-y-auto py-3 scrollbar-hide">
+        <div className="px-2">
           {isOpen ? (
             <Accordion type="multiple" className="w-full" defaultValue={[]}>
               {navGroups.map((group, groupIndex) => {
-                // Filter items for current user role
-                const filteredItems = group.items.filter(item => 
+                const filteredItems = group.items.filter((item) =>
                   item.roles.includes(user?.role as UserRole)
                 );
 
-                // Skip empty groups
                 if (filteredItems.length === 0) return null;
 
-                // If group has no title (like Dashboard), render items directly
                 if (!group.title) {
                   return (
-                    <div key={`group-${groupIndex}`} className="mb-2">
-                      {filteredItems.map(item => renderNavItem(item, false))}
+                    <div key={`group-${groupIndex}`} className="mb-2 space-y-0.5">
+                      {filteredItems.map((item) => renderNavItem(item, false))}
                     </div>
                   );
                 }
 
-                // Render accordion group
                 return (
-                  <AccordionItem 
-                    key={`group-${groupIndex}`} 
+                  <AccordionItem
+                    key={`group-${groupIndex}`}
                     value={`group-${groupIndex}`}
                     className="border-none mb-1"
                   >
-                    <AccordionTrigger 
+                    <AccordionTrigger
                       className={cn(
-                        "px-4 py-2.5 hover:bg-blue-800 dark:hover:bg-gray-700 rounded-lg text-blue-100 dark:text-gray-300 hover:text-white [&>svg]:text-blue-100 [&>svg]:dark:text-gray-300",
-                        isRTL && "flex-row-reverse"
+                        'px-3 py-2 h-8 hover:bg-sidebar-accent/60 rounded-lg text-sidebar-foreground hover:text-sidebar-accent-foreground hover:no-underline [&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:text-muted-foreground',
+                        isRTL && 'flex-row-reverse'
                       )}
                     >
-                      <div className={cn("flex items-center flex-1", isRTL && "flex-row-reverse")}>
-                        <group.icon className="h-4 w-4 flex-shrink-0" />
-                        <span className={cn("text-sm font-medium truncate", isRTL ? "mr-3" : "ml-3")}>
+                      <div className={cn('flex items-center flex-1 min-w-0', isRTL && 'flex-row-reverse')}>
+                        <group.icon className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+                        <span className={cn('text-sm font-normal truncate', isRTL ? 'mr-2.5' : 'ml-2.5')}>
                           {group.title}
                         </span>
                       </div>
                     </AccordionTrigger>
-                    <AccordionContent className="pb-1 pt-1">
-                      <div className="space-y-1">
-                        {filteredItems.map(item => renderNavItem(item, true))}
+                    <AccordionContent className="pb-1 pt-0.5">
+                      <div className="space-y-0.5">
+                        {filteredItems.map((item) => renderNavItem(item, true))}
                       </div>
                     </AccordionContent>
                   </AccordionItem>
@@ -517,16 +534,13 @@ export function Sidebar({ isOpen, onToggle }: SidebarProps) {
               })}
             </Accordion>
           ) : (
-            // Collapsed sidebar - show icons only
             <div className="space-y-1">
               {navGroups.map((group, groupIndex) => {
-                const filteredItems = group.items.filter(item => 
+                const filteredItems = group.items.filter((item) =>
                   item.roles.includes(user?.role as UserRole)
                 );
                 return filteredItems.map((item, itemIndex) => (
-                  <div key={`${groupIndex}-${itemIndex}`} className="mb-1">
-                    {renderNavItem(item, false)}
-                  </div>
+                  <div key={`${groupIndex}-${itemIndex}`}>{renderNavItem(item, false)}</div>
                 ));
               })}
             </div>
@@ -534,20 +548,17 @@ export function Sidebar({ isOpen, onToggle }: SidebarProps) {
         </div>
       </nav>
 
-      {/* Logout Button */}
-      <div className="p-4 border-t border-blue-800 dark:border-gray-700 mt-auto">
+      <div className="p-3 border-t border-sidebar-border mt-auto">
         <Button
           onClick={handleLogout}
           variant="outline"
-          className={cn(
-            "w-full text-white border-red-500 bg-red-600 hover:bg-red-700 hover:text-white",
-            isRTL && "flex-row-reverse"
-          )}
+          size="sm"
+          className={cn('w-full justify-start gap-2 text-muted-foreground hover:text-foreground', !isOpen && 'justify-center px-0', isRTL && 'flex-row-reverse')}
         >
-          <LogOut className="h-4 w-4" />
-          {isOpen && <span className={cn(isRTL ? "mr-2" : "ml-2")}>{t('navigation.logout')}</span>}
+          <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+          {isOpen && <span>{t('navigation.logout')}</span>}
         </Button>
       </div>
-    </div>
+    </aside>
   );
 }

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -180,15 +182,15 @@ export default function EquipmentManagement() {
   const getStatusBadge = (equipment: Equipment) => {
     switch (equipment.status) {
       case 'active':
-        return <Badge className="bg-green-100 text-green-800">Active</Badge>;
+        return <Badge className="bg-secondary text-green-800">Active</Badge>;
       case 'maintenance':
-        return <Badge className="bg-yellow-100 text-yellow-800">Maintenance</Badge>;
+        return <Badge className="bg-secondary text-yellow-800">Maintenance</Badge>;
       case 'repair':
-        return <Badge className="bg-red-100 text-red-800">Repair</Badge>;
+        return <Badge className="bg-secondary text-red-800">Repair</Badge>;
       case 'retired':
         return <Badge className="bg-gray-100 text-gray-800">Retired</Badge>;
       case 'quarantine':
-        return <Badge className="bg-orange-100 text-orange-800">Quarantine</Badge>;
+        return <Badge className="bg-secondary text-orange-800">Quarantine</Badge>;
       default:
         return <Badge className="bg-gray-100 text-gray-800">Unknown</Badge>;
     }
@@ -197,13 +199,13 @@ export default function EquipmentManagement() {
   const getCriticalityBadge = (criticality: string) => {
     switch (criticality) {
       case 'Critical':
-        return <Badge className="bg-red-100 text-red-800">Critical</Badge>;
+        return <Badge className="bg-secondary text-red-800">Critical</Badge>;
       case 'High':
-        return <Badge className="bg-orange-100 text-orange-800">High</Badge>;
+        return <Badge className="bg-secondary text-orange-800">High</Badge>;
       case 'Medium':
-        return <Badge className="bg-yellow-100 text-yellow-800">Medium</Badge>;
+        return <Badge className="bg-secondary text-yellow-800">Medium</Badge>;
       case 'Low':
-        return <Badge className="bg-green-100 text-green-800">Low</Badge>;
+        return <Badge className="bg-secondary text-green-800">Low</Badge>;
       default:
         return <Badge className="bg-gray-100 text-gray-800">Unknown</Badge>;
     }
@@ -519,7 +521,7 @@ export default function EquipmentManagement() {
                 <TableRow key={item.id}>
                   <TableCell>
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                      <div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
                         <Wrench className="h-5 w-5 text-blue-600" />
                       </div>
                       <div>

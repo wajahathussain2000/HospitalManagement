@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -23,7 +25,7 @@ export const TranslationWrapper: React.FC<TranslationWrapperProps> = ({
   return (
     <div 
       className={cn(
-        'transition-all duration-300',
+        'transition-colors duration-300',
         isRTL && 'rtl',
         className
       )}
@@ -103,7 +105,7 @@ export const TranslatedText: React.FC<{
   return (
     <span 
       className={cn(
-        'transition-all duration-300',
+        'transition-colors duration-300',
         isRTL && 'text-right',
         className
       )}
@@ -129,7 +131,7 @@ export const TranslatedInput: React.FC<{
     <input
       {...props}
       className={cn(
-        'transition-all duration-300',
+        'transition-colors duration-300',
         'dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100',
         isRTL && 'text-right',
         className
@@ -157,7 +159,7 @@ export const TranslatedButton: React.FC<{
     <button
       {...props}
       className={cn(
-        'transition-all duration-300',
+        'transition-colors duration-300',
         'flex items-center justify-center',
         isRTL && 'flex-row-reverse',
         className
@@ -188,7 +190,7 @@ export const TranslatedCard: React.FC<{
     <div
       {...props}
       className={cn(
-        'transition-all duration-300',
+        'transition-colors duration-300',
         'bg-white dark:bg-gray-800',
         'border border-gray-200 dark:border-gray-700',
         'rounded-lg shadow-sm',

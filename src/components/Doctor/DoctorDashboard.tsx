@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -183,13 +185,13 @@ export default function DoctorDashboard() {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'urgent':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'high':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       case 'medium':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'low':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -198,13 +200,13 @@ export default function DoctorDashboard() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'completed':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'in_progress':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'scheduled':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'cancelled':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -239,7 +241,7 @@ export default function DoctorDashboard() {
                 <p className="text-sm font-medium text-gray-600">Today's Appointments</p>
                 <p className="text-2xl font-bold text-blue-600">{todayStats.totalAppointments}</p>
               </div>
-              <div className="p-3 rounded-full bg-blue-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Calendar className="h-6 w-6 text-blue-600" />
               </div>
             </div>
@@ -252,7 +254,7 @@ export default function DoctorDashboard() {
                 <p className="text-sm font-medium text-gray-600">Completed</p>
                 <p className="text-2xl font-bold text-green-600">{todayStats.completedAppointments}</p>
               </div>
-              <div className="p-3 rounded-full bg-green-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <CheckCircle className="h-6 w-6 text-green-600" />
               </div>
             </div>
@@ -265,7 +267,7 @@ export default function DoctorDashboard() {
                 <p className="text-sm font-medium text-gray-600">Pending</p>
                 <p className="text-2xl font-bold text-yellow-600">{todayStats.pendingAppointments}</p>
               </div>
-              <div className="p-3 rounded-full bg-yellow-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Clock className="h-6 w-6 text-yellow-600" />
               </div>
             </div>
@@ -278,7 +280,7 @@ export default function DoctorDashboard() {
                 <p className="text-sm font-medium text-gray-600">Emergency</p>
                 <p className="text-2xl font-bold text-red-600">{todayStats.emergencyCases}</p>
               </div>
-              <div className="p-3 rounded-full bg-red-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <AlertTriangle className="h-6 w-6 text-red-600" />
               </div>
             </div>
@@ -291,7 +293,7 @@ export default function DoctorDashboard() {
                 <p className="text-sm font-medium text-gray-600">Telemedicine</p>
                 <p className="text-2xl font-bold text-purple-600">{todayStats.telemedicineSessions}</p>
               </div>
-              <div className="p-3 rounded-full bg-purple-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Video className="h-6 w-6 text-purple-600" />
               </div>
             </div>
@@ -304,7 +306,7 @@ export default function DoctorDashboard() {
                 <p className="text-sm font-medium text-gray-600">Today's Revenue</p>
                 <p className="text-2xl font-bold text-emerald-600">₹{todayStats.revenue}</p>
               </div>
-              <div className="p-3 rounded-full bg-emerald-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <TrendingUp className="h-6 w-6 text-emerald-600" />
               </div>
             </div>
@@ -336,7 +338,7 @@ export default function DoctorDashboard() {
                   {todayAppointments.map((appointment) => (
                     <div key={appointment.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                           {getAppointmentTypeIcon(appointment.type)}
                         </div>
                         <div>
@@ -380,7 +382,7 @@ export default function DoctorDashboard() {
                   {recentPatients.map((patient) => (
                     <div key={patient.id} className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                           <User className="h-6 w-6 text-green-600" />
                         </div>
                         <div>
@@ -424,7 +426,7 @@ export default function DoctorDashboard() {
                 {todayAppointments.map((appointment) => (
                   <div key={appointment.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                         {getAppointmentTypeIcon(appointment.type)}
                       </div>
                       <div>
@@ -438,7 +440,7 @@ export default function DoctorDashboard() {
                             {appointment.status}
                           </Badge>
                           {appointment.isTelemedicine && (
-                            <Badge className="bg-purple-100 text-purple-800">
+                            <Badge className="bg-secondary text-purple-800">
                               <Video className="h-3 w-3 mr-1" />
                               Telemedicine
                             </Badge>
@@ -482,7 +484,7 @@ export default function DoctorDashboard() {
                 {recentPatients.map((patient) => (
                   <div key={patient.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                         <User className="h-6 w-6 text-green-600" />
                       </div>
                       <div>

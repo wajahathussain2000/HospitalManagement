@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -70,7 +72,7 @@ export function SOAPNotes({ patientId }: SOAPNotesProps) {
           <Button
             variant="outline"
             onClick={isRecording ? stopRecording : startRecording}
-            className={isRecording ? 'bg-red-50 text-red-600' : ''}
+            className={isRecording ? 'bg-secondary text-red-600' : ''}
           >
             <Mic className="h-4 w-4 mr-2" />
             {isRecording ? 'Stop Recording' : 'Voice Input'}

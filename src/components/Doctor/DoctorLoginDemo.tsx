@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -44,7 +46,7 @@ export default function DoctorLoginDemo() {
       consultationFee: 200,
       workingHours: '09:00 - 17:00',
       qualifications: ['MD', 'FACC'],
-      color: 'bg-red-100 text-red-800'
+      color: 'bg-secondary text-red-800'
     },
     {
       id: 'DOC002',
@@ -56,7 +58,7 @@ export default function DoctorLoginDemo() {
       consultationFee: 180,
       workingHours: '08:00 - 16:00',
       qualifications: ['MD', 'PhD'],
-      color: 'bg-blue-100 text-blue-800'
+      color: 'bg-secondary text-blue-800'
     },
     {
       id: 'DOC003',
@@ -68,7 +70,7 @@ export default function DoctorLoginDemo() {
       consultationFee: 220,
       workingHours: '07:00 - 15:00',
       qualifications: ['MD', 'FACS'],
-      color: 'bg-green-100 text-green-800'
+      color: 'bg-secondary text-green-800'
     },
     {
       id: 'DOC004',
@@ -80,7 +82,7 @@ export default function DoctorLoginDemo() {
       consultationFee: 150,
       workingHours: '08:30 - 16:30',
       qualifications: ['MD', 'FAAP'],
-      color: 'bg-yellow-100 text-yellow-800'
+      color: 'bg-secondary text-yellow-800'
     },
     {
       id: 'DOC005',
@@ -92,7 +94,7 @@ export default function DoctorLoginDemo() {
       consultationFee: 300,
       workingHours: '06:00 - 18:00',
       qualifications: ['MD', 'FACEP'],
-      color: 'bg-purple-100 text-purple-800'
+      color: 'bg-secondary text-purple-800'
     }
   ];
 

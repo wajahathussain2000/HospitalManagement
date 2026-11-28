@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -56,8 +58,8 @@ export default function CarePlans() {
                     </TableCell>
                     <TableCell>
                       <Badge className={
-                        plan.status === 'active' ? 'bg-green-100 text-green-800' :
-                        plan.status === 'completed' ? 'bg-blue-100 text-blue-800' :
+                        plan.status === 'active' ? 'bg-secondary text-green-800' :
+                        plan.status === 'completed' ? 'bg-secondary text-blue-800' :
                         'bg-gray-100 text-gray-800'
                       }>
                         {plan.status}

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -552,19 +554,19 @@ export default function AnatomicPathologyCytology() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Processing': return 'bg-yellow-100 text-yellow-800';
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Ready for Review': return 'bg-blue-100 text-blue-800';
-      case 'Draft': return 'bg-yellow-100 text-yellow-800';
-      case 'Final': return 'bg-green-100 text-green-800';
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Processing': return 'bg-secondary text-yellow-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Ready for Review': return 'bg-secondary text-blue-800';
+      case 'Draft': return 'bg-secondary text-yellow-800';
+      case 'Final': return 'bg-secondary text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Pass': return 'bg-green-100 text-green-800';
-      case 'Fail': return 'bg-red-100 text-red-800';
-      case 'Good': return 'bg-green-100 text-green-800';
-      case 'Fair': return 'bg-yellow-100 text-yellow-800';
-      case 'Poor': return 'bg-red-100 text-red-800';
+      case 'Pass': return 'bg-secondary text-green-800';
+      case 'Fail': return 'bg-secondary text-red-800';
+      case 'Good': return 'bg-secondary text-green-800';
+      case 'Fair': return 'bg-secondary text-yellow-800';
+      case 'Poor': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -743,7 +745,7 @@ export default function AnatomicPathologyCytology() {
                             <Badge className={getStatusColor(specimen.status)}>
                               {specimen.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {specimen.priority}
                             </Badge>
                           </div>

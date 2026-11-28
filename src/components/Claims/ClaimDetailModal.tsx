@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import {
@@ -77,11 +79,11 @@ export function ClaimDetailModal({ claim, isOpen, onClose, onSave }: ClaimDetail
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'approved': return 'bg-green-100 text-green-800';
-      case 'pending': return 'bg-yellow-100 text-yellow-800';
-      case 'denied': return 'bg-red-100 text-red-800';
-      case 'processing': return 'bg-blue-100 text-blue-800';
-      case 'resubmitted': return 'bg-purple-100 text-purple-800';
+      case 'approved': return 'bg-secondary text-green-800';
+      case 'pending': return 'bg-secondary text-yellow-800';
+      case 'denied': return 'bg-secondary text-red-800';
+      case 'processing': return 'bg-secondary text-blue-800';
+      case 'resubmitted': return 'bg-secondary text-purple-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -338,7 +340,7 @@ export function ClaimDetailModal({ claim, isOpen, onClose, onSave }: ClaimDetail
                 <div className="space-y-4">
                   {claimHistory.map((entry, index) => (
                     <div key={index} className="flex items-start space-x-4 pb-4 border-b last:border-b-0">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                       <div className="flex-1">
                         <div className="flex justify-between items-start">
                           <div>

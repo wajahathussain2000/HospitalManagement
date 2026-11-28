@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -447,8 +449,8 @@ export default function FeedbackRatings() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Responded': return 'bg-green-100 text-green-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
+      case 'Responded': return 'bg-secondary text-green-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
       case 'Archived': return 'bg-gray-100 text-gray-800';
       default: return 'bg-gray-100 text-gray-800';
     }
@@ -688,7 +690,7 @@ export default function FeedbackRatings() {
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-2">
                           <div
-                            className="bg-blue-600 h-2 rounded-full"
+                            className="bg-primary h-2 rounded-full"
                             style={{ width: `${(category.rating / 5) * 100}%` }}
                           ></div>
                         </div>
@@ -776,7 +778,7 @@ export default function FeedbackRatings() {
                       </div>
                       
                       {feedback.response && (
-                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="bg-secondary border border-border rounded-lg p-3">
                           <div className="flex items-center space-x-2 mb-2">
                             <span className="text-sm font-medium text-blue-900">Your Response</span>
                             <span className="text-xs text-blue-700">{feedback.response.date}</span>
@@ -835,7 +837,7 @@ export default function FeedbackRatings() {
                     <span className="text-sm text-gray-600">Wait Time</span>
                     <div className="flex items-center space-x-2">
                       <div className="w-20 bg-gray-200 rounded-full h-2">
-                        <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '76%' }}></div>
+                        <div className="bg-primary h-2 rounded-full" style={{ width: '76%' }}></div>
                       </div>
                       <span className="text-sm font-medium">3.8/5</span>
                     </div>
@@ -844,7 +846,7 @@ export default function FeedbackRatings() {
                     <span className="text-sm text-gray-600">Facilities</span>
                     <div className="flex items-center space-x-2">
                       <div className="w-20 bg-gray-200 rounded-full h-2">
-                        <div className="bg-blue-500 h-2 rounded-full" style={{ width: '86%' }}></div>
+                        <div className="bg-primary h-2 rounded-full" style={{ width: '86%' }}></div>
                       </div>
                       <span className="text-sm font-medium">4.3/5</span>
                     </div>

@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -86,10 +88,10 @@ export function AIDocumentationAssistant({ currentNotes, onSuggestion }: AIDocum
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'completion': return 'bg-blue-50 text-blue-700 border-blue-200';
-      case 'improvement': return 'bg-green-50 text-green-700 border-green-200';
-      case 'coding': return 'bg-purple-50 text-purple-700 border-purple-200';
-      case 'alert': return 'bg-red-50 text-red-700 border-red-200';
+      case 'completion': return 'bg-secondary text-blue-700 border-border';
+      case 'improvement': return 'bg-secondary text-green-700 border-border';
+      case 'coding': return 'bg-secondary text-purple-700 border-border';
+      case 'alert': return 'bg-secondary text-red-700 border-border';
       default: return 'bg-gray-50 text-gray-700 border-gray-200';
     }
   };

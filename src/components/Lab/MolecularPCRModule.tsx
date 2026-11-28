@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -590,19 +592,19 @@ export default function MolecularPCRModule() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Online': return 'bg-green-100 text-green-800';
-      case 'Offline': return 'bg-red-100 text-red-800';
-      case 'Positive': return 'bg-red-100 text-red-800';
-      case 'Negative': return 'bg-green-100 text-green-800';
-      case 'Detected': return 'bg-red-100 text-red-800';
-      case 'Not Detected': return 'bg-green-100 text-green-800';
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Low': return 'bg-yellow-100 text-yellow-800';
-      case 'Resolved': return 'bg-green-100 text-green-800';
-      case 'Under Investigation': return 'bg-yellow-100 text-yellow-800';
+      case 'Active': return 'bg-secondary text-green-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Online': return 'bg-secondary text-green-800';
+      case 'Offline': return 'bg-secondary text-red-800';
+      case 'Positive': return 'bg-secondary text-red-800';
+      case 'Negative': return 'bg-secondary text-green-800';
+      case 'Detected': return 'bg-secondary text-red-800';
+      case 'Not Detected': return 'bg-secondary text-green-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Low': return 'bg-secondary text-yellow-800';
+      case 'Resolved': return 'bg-secondary text-green-800';
+      case 'Under Investigation': return 'bg-secondary text-yellow-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };

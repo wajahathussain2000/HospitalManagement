@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -423,13 +425,13 @@ export default function WardManagementEnhanced() {
   const getConditionColor = (condition: string) => {
     switch (condition) {
       case 'Stable':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'Critical':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'Improving':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'Deteriorating':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -438,13 +440,13 @@ export default function WardManagementEnhanced() {
   const getBedStatusColor = (status: string) => {
     switch (status) {
       case 'Available':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'Occupied':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'Maintenance':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'Reserved':
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-secondary text-purple-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -634,7 +636,7 @@ export default function WardManagementEnhanced() {
 
       {/* Analytics Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -649,7 +651,7 @@ export default function WardManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -664,7 +666,7 @@ export default function WardManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -679,7 +681,7 @@ export default function WardManagementEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -760,12 +762,12 @@ export default function WardManagementEnhanced() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center space-x-2">
-                    <div className="p-2 bg-blue-100 rounded-full">
+                    <div className="p-2 bg-secondary rounded-full">
                       {getWardTypeIcon(ward.type)}
                     </div>
                     <span>{ward.name}</span>
                   </CardTitle>
-                  <Badge className={ward.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                  <Badge className={ward.isActive ? 'bg-secondary text-green-800' : 'bg-secondary text-red-800'}>
                     {ward.isActive ? 'Active' : 'Inactive'}
                   </Badge>
                 </div>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -699,20 +701,20 @@ export default function LabCoreSetup() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Maintenance': return 'bg-yellow-100 text-yellow-800';
-      case 'Offline': return 'bg-red-100 text-red-800';
+      case 'Maintenance': return 'bg-secondary text-yellow-800';
+      case 'Offline': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'STAT': return 'bg-red-100 text-red-800';
-      case 'High': return 'bg-orange-100 text-orange-800';
-      case 'Routine': return 'bg-blue-100 text-blue-800';
-      case 'Exception': return 'bg-purple-100 text-purple-800';
+      case 'STAT': return 'bg-secondary text-red-800';
+      case 'High': return 'bg-secondary text-orange-800';
+      case 'Routine': return 'bg-secondary text-blue-800';
+      case 'Exception': return 'bg-secondary text-purple-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };

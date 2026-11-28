@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';

@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -96,7 +98,7 @@ export function DiagnosisStep({ data, onUpdate }: DiagnosisStepProps) {
                   <div className="flex items-center space-x-2">
                     <Badge>{diagnosis.icdCode}</Badge>
                     {diagnosis.primary && (
-                      <Badge variant="default" className="bg-blue-100 text-blue-800">
+                      <Badge variant="default" className="bg-secondary text-blue-800">
                         <Star className="h-3 w-3 mr-1" />
                         Primary
                       </Badge>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -468,7 +470,7 @@ export default function DoctorAnalytics() {
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-2">
                           <div
-                            className="bg-blue-600 h-2 rounded-full"
+                            className="bg-primary h-2 rounded-full"
                             style={{ width: `${value}%` }}
                           ></div>
                         </div>
@@ -597,7 +599,7 @@ export default function DoctorAnalytics() {
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-2">
                           <div
-                            className="bg-blue-600 h-2 rounded-full"
+                            className="bg-primary h-2 rounded-full"
                             style={{ width: `${disease.percentage}%` }}
                           ></div>
                         </div>
@@ -660,7 +662,7 @@ export default function DoctorAnalytics() {
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-2">
                           <div
-                            className="bg-green-600 h-2 rounded-full"
+                            className="bg-primary h-2 rounded-full"
                             style={{ width: `${test.percentage}%` }}
                           ></div>
                         </div>
@@ -723,7 +725,7 @@ export default function DoctorAnalytics() {
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-2">
                           <div
-                            className="bg-purple-600 h-2 rounded-full"
+                            className="bg-primary h-2 rounded-full"
                             style={{ width: `${medication.percentage * 10}%` }}
                           ></div>
                         </div>

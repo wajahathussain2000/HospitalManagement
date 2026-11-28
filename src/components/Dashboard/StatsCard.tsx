@@ -1,3 +1,5 @@
+'use client';
+
 
 import { LucideIcon } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,7 +26,7 @@ export function StatsCard({ title, value, change, changeType = 'neutral', icon: 
     <Card className="bg-white hover:shadow-lg transition-shadow">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium text-gray-600">{title}</CardTitle>
-        <div className="bg-blue-50 p-2 rounded-lg">
+        <div className="bg-secondary p-2 rounded-lg">
           <Icon className="h-4 w-4 text-blue-600" />
         </div>
       </CardHeader>

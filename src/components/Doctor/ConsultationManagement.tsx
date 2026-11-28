@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -434,7 +436,7 @@ export default function ConsultationManagement() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-4">
                       <Avatar className="h-12 w-12">
-                        <AvatarFallback className="bg-blue-100 text-blue-800">
+                        <AvatarFallback className="bg-secondary text-blue-800">
                           {consultation.patient.name.split(' ').map(n => n[0]).join('')}
                         </AvatarFallback>
                       </Avatar>
@@ -442,8 +444,8 @@ export default function ConsultationManagement() {
                         <div className="flex items-center space-x-3 mb-2">
                           <h3 className="font-medium text-gray-900">{consultation.patient.name}</h3>
                           <Badge variant="outline">{consultation.patient.id}</Badge>
-                          <Badge className="bg-blue-100 text-blue-800">{consultation.appointment.type}</Badge>
-                          <Badge className="bg-yellow-100 text-yellow-800">{consultation.status}</Badge>
+                          <Badge className="bg-secondary text-blue-800">{consultation.appointment.type}</Badge>
+                          <Badge className="bg-secondary text-yellow-800">{consultation.status}</Badge>
                         </div>
                         <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
                           <div>Age: {consultation.patient.age}y, {consultation.patient.gender}</div>
@@ -488,7 +490,7 @@ export default function ConsultationManagement() {
             <DialogTitle className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                  <AvatarFallback className="bg-secondary text-blue-800">
                     {selectedPatient?.patient.name.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>
@@ -500,7 +502,7 @@ export default function ConsultationManagement() {
                 </div>
               </div>
               <div className="flex items-center space-x-2">
-                <Badge className="bg-blue-100 text-blue-800">In Progress</Badge>
+                <Badge className="bg-secondary text-blue-800">In Progress</Badge>
                 <Button size="sm" variant="outline">
                   <Save className="h-4 w-4 mr-1" />
                   Save
@@ -638,7 +640,7 @@ export default function ConsultationManagement() {
                             </div>
                             <div className="flex items-center space-x-2">
                               <Badge variant="outline">{diag.type}</Badge>
-                              <Badge className="bg-green-100 text-green-800">{diag.status}</Badge>
+                              <Badge className="bg-secondary text-green-800">{diag.status}</Badge>
                             </div>
                           </div>
                         </div>
@@ -694,7 +696,7 @@ export default function ConsultationManagement() {
                                 <div className="font-medium">{proc.name}</div>
                                 <div className="text-sm text-gray-600">Date: {proc.date}</div>
                               </div>
-                              <Badge className="bg-yellow-100 text-yellow-800">{proc.status}</Badge>
+                              <Badge className="bg-secondary text-yellow-800">{proc.status}</Badge>
                             </div>
                           </div>
                         ))}

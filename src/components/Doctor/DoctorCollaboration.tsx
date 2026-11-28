@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -371,16 +373,16 @@ export default function DoctorCollaboration() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Accepted': return 'bg-green-100 text-green-800';
-      case 'Completed': return 'bg-blue-100 text-blue-800';
-      case 'Rejected': return 'bg-red-100 text-red-800';
-      case 'In Progress': return 'bg-blue-100 text-blue-800';
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-green-100 text-green-800';
-      case 'Unread': return 'bg-red-100 text-red-800';
-      case 'Read': return 'bg-green-100 text-green-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Accepted': return 'bg-secondary text-green-800';
+      case 'Completed': return 'bg-secondary text-blue-800';
+      case 'Rejected': return 'bg-secondary text-red-800';
+      case 'In Progress': return 'bg-secondary text-blue-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'Low': return 'bg-secondary text-green-800';
+      case 'Unread': return 'bg-secondary text-red-800';
+      case 'Read': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -608,7 +610,7 @@ export default function DoctorCollaboration() {
                             {message.message}
                           </div>
                           {message.response && (
-                            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                            <div className="bg-secondary border border-border rounded-lg p-3">
                               <div className="text-sm font-medium text-blue-900 mb-1">Your Response:</div>
                               <p className="text-sm text-blue-800">{message.response}</p>
                             </div>

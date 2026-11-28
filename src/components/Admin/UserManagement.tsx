@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -373,23 +375,23 @@ export default function UserManagement() {
     switch (role) {
       case UserRole.ADMIN:
       case UserRole.SUPER_ADMIN:
-        return 'bg-red-100 text-red-800 border-red-200';
+        return 'bg-secondary text-red-800 border-border';
       case UserRole.DOCTOR:
-        return 'bg-blue-100 text-blue-800 border-blue-200';
+        return 'bg-secondary text-blue-800 border-border';
       case UserRole.NURSE:
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-secondary text-green-800 border-border';
       case UserRole.RECEPTIONIST:
-        return 'bg-purple-100 text-purple-800 border-purple-200';
+        return 'bg-secondary text-purple-800 border-border';
       case UserRole.LAB_TECHNICIAN:
-        return 'bg-orange-100 text-orange-800 border-orange-200';
+        return 'bg-secondary text-orange-800 border-border';
       case UserRole.PHARMACIST:
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+        return 'bg-secondary text-yellow-800 border-border';
       case UserRole.ACCOUNTANT:
-        return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+        return 'bg-secondary text-indigo-800 border-border';
       case UserRole.HR_MANAGER:
-        return 'bg-pink-100 text-pink-800 border-pink-200';
+        return 'bg-secondary text-pink-800 border-border';
       case UserRole.RADIOLOGIST:
-        return 'bg-cyan-100 text-cyan-800 border-cyan-200';
+        return 'bg-secondary text-cyan-800 border-border';
       default:
         return 'bg-gray-100 text-gray-800 border-gray-200';
     }
@@ -712,7 +714,7 @@ export default function UserManagement() {
 
       {/* Analytics Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -727,7 +729,7 @@ export default function UserManagement() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -744,7 +746,7 @@ export default function UserManagement() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -759,7 +761,7 @@ export default function UserManagement() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -917,7 +919,7 @@ export default function UserManagement() {
             
             {/* Bulk Actions */}
             {selectedUsers.length > 0 && (
-              <div className="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
+              <div className="flex items-center justify-between p-4 bg-secondary rounded-lg">
                 <div className="flex items-center space-x-2">
                   <span className="text-sm font-medium text-blue-900">
                     {selectedUsers.length} user{selectedUsers.length > 1 ? 's' : ''} selected
@@ -1032,7 +1034,7 @@ export default function UserManagement() {
                           
                           <TableCell>
                             <div className="flex items-center space-x-3">
-                              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-semibold text-sm">
+                              <div className="w-10 h-10 rounded-full bg-card flex items-center justify-center text-white font-semibold text-sm">
                                 {user.firstName[0]}{user.lastName[0]}
                               </div>
                               <div>
@@ -1076,18 +1078,18 @@ export default function UserManagement() {
                             <div className="space-y-2">
                               <div className="flex items-center space-x-2">
                                 {user.isActive ? (
-                                  <Badge className="bg-green-100 text-green-800 border-green-200">
+                                  <Badge className="bg-secondary text-green-800 border-border">
                                     <UserCheck className="h-3 w-3 mr-1" />
                                     Active
                                   </Badge>
                                 ) : (
-                                  <Badge className="bg-red-100 text-red-800 border-red-200">
+                                  <Badge className="bg-secondary text-red-800 border-border">
                                     <UserX className="h-3 w-3 mr-1" />
                                     Inactive
                                   </Badge>
                                 )}
                                 {user.isVerified && (
-                                  <Badge className="bg-blue-100 text-blue-800 border-blue-200">
+                                  <Badge className="bg-secondary text-blue-800 border-border">
                                     <CheckCircle className="h-3 w-3 mr-1" />
                                     Verified
                                   </Badge>
@@ -1095,7 +1097,7 @@ export default function UserManagement() {
                               </div>
                               <div className="flex items-center space-x-2">
                                 {user.twoFactorEnabled ? (
-                                  <Badge className="bg-purple-100 text-purple-800 border-purple-200">
+                                  <Badge className="bg-secondary text-purple-800 border-border">
                                     <Shield className="h-3 w-3 mr-1" />
                                     2FA
                                   </Badge>
@@ -1220,7 +1222,7 @@ export default function UserManagement() {
                     <CardContent className="p-6">
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center space-x-3">
-                          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-semibold">
+                          <div className="w-12 h-12 rounded-full bg-card flex items-center justify-center text-white font-semibold">
                             {user.firstName[0]}{user.lastName[0]}
                           </div>
                           <div>
@@ -1261,12 +1263,12 @@ export default function UserManagement() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
                             {user.isActive ? (
-                              <Badge className="bg-green-100 text-green-800">
+                              <Badge className="bg-secondary text-green-800">
                                 <UserCheck className="h-3 w-3 mr-1" />
                                 Active
                               </Badge>
                             ) : (
-                              <Badge className="bg-red-100 text-red-800">
+                              <Badge className="bg-secondary text-red-800">
                                 <UserX className="h-3 w-3 mr-1" />
                                 Inactive
                               </Badge>
@@ -1388,7 +1390,7 @@ export default function UserManagement() {
           {selectedUser && (
             <div className="space-y-6">
               <div className="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-semibold text-xl">
+                <div className="w-20 h-20 rounded-full bg-card flex items-center justify-center text-white font-semibold text-xl">
                   {selectedUser.firstName[0]}{selectedUser.lastName[0]}
                 </div>
                 <div className="flex-1">
@@ -1401,18 +1403,18 @@ export default function UserManagement() {
                       {getRoleDisplayName(selectedUser.role)}
                     </Badge>
                     {selectedUser.isActive ? (
-                      <Badge className="bg-green-100 text-green-800">
+                      <Badge className="bg-secondary text-green-800">
                         <UserCheck className="h-3 w-3 mr-1" />
                         Active
                       </Badge>
                     ) : (
-                      <Badge className="bg-red-100 text-red-800">
+                      <Badge className="bg-secondary text-red-800">
                         <UserX className="h-3 w-3 mr-1" />
                         Inactive
                       </Badge>
                     )}
                     {selectedUser.isVerified && (
-                      <Badge className="bg-blue-100 text-blue-800">
+                      <Badge className="bg-secondary text-blue-800">
                         <CheckCircle className="h-3 w-3 mr-1" />
                         Verified
                       </Badge>
@@ -1488,12 +1490,12 @@ export default function UserManagement() {
                     <div className="flex items-center justify-between">
                       <span className="text-sm">Two-Factor Authentication</span>
                       {selectedUser.twoFactorEnabled ? (
-                        <Badge className="bg-green-100 text-green-800">
+                        <Badge className="bg-secondary text-green-800">
                           <CheckCircle className="h-3 w-3 mr-1" />
                           Enabled
                         </Badge>
                       ) : (
-                        <Badge className="bg-red-100 text-red-800">
+                        <Badge className="bg-secondary text-red-800">
                           <AlertCircle className="h-3 w-3 mr-1" />
                           Disabled
                         </Badge>
@@ -1502,12 +1504,12 @@ export default function UserManagement() {
                     <div className="flex items-center justify-between">
                       <span className="text-sm">Email Verified</span>
                       {selectedUser.isVerified ? (
-                        <Badge className="bg-green-100 text-green-800">
+                        <Badge className="bg-secondary text-green-800">
                           <CheckCircle className="h-3 w-3 mr-1" />
                           Verified
                         </Badge>
                       ) : (
-                        <Badge className="bg-yellow-100 text-yellow-800">
+                        <Badge className="bg-secondary text-yellow-800">
                           <AlertTriangle className="h-3 w-3 mr-1" />
                           Pending
                         </Badge>

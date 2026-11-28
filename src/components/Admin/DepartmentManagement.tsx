@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -268,7 +270,7 @@ export default function DepartmentManagement() {
                     <div 
                       className={`h-2 rounded-full ${
                         (dept.currentOccupancy / dept.capacity) >= 0.9 ? 'bg-red-500' :
-                        (dept.currentOccupancy / dept.capacity) >= 0.7 ? 'bg-yellow-500' : 'bg-green-500'
+                        (dept.currentOccupancy / dept.capacity) >= 0.7 ? 'bg-primary' : 'bg-primary'
                       }`}
                       style={{ width: `${(dept.currentOccupancy / dept.capacity) * 100}%` }}
                     />

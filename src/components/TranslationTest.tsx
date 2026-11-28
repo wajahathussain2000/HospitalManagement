@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocaleFormatting } from '@/utils/locale';
@@ -100,19 +102,19 @@ export function TranslationTest() {
               Number & Currency Formatting
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded">
+              <div className="p-3 bg-secondary dark:bg-secondary rounded">
                 <p className="text-sm font-medium text-blue-900 dark:text-blue-100">Number</p>
                 <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
                   {formatNumber(testNumber)}
                 </p>
               </div>
-              <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded">
+              <div className="p-3 bg-secondary dark:bg-secondary rounded">
                 <p className="text-sm font-medium text-green-900 dark:text-green-100">Currency</p>
                 <p className="text-lg font-bold text-green-600 dark:text-green-400">
                   {formatCurrency(testAmount)}
                 </p>
               </div>
-              <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded">
+              <div className="p-3 bg-secondary dark:bg-secondary rounded">
                 <p className="text-sm font-medium text-purple-900 dark:text-purple-100">Date</p>
                 <p className="text-lg font-bold text-purple-600 dark:text-purple-400">
                   {formatDate(testDate)}
@@ -126,7 +128,7 @@ export function TranslationTest() {
             <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-gray-100">
               RTL Layout Test
             </h3>
-            <div className={`p-4 border rounded ${isArabic ? 'text-right border-blue-200 bg-blue-50' : 'text-left border-gray-200 bg-gray-50'}`}>
+            <div className={`p-4 border rounded ${isArabic ? 'text-right border-border bg-secondary' : 'text-left border-gray-200 bg-gray-50'}`}>
               <p className="text-sm text-gray-600 dark:text-gray-400">
                 {isArabic ? 'النص يظهر من اليمين إلى اليسار' : 'Text displays from left to right'}
               </p>
@@ -142,16 +144,16 @@ export function TranslationTest() {
               Status Translation
             </h3>
             <div className="flex flex-wrap gap-2">
-              <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+              <Badge className="bg-secondary text-green-800 dark:bg-secondary dark:text-green-200">
                 {t('status.active')}
               </Badge>
-              <Badge className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
+              <Badge className="bg-secondary text-yellow-800 dark:bg-secondary dark:text-yellow-200">
                 {t('status.pending')}
               </Badge>
-              <Badge className="bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">
+              <Badge className="bg-secondary text-red-800 dark:bg-secondary dark:text-red-200">
                 {t('status.cancelled')}
               </Badge>
-              <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+              <Badge className="bg-secondary text-blue-800 dark:bg-secondary dark:text-blue-200">
                 {t('status.completed')}
               </Badge>
             </div>

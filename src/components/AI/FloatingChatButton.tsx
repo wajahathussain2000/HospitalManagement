@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { MessageSquare, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -19,7 +21,7 @@ export function FloatingChatButton({ context, quickActions }: FloatingChatButton
       <Button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg transition-all z-50",
+          "fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg transition-colors z-50",
           isOpen && "scale-0"
         )}
         size="icon"
@@ -30,7 +32,7 @@ export function FloatingChatButton({ context, quickActions }: FloatingChatButton
       {/* Chat Window */}
       <div
         className={cn(
-          "fixed bottom-6 right-6 w-96 h-[600px] shadow-2xl rounded-lg overflow-hidden transition-all z-50",
+          "fixed bottom-6 right-6 w-96 h-[600px] shadow-2xl rounded-lg overflow-hidden transition-colors z-50",
           isOpen ? "scale-100 opacity-100" : "scale-0 opacity-0"
         )}
       >

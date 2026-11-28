@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -365,16 +367,16 @@ export default function InpatientOutpatientIntegration() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Approved': return 'bg-green-100 text-green-800';
-      case 'Rejected': return 'bg-red-100 text-red-800';
-      case 'Processing': return 'bg-blue-100 text-blue-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Approved': return 'bg-secondary text-green-800';
+      case 'Rejected': return 'bg-secondary text-red-800';
+      case 'Processing': return 'bg-secondary text-blue-800';
       case 'Completed': return 'bg-gray-100 text-gray-800';
-      case 'Ready': return 'bg-blue-100 text-blue-800';
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Normal': return 'bg-green-100 text-green-800';
-      case 'Low': return 'bg-yellow-100 text-yellow-800';
-      case 'Good': return 'bg-green-100 text-green-800';
+      case 'Ready': return 'bg-secondary text-blue-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Normal': return 'bg-secondary text-green-800';
+      case 'Low': return 'bg-secondary text-yellow-800';
+      case 'Good': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -585,7 +587,7 @@ export default function InpatientOutpatientIntegration() {
                               {request.priority} Priority
                             </Badge>
                             {request.controlledDrug && (
-                              <Badge className="bg-red-100 text-red-800">
+                              <Badge className="bg-secondary text-red-800">
                                 Controlled Drug
                               </Badge>
                             )}
@@ -769,7 +771,7 @@ export default function InpatientOutpatientIntegration() {
                           <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
                             <div
                               className={`h-2 rounded-full ${
-                                medicine.status === 'Low' ? 'bg-red-600' : 'bg-green-600'
+                                medicine.status === 'Low' ? 'bg-red-600' : 'bg-primary'
                               }`}
                               style={{ width: `${(medicine.currentStock / (medicine.minStock * 2)) * 100}%` }}
                             ></div>

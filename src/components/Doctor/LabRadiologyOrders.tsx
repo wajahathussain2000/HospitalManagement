@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -504,10 +506,10 @@ export default function LabRadiologyOrders() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'In Progress': return 'bg-yellow-100 text-yellow-800';
-      case 'Pending': return 'bg-blue-100 text-blue-800';
-      case 'Cancelled': return 'bg-red-100 text-red-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'In Progress': return 'bg-secondary text-yellow-800';
+      case 'Pending': return 'bg-secondary text-blue-800';
+      case 'Cancelled': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -607,7 +609,7 @@ export default function LabRadiologyOrders() {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-4">
                           <Avatar className="h-10 w-10">
-                            <AvatarFallback className="bg-blue-100 text-blue-800">
+                            <AvatarFallback className="bg-secondary text-blue-800">
                               {order.patientName.split(' ').map(n => n[0]).join('')}
                             </AvatarFallback>
                           </Avatar>
@@ -703,11 +705,11 @@ export default function LabRadiologyOrders() {
                           <div className="flex items-center space-x-3 mb-2">
                             <h3 className="font-medium text-gray-900">{test.name}</h3>
                             <Badge variant="outline">{test.category}</Badge>
-                            <Badge className="bg-blue-100 text-blue-800">Lab Test</Badge>
+                            <Badge className="bg-secondary text-blue-800">Lab Test</Badge>
                             {test.inStock ? (
-                              <Badge className="bg-green-100 text-green-800">Available</Badge>
+                              <Badge className="bg-secondary text-green-800">Available</Badge>
                             ) : (
-                              <Badge className="bg-red-100 text-red-800">Unavailable</Badge>
+                              <Badge className="bg-secondary text-red-800">Unavailable</Badge>
                             )}
                           </div>
                           <div className="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-2">
@@ -765,11 +767,11 @@ export default function LabRadiologyOrders() {
                           <div className="flex items-center space-x-3 mb-2">
                             <h3 className="font-medium text-gray-900">{test.name}</h3>
                             <Badge variant="outline">{test.category}</Badge>
-                            <Badge className="bg-purple-100 text-purple-800">Radiology</Badge>
+                            <Badge className="bg-secondary text-purple-800">Radiology</Badge>
                             {test.inStock ? (
-                              <Badge className="bg-green-100 text-green-800">Available</Badge>
+                              <Badge className="bg-secondary text-green-800">Available</Badge>
                             ) : (
-                              <Badge className="bg-red-100 text-red-800">Unavailable</Badge>
+                              <Badge className="bg-secondary text-red-800">Unavailable</Badge>
                             )}
                           </div>
                           <div className="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-2">
@@ -835,7 +837,7 @@ export default function LabRadiologyOrders() {
             <DialogTitle className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                  <AvatarFallback className="bg-secondary text-blue-800">
                     {selectedPatient?.name.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>

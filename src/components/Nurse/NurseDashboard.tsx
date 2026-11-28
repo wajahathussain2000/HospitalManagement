@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -201,13 +203,13 @@ export default function NurseDashboard() {
   const getConditionColor = (condition: string) => {
     switch (condition) {
       case 'critical':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'deteriorating':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       case 'stable':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'improving':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -216,13 +218,13 @@ export default function NurseDashboard() {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'urgent':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'high':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-secondary text-orange-800';
       case 'medium':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'low':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -231,11 +233,11 @@ export default function NurseDashboard() {
   const getMedicationStatusColor = (status: string) => {
     switch (status) {
       case 'overdue':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'pending':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'given':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -263,7 +265,7 @@ export default function NurseDashboard() {
 
       {/* Critical Alerts */}
       {criticalPatients.length > 0 && (
-        <Card className="border-red-200 bg-red-50">
+        <Card className="border-border bg-secondary">
           <CardContent className="p-6">
             <div className="flex items-center space-x-3">
               <AlertTriangle className="h-6 w-6 text-red-600" />
@@ -287,7 +289,7 @@ export default function NurseDashboard() {
                 <p className="text-sm font-medium text-gray-600">Total Patients</p>
                 <p className="text-2xl font-bold text-blue-600">{allPatients.length}</p>
               </div>
-              <div className="p-3 rounded-full bg-blue-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Users className="h-6 w-6 text-blue-600" />
               </div>
             </div>
@@ -300,7 +302,7 @@ export default function NurseDashboard() {
                 <p className="text-sm font-medium text-gray-600">Critical Cases</p>
                 <p className="text-2xl font-bold text-red-600">{criticalPatients.length}</p>
               </div>
-              <div className="p-3 rounded-full bg-red-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <AlertTriangle className="h-6 w-6 text-red-600" />
               </div>
             </div>
@@ -313,7 +315,7 @@ export default function NurseDashboard() {
                 <p className="text-sm font-medium text-gray-600">Overdue Meds</p>
                 <p className="text-2xl font-bold text-orange-600">{overdueMedications.length}</p>
               </div>
-              <div className="p-3 rounded-full bg-orange-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Pill className="h-6 w-6 text-orange-600" />
               </div>
             </div>
@@ -328,7 +330,7 @@ export default function NurseDashboard() {
                   {wards.reduce((sum, ward) => sum + ward.availableBeds, 0)}
                 </p>
               </div>
-              <div className="p-3 rounded-full bg-green-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Bed className="h-6 w-6 text-green-600" />
               </div>
             </div>
@@ -345,7 +347,7 @@ export default function NurseDashboard() {
                   )}
                 </p>
               </div>
-              <div className="p-3 rounded-full bg-yellow-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Clock className="h-6 w-6 text-yellow-600" />
               </div>
             </div>
@@ -360,7 +362,7 @@ export default function NurseDashboard() {
                   {allPatients.filter(patient => patient.isEmergency).length}
                 </p>
               </div>
-              <div className="p-3 rounded-full bg-purple-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Zap className="h-6 w-6 text-purple-600" />
               </div>
             </div>
@@ -393,13 +395,13 @@ export default function NurseDashboard() {
                     <div key={ward.id} className="p-4 border rounded-lg">
                       <div className="flex justify-between items-center mb-2">
                         <h4 className="font-medium">{ward.name}</h4>
-                        <Badge className="bg-blue-100 text-blue-800">
+                        <Badge className="bg-secondary text-blue-800">
                           {ward.occupiedBeds}/{ward.totalBeds} beds
                         </Badge>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
                         <div 
-                          className="bg-blue-500 h-2 rounded-full" 
+                          className="bg-primary h-2 rounded-full" 
                           style={{ width: `${(ward.occupiedBeds / ward.totalBeds) * 100}%` }}
                         />
                       </div>
@@ -424,13 +426,13 @@ export default function NurseDashboard() {
               <CardContent>
                 <div className="space-y-4">
                   {criticalPatients.map((patient) => (
-                    <div key={patient.id} className="p-4 border border-red-200 rounded-lg bg-red-50">
+                    <div key={patient.id} className="p-4 border border-border rounded-lg bg-secondary">
                       <div className="flex justify-between items-start mb-2">
                         <div>
                           <h4 className="font-medium">{patient.name}</h4>
                           <p className="text-sm text-gray-600">{patient.bedNumber} • {patient.diagnosis}</p>
                         </div>
-                        <Badge className="bg-red-100 text-red-800">
+                        <Badge className="bg-secondary text-red-800">
                           {patient.condition}
                         </Badge>
                       </div>
@@ -470,7 +472,7 @@ export default function NurseDashboard() {
                   <div key={patient.id} className="p-4 border rounded-lg">
                     <div className="flex justify-between items-start mb-4">
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
                           <User className="h-6 w-6 text-blue-600" />
                         </div>
                         <div>
@@ -486,7 +488,7 @@ export default function NurseDashboard() {
                           {patient.condition}
                         </Badge>
                         {patient.isEmergency && (
-                          <Badge className="bg-red-100 text-red-800">
+                          <Badge className="bg-secondary text-red-800">
                             Emergency
                           </Badge>
                         )}
@@ -624,9 +626,9 @@ export default function NurseDashboard() {
                               {order.priority}
                             </Badge>
                             <Badge className={
-                              order.status === 'completed' ? 'bg-green-100 text-green-800' :
-                              order.status === 'in_progress' ? 'bg-blue-100 text-blue-800' :
-                              'bg-yellow-100 text-yellow-800'
+                              order.status === 'completed' ? 'bg-secondary text-green-800' :
+                              order.status === 'in_progress' ? 'bg-secondary text-blue-800' :
+                              'bg-secondary text-yellow-800'
                             }>
                               {order.status}
                             </Badge>

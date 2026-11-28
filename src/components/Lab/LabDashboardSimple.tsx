@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -264,9 +266,9 @@ export default function LabDashboardSimple() {
                   </div>
                   <div className="text-right">
                     <Badge className={
-                      test.status === 'Completed' ? 'bg-green-100 text-green-800' : 
-                      test.status === 'Processing' ? 'bg-yellow-100 text-yellow-800' : 
-                      test.status === 'Critical' ? 'bg-red-100 text-red-800' :
+                      test.status === 'Completed' ? 'bg-secondary text-green-800' : 
+                      test.status === 'Processing' ? 'bg-secondary text-yellow-800' : 
+                      test.status === 'Critical' ? 'bg-secondary text-red-800' :
                       'bg-gray-100 text-gray-800'
                     }>
                       {test.status}
@@ -290,7 +292,7 @@ export default function LabDashboardSimple() {
           <CardContent>
             <div className="space-y-4">
               {criticalResults.map((result, index) => (
-                <div key={index} className="flex items-center justify-between p-3 border rounded-lg border-red-200 bg-red-50">
+                <div key={index} className="flex items-center justify-between p-3 border rounded-lg border-border bg-secondary">
                   <div className="flex-1">
                     <h4 className="font-medium text-gray-900">{result.testName}</h4>
                     <p className="text-sm text-gray-600">{result.patientName}</p>
@@ -298,7 +300,7 @@ export default function LabDashboardSimple() {
                       Value: {result.value} • Normal: {result.normalRange}
                     </p>
                   </div>
-                  <Badge className="bg-red-100 text-red-800">
+                  <Badge className="bg-secondary text-red-800">
                     {result.status}
                   </Badge>
                 </div>

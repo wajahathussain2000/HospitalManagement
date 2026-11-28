@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -181,23 +183,23 @@ export default function UserManagementSimple() {
     switch (role) {
       case UserRole.ADMIN:
       case UserRole.SUPER_ADMIN:
-        return 'bg-red-100 text-red-800 border-red-200';
+        return 'bg-secondary text-red-800 border-border';
       case UserRole.DOCTOR:
-        return 'bg-blue-100 text-blue-800 border-blue-200';
+        return 'bg-secondary text-blue-800 border-border';
       case UserRole.NURSE:
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-secondary text-green-800 border-border';
       case UserRole.RECEPTIONIST:
-        return 'bg-purple-100 text-purple-800 border-purple-200';
+        return 'bg-secondary text-purple-800 border-border';
       case UserRole.LAB_TECHNICIAN:
-        return 'bg-orange-100 text-orange-800 border-orange-200';
+        return 'bg-secondary text-orange-800 border-border';
       case UserRole.PHARMACIST:
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+        return 'bg-secondary text-yellow-800 border-border';
       case UserRole.ACCOUNTANT:
-        return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+        return 'bg-secondary text-indigo-800 border-border';
       case UserRole.HR_MANAGER:
-        return 'bg-pink-100 text-pink-800 border-pink-200';
+        return 'bg-secondary text-pink-800 border-border';
       case UserRole.RADIOLOGIST:
-        return 'bg-cyan-100 text-cyan-800 border-cyan-200';
+        return 'bg-secondary text-cyan-800 border-border';
       default:
         return 'bg-gray-100 text-gray-800 border-gray-200';
     }
@@ -473,7 +475,7 @@ export default function UserManagementSimple() {
               </DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
-              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+              <div className="bg-secondary border border-border rounded-lg p-4">
                 <div className="flex items-start gap-2">
                   <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
                   <p className="text-sm text-yellow-800">
@@ -553,7 +555,7 @@ export default function UserManagementSimple() {
 
       {/* Analytics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -568,7 +570,7 @@ export default function UserManagementSimple() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -583,7 +585,7 @@ export default function UserManagementSimple() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -598,7 +600,7 @@ export default function UserManagementSimple() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>

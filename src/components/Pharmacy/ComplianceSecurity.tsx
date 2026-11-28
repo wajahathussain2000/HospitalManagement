@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -564,26 +566,26 @@ export default function ComplianceSecurity() {
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'Critical': return 'bg-red-100 text-red-800';
-      case 'High': return 'bg-orange-100 text-orange-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-green-100 text-green-800';
+      case 'Critical': return 'bg-secondary text-red-800';
+      case 'High': return 'bg-secondary text-orange-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'Low': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Compliant': return 'bg-green-100 text-green-800';
-      case 'Warning': return 'bg-yellow-100 text-yellow-800';
-      case 'Non-Compliant': return 'bg-red-100 text-red-800';
-      case 'Review Required': return 'bg-orange-100 text-orange-800';
-      case 'Success': return 'bg-green-100 text-green-800';
-      case 'Failed': return 'bg-red-100 text-red-800';
-      case 'Active': return 'bg-blue-100 text-blue-800';
-      case 'Investigation': return 'bg-yellow-100 text-yellow-800';
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'In Progress': return 'bg-blue-100 text-blue-800';
+      case 'Compliant': return 'bg-secondary text-green-800';
+      case 'Warning': return 'bg-secondary text-yellow-800';
+      case 'Non-Compliant': return 'bg-secondary text-red-800';
+      case 'Review Required': return 'bg-secondary text-orange-800';
+      case 'Success': return 'bg-secondary text-green-800';
+      case 'Failed': return 'bg-secondary text-red-800';
+      case 'Active': return 'bg-secondary text-blue-800';
+      case 'Investigation': return 'bg-secondary text-yellow-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'In Progress': return 'bg-secondary text-blue-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -845,7 +847,7 @@ export default function ComplianceSecurity() {
                           </div>
                           <div className="w-full bg-gray-200 rounded-full h-2">
                             <div 
-                              className="bg-blue-600 h-2 rounded-full" 
+                              className="bg-primary h-2 rounded-full" 
                               style={{ width: `${compliance.score}%` }}
                             ></div>
                           </div>
@@ -905,7 +907,7 @@ export default function ComplianceSecurity() {
                           </div>
                           <div className="w-full bg-gray-200 rounded-full h-2">
                             <div 
-                              className="bg-purple-600 h-2 rounded-full" 
+                              className="bg-primary h-2 rounded-full" 
                               style={{ width: `${(drug.currentStock / drug.maxAllowed) * 100}%` }}
                             ></div>
                           </div>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -186,12 +188,12 @@ export default function DoctorManagement() {
 
   const getStatusBadge = (doctor: Doctor) => {
     if (!doctor.isApproved) {
-      return <Badge className="bg-yellow-100 text-yellow-800">Pending Approval</Badge>;
+      return <Badge className="bg-secondary text-yellow-800">Pending Approval</Badge>;
     }
     if (!doctor.isActive) {
-      return <Badge className="bg-red-100 text-red-800">Inactive</Badge>;
+      return <Badge className="bg-secondary text-red-800">Inactive</Badge>;
     }
-    return <Badge className="bg-green-100 text-green-800">Active</Badge>;
+    return <Badge className="bg-secondary text-green-800">Active</Badge>;
   };
 
   const getRatingStars = (rating: number) => {
@@ -372,7 +374,7 @@ export default function DoctorManagement() {
                 <TableRow key={doctor.id}>
                   <TableCell>
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                      <div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
                         <Stethoscope className="h-5 w-5 text-blue-600" />
                       </div>
                       <div>

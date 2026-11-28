@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -58,11 +60,11 @@ export default function NotificationCenter() {
       case 'critical':
         return 'bg-red-500 text-white';
       case 'urgent':
-        return 'bg-orange-500 text-white';
+        return 'bg-primary text-white';
       case 'high':
-        return 'bg-yellow-500 text-black';
+        return 'bg-primary text-black';
       default:
-        return 'bg-blue-500 text-white';
+        return 'bg-primary text-white';
     }
   };
 
@@ -166,7 +168,7 @@ export default function NotificationCenter() {
               <div
                 key={notification.id}
                 className={`p-4 border rounded-lg cursor-pointer hover:bg-gray-50 ${
-                  !notification.read ? 'bg-blue-50 border-blue-200' : ''
+                  !notification.read ? 'bg-secondary border-border' : ''
                 }`}
                 onClick={() => {
                   if (!notification.read) handleMarkAsRead(notification.id);
@@ -196,7 +198,7 @@ export default function NotificationCenter() {
                     </div>
                   </div>
                   {!notification.read && (
-                    <div className="h-2 w-2 bg-blue-500 rounded-full mt-2" />
+                    <div className="h-2 w-2 bg-primary rounded-full mt-2" />
                   )}
                 </div>
               </div>

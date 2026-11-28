@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -564,16 +566,16 @@ export default function MicrobiologyModule() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Incubating': return 'bg-yellow-100 text-yellow-800';
-      case 'Positive': return 'bg-green-100 text-green-800';
+      case 'Incubating': return 'bg-secondary text-yellow-800';
+      case 'Positive': return 'bg-secondary text-green-800';
       case 'Negative': return 'bg-gray-100 text-gray-800';
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Resistant': return 'bg-red-100 text-red-800';
-      case 'Susceptible': return 'bg-green-100 text-green-800';
-      case 'Intermediate': return 'bg-yellow-100 text-yellow-800';
+      case 'Resistant': return 'bg-secondary text-red-800';
+      case 'Susceptible': return 'bg-secondary text-green-800';
+      case 'Intermediate': return 'bg-secondary text-yellow-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -753,7 +755,7 @@ export default function MicrobiologyModule() {
                             <Badge className={getStatusColor(culture.status)}>
                               {culture.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {culture.incubationTime}
                             </Badge>
                           </div>
@@ -814,7 +816,7 @@ export default function MicrobiologyModule() {
                             <Badge className={getStatusColor(id.status)}>
                               {id.status}
                             </Badge>
-                            <Badge className="bg-green-100 text-green-800">
+                            <Badge className="bg-secondary text-green-800">
                               {id.confidence}
                             </Badge>
                           </div>
@@ -933,7 +935,7 @@ export default function MicrobiologyModule() {
                             <Badge className={getStatusColor(ic.status)}>
                               {ic.status}
                             </Badge>
-                            <Badge className="bg-orange-100 text-orange-800">
+                            <Badge className="bg-secondary text-orange-800">
                               {ic.isolation}
                             </Badge>
                           </div>
@@ -1089,7 +1091,7 @@ export default function MicrobiologyModule() {
                           <div className="flex items-center space-x-2 mb-2">
                             <h3 className="font-medium text-gray-900">{organism.name}</h3>
                             <Badge variant="outline">{organism.type}</Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {organism.gramStain}
                             </Badge>
                           </div>

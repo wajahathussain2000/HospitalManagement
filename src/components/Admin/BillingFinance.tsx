@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -188,12 +190,12 @@ export default function BillingFinance() {
   const getStatusBadge = (status: string) => {
     const statusConfig = {
       draft: { color: 'bg-gray-100 text-gray-800', icon: FileText },
-      pending: { color: 'bg-yellow-100 text-yellow-800', icon: Clock },
-      paid: { color: 'bg-green-100 text-green-800', icon: CheckCircle },
-      partial: { color: 'bg-blue-100 text-blue-800', icon: TrendingUp },
-      overdue: { color: 'bg-red-100 text-red-800', icon: AlertCircle },
+      pending: { color: 'bg-secondary text-yellow-800', icon: Clock },
+      paid: { color: 'bg-secondary text-green-800', icon: CheckCircle },
+      partial: { color: 'bg-secondary text-blue-800', icon: TrendingUp },
+      overdue: { color: 'bg-secondary text-red-800', icon: AlertCircle },
       cancelled: { color: 'bg-gray-100 text-gray-800', icon: XCircle },
-      refunded: { color: 'bg-purple-100 text-purple-800', icon: TrendingDown }
+      refunded: { color: 'bg-secondary text-purple-800', icon: TrendingDown }
     };
 
     const config = statusConfig[status as keyof typeof statusConfig] || statusConfig.draft;
@@ -285,7 +287,7 @@ export default function BillingFinance() {
                 <p className="text-sm font-medium text-gray-600">Total Revenue</p>
                 <p className="text-2xl font-bold text-green-600">₹{totalRevenue.toLocaleString()}</p>
               </div>
-              <div className="p-3 rounded-full bg-green-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <TrendingUp className="h-6 w-6 text-green-600" />
               </div>
             </div>
@@ -298,7 +300,7 @@ export default function BillingFinance() {
                 <p className="text-sm font-medium text-gray-600">Pending Amount</p>
                 <p className="text-2xl font-bold text-yellow-600">₹{pendingAmount.toLocaleString()}</p>
               </div>
-              <div className="p-3 rounded-full bg-yellow-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Clock className="h-6 w-6 text-yellow-600" />
               </div>
             </div>
@@ -311,7 +313,7 @@ export default function BillingFinance() {
                 <p className="text-sm font-medium text-gray-600">Overdue Amount</p>
                 <p className="text-2xl font-bold text-red-600">₹{overdueAmount.toLocaleString()}</p>
               </div>
-              <div className="p-3 rounded-full bg-red-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <AlertCircle className="h-6 w-6 text-red-600" />
               </div>
             </div>
@@ -324,7 +326,7 @@ export default function BillingFinance() {
                 <p className="text-sm font-medium text-gray-600">Total Invoices</p>
                 <p className="text-2xl font-bold text-blue-600">{invoices.length}</p>
               </div>
-              <div className="p-3 rounded-full bg-blue-100">
+              <div className="p-3 rounded-full bg-secondary">
                 <Receipt className="h-6 w-6 text-blue-600" />
               </div>
             </div>
@@ -469,7 +471,7 @@ export default function BillingFinance() {
                       </TableCell>
                       <TableCell>{payment.paymentDate.toLocaleDateString()}</TableCell>
                       <TableCell>
-                        <Badge className={payment.status === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                        <Badge className={payment.status === 'success' ? 'bg-secondary text-green-800' : 'bg-secondary text-red-800'}>
                           {payment.status}
                         </Badge>
                       </TableCell>
@@ -513,9 +515,9 @@ export default function BillingFinance() {
                       </TableCell>
                       <TableCell>
                         <Badge className={
-                          claim.status === 'approved' ? 'bg-green-100 text-green-800' :
-                          claim.status === 'rejected' ? 'bg-red-100 text-red-800' :
-                          'bg-yellow-100 text-yellow-800'
+                          claim.status === 'approved' ? 'bg-secondary text-green-800' :
+                          claim.status === 'rejected' ? 'bg-secondary text-red-800' :
+                          'bg-secondary text-yellow-800'
                         }>
                           {claim.status}
                         </Badge>

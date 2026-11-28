@@ -1,3 +1,5 @@
+'use client';
+
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -54,9 +56,9 @@ export function RecentActivity() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'success': return 'bg-green-100 text-green-800';
-      case 'warning': return 'bg-yellow-100 text-yellow-800';
-      case 'error': return 'bg-red-100 text-red-800';
+      case 'success': return 'bg-secondary text-green-800';
+      case 'warning': return 'bg-secondary text-yellow-800';
+      case 'error': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };

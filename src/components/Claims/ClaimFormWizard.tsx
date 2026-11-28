@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -76,10 +78,10 @@ export function ClaimFormWizard({ onSubmit, onCancel }: { onSubmit: (data: Claim
 
   const isStepComplete = (stepId: number) => {
     switch (stepId) {
-      case 1: return !!formData.patient;
+      case 1: return formData.patient;
       case 2: return formData.procedures.length > 0;
       case 3: return formData.diagnoses.length > 0;
-      case 4: return !!formData.insurance.primary;
+      case 4: return formData.insurance.primary;
       case 5: return true;
       default: return false;
     }
@@ -111,8 +113,8 @@ export function ClaimFormWizard({ onSubmit, onCancel }: { onSubmit: (data: Claim
           return (
             <div key={step.id} className="flex items-center">
               <div className={`flex items-center space-x-2 p-3 rounded-lg border transition-colors ${
-                isActive ? 'bg-blue-50 border-blue-200' : 
-                isCompleted ? 'bg-green-50 border-green-200' : 'bg-gray-50 border-gray-200'
+                isActive ? 'bg-secondary border-border' : 
+                isCompleted ? 'bg-secondary border-border' : 'bg-gray-50 border-gray-200'
               }`}>
                 {isCompleted && !isActive ? (
                   <CheckCircle className="h-5 w-5 text-green-600" />

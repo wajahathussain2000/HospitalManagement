@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -541,22 +543,22 @@ export default function OptionalModules() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Available': return 'bg-green-100 text-green-800';
-      case 'Reserved': return 'bg-yellow-100 text-yellow-800';
+      case 'Available': return 'bg-secondary text-green-800';
+      case 'Reserved': return 'bg-secondary text-yellow-800';
       case 'Used': return 'bg-gray-100 text-gray-800';
-      case 'Expired': return 'bg-red-100 text-red-800';
-      case 'Clear': return 'bg-green-100 text-green-800';
-      case 'Follow-up Required': return 'bg-yellow-100 text-yellow-800';
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Expired': return 'bg-secondary text-red-800';
+      case 'Clear': return 'bg-secondary text-green-800';
+      case 'Follow-up Required': return 'bg-secondary text-yellow-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Connected': return 'bg-green-100 text-green-800';
-      case 'Disconnected': return 'bg-red-100 text-red-800';
-      case 'Compliant': return 'bg-green-100 text-green-800';
-      case 'Non-compliant': return 'bg-red-100 text-red-800';
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-green-100 text-green-800';
-      case 'Very High': return 'bg-red-100 text-red-800';
+      case 'Connected': return 'bg-secondary text-green-800';
+      case 'Disconnected': return 'bg-secondary text-red-800';
+      case 'Compliant': return 'bg-secondary text-green-800';
+      case 'Non-compliant': return 'bg-secondary text-red-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'Low': return 'bg-secondary text-green-800';
+      case 'Very High': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -734,7 +736,7 @@ export default function OptionalModules() {
                             <Badge className={getStatusColor(donor.status)}>
                               {donor.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {donor.volume}
                             </Badge>
                           </div>
@@ -789,7 +791,7 @@ export default function OptionalModules() {
                             <Badge className={getStatusColor(employee.status)}>
                               {employee.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {employee.department}
                             </Badge>
                           </div>
@@ -847,7 +849,7 @@ export default function OptionalModules() {
                             <Badge className={getStatusColor(specimen.consentStatus)}>
                               {specimen.consentStatus}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {specimen.specimenType}
                             </Badge>
                           </div>
@@ -1012,7 +1014,7 @@ export default function OptionalModules() {
                             <Badge className={getStatusColor(integration.status)}>
                               {integration.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {integration.apiVersion}
                             </Badge>
                           </div>

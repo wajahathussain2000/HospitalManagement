@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -104,9 +106,9 @@ export function VitalSigns({ patientId }: VitalSignsProps) {
     if (isNaN(numValue)) return '';
     
     if (numValue < normal.min || numValue > normal.max) {
-      return 'text-red-600 bg-red-50 border-red-200';
+      return 'text-red-600 bg-secondary border-border';
     }
-    return 'text-green-600 bg-green-50 border-green-200';
+    return 'text-green-600 bg-secondary border-border';
   };
 
   const getTrend = (current: string, previous: string) => {

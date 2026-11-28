@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -113,11 +115,11 @@ export default function MedicationSafetyDashboard() {
       case 'contraindicated':
         return 'bg-red-500 text-white';
       case 'major':
-        return 'bg-orange-500 text-white';
+        return 'bg-primary text-white';
       case 'moderate':
-        return 'bg-yellow-500 text-black';
+        return 'bg-primary text-black';
       case 'minor':
-        return 'bg-blue-500 text-white';
+        return 'bg-primary text-white';
       default:
         return 'bg-gray-500 text-white';
     }
@@ -291,20 +293,20 @@ export default function MedicationSafetyDashboard() {
                       allergy.severity === 'life_threatening'
                         ? 'bg-red-500 text-white'
                         : allergy.severity === 'severe'
-                        ? 'bg-orange-500 text-white'
-                        : 'bg-yellow-500 text-black'
+                        ? 'bg-primary text-white'
+                        : 'bg-primary text-black'
                     }>
                       {allergy.severity.replace('_', ' ')}
                     </Badge>
                   </TableCell>
                   <TableCell>
                     {allergy.verified ? (
-                      <Badge className="bg-green-100 text-green-800">
+                      <Badge className="bg-secondary text-green-800">
                         <CheckCircle className="h-3 w-3 mr-1" />
                         Verified
                       </Badge>
                     ) : (
-                      <Badge className="bg-yellow-100 text-yellow-800">
+                      <Badge className="bg-secondary text-yellow-800">
                         Pending
                       </Badge>
                     )}

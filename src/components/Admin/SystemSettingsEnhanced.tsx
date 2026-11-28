@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -216,15 +218,15 @@ export default function SystemSettingsEnhanced() {
       case 'Enabled':
       case 'Active':
       case 'Success':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'Disabled':
       case 'Inactive':
         return 'bg-gray-100 text-gray-800';
       case 'Failed':
       case 'Error':
-        return 'bg-red-100 text-red-800';
+        return 'bg-secondary text-red-800';
       case 'In Progress':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -288,7 +290,7 @@ export default function SystemSettingsEnhanced() {
 
       {/* Analytics Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -303,7 +305,7 @@ export default function SystemSettingsEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -318,7 +320,7 @@ export default function SystemSettingsEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -333,7 +335,7 @@ export default function SystemSettingsEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -675,7 +677,7 @@ export default function SystemSettingsEnhanced() {
                 {securityConfigs.slice(0, 3).map((config) => (
                   <div key={config.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                     <div className="flex items-center space-x-3">
-                      <div className="p-2 bg-blue-100 rounded-full">
+                      <div className="p-2 bg-secondary rounded-full">
                         {getTypeIcon(config.type)}
                       </div>
                       <div>
@@ -700,19 +702,19 @@ export default function SystemSettingsEnhanced() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Database Status</span>
-                  <Badge className="bg-green-100 text-green-800">Healthy</Badge>
+                  <Badge className="bg-secondary text-green-800">Healthy</Badge>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm">API Status</span>
-                  <Badge className="bg-green-100 text-green-800">Online</Badge>
+                  <Badge className="bg-secondary text-green-800">Online</Badge>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Backup Status</span>
-                  <Badge className="bg-green-100 text-green-800">Up to Date</Badge>
+                  <Badge className="bg-secondary text-green-800">Up to Date</Badge>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Security Status</span>
-                  <Badge className="bg-green-100 text-green-800">Secure</Badge>
+                  <Badge className="bg-secondary text-green-800">Secure</Badge>
                 </div>
               </div>
             </CardContent>

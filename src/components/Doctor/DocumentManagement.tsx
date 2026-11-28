@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -262,12 +264,12 @@ export default function DocumentManagement() {
 
   // Mock document categories
   const documentCategories = [
-    { id: 'CAT001', name: 'Medical Reports', icon: FileText, color: 'bg-blue-100 text-blue-800' },
-    { id: 'CAT002', name: 'Lab Results', icon: TestTube, color: 'bg-green-100 text-green-800' },
-    { id: 'CAT003', name: 'Imaging', icon: FileImage, color: 'bg-purple-100 text-purple-800' },
-    { id: 'CAT004', name: 'Prescriptions', icon: Pill, color: 'bg-orange-100 text-orange-800' },
+    { id: 'CAT001', name: 'Medical Reports', icon: FileText, color: 'bg-secondary text-blue-800' },
+    { id: 'CAT002', name: 'Lab Results', icon: TestTube, color: 'bg-secondary text-green-800' },
+    { id: 'CAT003', name: 'Imaging', icon: FileImage, color: 'bg-secondary text-purple-800' },
+    { id: 'CAT004', name: 'Prescriptions', icon: Pill, color: 'bg-secondary text-orange-800' },
     { id: 'CAT005', name: 'Patient Notes', icon: FileTextIcon, color: 'bg-gray-100 text-gray-800' },
-    { id: 'CAT006', name: 'Certificates', icon: Award, color: 'bg-yellow-100 text-yellow-800' }
+    { id: 'CAT006', name: 'Certificates', icon: Award, color: 'bg-secondary text-yellow-800' }
   ];
 
   // Mock documents
@@ -419,9 +421,9 @@ export default function DocumentManagement() {
 
   const getAccessLevelColor = (level: string) => {
     switch (level) {
-      case 'Private': return 'bg-red-100 text-red-800';
-      case 'Shared': return 'bg-yellow-100 text-yellow-800';
-      case 'Public': return 'bg-green-100 text-green-800';
+      case 'Private': return 'bg-secondary text-red-800';
+      case 'Shared': return 'bg-secondary text-yellow-800';
+      case 'Public': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -773,7 +775,7 @@ export default function DocumentManagement() {
                     <span className="text-sm font-medium">2.4 GB / 10 GB</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div className="bg-blue-600 h-2 rounded-full" style={{ width: '24%' }}></div>
+                    <div className="bg-primary h-2 rounded-full" style={{ width: '24%' }}></div>
                   </div>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
@@ -804,7 +806,7 @@ export default function DocumentManagement() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-600">Status</span>
-                    <Badge className="bg-green-100 text-green-800">Active</Badge>
+                    <Badge className="bg-secondary text-green-800">Active</Badge>
                   </div>
                   <Button className="w-full">
                     <Cloud className="h-4 w-4 mr-2" />
@@ -829,7 +831,7 @@ export default function DocumentManagement() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-600">Access Level</span>
-                    <Badge className="bg-yellow-100 text-yellow-800">Secure</Badge>
+                    <Badge className="bg-secondary text-yellow-800">Secure</Badge>
                   </div>
                   <Button variant="outline" className="w-full">
                     <Shield className="h-4 w-4 mr-2" />

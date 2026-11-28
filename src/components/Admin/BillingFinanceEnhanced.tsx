@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -272,12 +274,12 @@ export default function BillingFinanceEnhanced() {
   const getStatusBadge = (status: string) => {
     const statusConfig = {
       draft: { color: 'bg-gray-100 text-gray-800', icon: FileText },
-      pending: { color: 'bg-yellow-100 text-yellow-800', icon: Clock },
-      paid: { color: 'bg-green-100 text-green-800', icon: CheckCircle },
-      partial: { color: 'bg-blue-100 text-blue-800', icon: TrendingUp },
-      overdue: { color: 'bg-red-100 text-red-800', icon: AlertCircle },
+      pending: { color: 'bg-secondary text-yellow-800', icon: Clock },
+      paid: { color: 'bg-secondary text-green-800', icon: CheckCircle },
+      partial: { color: 'bg-secondary text-blue-800', icon: TrendingUp },
+      overdue: { color: 'bg-secondary text-red-800', icon: AlertCircle },
       cancelled: { color: 'bg-gray-100 text-gray-800', icon: XCircle },
-      refunded: { color: 'bg-purple-100 text-purple-800', icon: TrendingDown }
+      refunded: { color: 'bg-secondary text-purple-800', icon: TrendingDown }
     };
 
     const config = statusConfig[status as keyof typeof statusConfig] || statusConfig.draft;
@@ -473,7 +475,7 @@ export default function BillingFinanceEnhanced() {
 
       {/* Financial Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -488,7 +490,7 @@ export default function BillingFinanceEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -503,7 +505,7 @@ export default function BillingFinanceEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-red-50 to-red-100 border-red-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -518,7 +520,7 @@ export default function BillingFinanceEnhanced() {
           </CardContent>
         </Card>
         
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -696,7 +698,7 @@ export default function BillingFinanceEnhanced() {
                     <TableCell>{payment.paymentDate.toLocaleDateString()}</TableCell>
                     <TableCell>{payment.processedBy}</TableCell>
                     <TableCell>
-                      <Badge className={payment.status === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                      <Badge className={payment.status === 'success' ? 'bg-secondary text-green-800' : 'bg-secondary text-red-800'}>
                         {payment.status}
                       </Badge>
                     </TableCell>
@@ -757,9 +759,9 @@ export default function BillingFinanceEnhanced() {
                     </TableCell>
                     <TableCell>
                       <Badge className={
-                        claim.status === 'approved' ? 'bg-green-100 text-green-800' :
-                        claim.status === 'rejected' ? 'bg-red-100 text-red-800' :
-                        'bg-yellow-100 text-yellow-800'
+                        claim.status === 'approved' ? 'bg-secondary text-green-800' :
+                        claim.status === 'rejected' ? 'bg-secondary text-red-800' :
+                        'bg-secondary text-yellow-800'
                       }>
                         {claim.status}
                       </Badge>

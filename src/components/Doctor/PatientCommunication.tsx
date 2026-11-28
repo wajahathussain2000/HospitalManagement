@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -506,10 +508,10 @@ export default function PatientCommunication() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
-      case 'Follow-up Required': return 'bg-yellow-100 text-yellow-800';
-      case 'Online': return 'bg-green-100 text-green-800';
-      case 'Busy': return 'bg-yellow-100 text-yellow-800';
+      case 'Active': return 'bg-secondary text-green-800';
+      case 'Follow-up Required': return 'bg-secondary text-yellow-800';
+      case 'Online': return 'bg-secondary text-green-800';
+      case 'Busy': return 'bg-secondary text-yellow-800';
       case 'Offline': return 'bg-gray-100 text-gray-800';
       default: return 'bg-gray-100 text-gray-800';
     }
@@ -517,9 +519,9 @@ export default function PatientCommunication() {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-green-100 text-green-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'Low': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -621,7 +623,7 @@ export default function PatientCommunication() {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-4">
                           <Avatar className="h-12 w-12">
-                            <AvatarFallback className="bg-blue-100 text-blue-800">
+                            <AvatarFallback className="bg-secondary text-blue-800">
                               {patient.name.split(' ').map(n => n[0]).join('')}
                             </AvatarFallback>
                           </Avatar>
@@ -688,7 +690,7 @@ export default function PatientCommunication() {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-4">
                           <Avatar className="h-12 w-12">
-                            <AvatarFallback className="bg-green-100 text-green-800">
+                            <AvatarFallback className="bg-secondary text-green-800">
                               {staff.name.split(' ').map(n => n[0]).join('')}
                             </AvatarFallback>
                           </Avatar>
@@ -890,7 +892,7 @@ export default function PatientCommunication() {
             <DialogTitle className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                  <AvatarFallback className="bg-secondary text-blue-800">
                     {(selectedPatient?.name || selectedStaff?.name)?.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>
@@ -921,7 +923,7 @@ export default function PatientCommunication() {
                       <div key={msg.id} className={`flex ${msg.sender === 'doctor' ? 'justify-end' : 'justify-start'}`}>
                         <div className={`max-w-xs p-3 rounded-lg ${
                           msg.sender === 'doctor' 
-                            ? 'bg-blue-100 text-blue-900' 
+                            ? 'bg-secondary text-blue-900' 
                             : 'bg-gray-100 text-gray-900'
                         }`}>
                           <div className="text-sm font-medium">{msg.senderName}</div>
@@ -958,7 +960,7 @@ export default function PatientCommunication() {
             <DialogTitle className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                  <AvatarFallback className="bg-secondary text-blue-800">
                     {selectedPatient?.name.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>

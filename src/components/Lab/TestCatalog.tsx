@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -586,22 +588,22 @@ export default function TestCatalog() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Draft': return 'bg-blue-100 text-blue-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Draft': return 'bg-secondary text-blue-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'Hematology': return 'bg-red-100 text-red-800';
-      case 'Chemistry': return 'bg-blue-100 text-blue-800';
-      case 'Microbiology': return 'bg-green-100 text-green-800';
-      case 'Molecular': return 'bg-purple-100 text-purple-800';
-      case 'Pathology': return 'bg-orange-100 text-orange-800';
-      case 'Endocrinology': return 'bg-pink-100 text-pink-800';
+      case 'Hematology': return 'bg-secondary text-red-800';
+      case 'Chemistry': return 'bg-secondary text-blue-800';
+      case 'Microbiology': return 'bg-secondary text-green-800';
+      case 'Molecular': return 'bg-secondary text-purple-800';
+      case 'Pathology': return 'bg-secondary text-orange-800';
+      case 'Endocrinology': return 'bg-secondary text-pink-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };

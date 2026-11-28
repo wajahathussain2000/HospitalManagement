@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -373,23 +375,23 @@ export default function InventoryManagement() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'In Stock': return 'bg-green-100 text-green-800';
-      case 'Low Stock': return 'bg-yellow-100 text-yellow-800';
-      case 'Critical': return 'bg-red-100 text-red-800';
+      case 'In Stock': return 'bg-secondary text-green-800';
+      case 'Low Stock': return 'bg-secondary text-yellow-800';
+      case 'Critical': return 'bg-secondary text-red-800';
       case 'Out of Stock': return 'bg-gray-100 text-gray-800';
-      case 'Expired': return 'bg-red-100 text-red-800';
-      case 'Active': return 'bg-green-100 text-green-800';
-      case 'Expired': return 'bg-red-100 text-red-800';
+      case 'Expired': return 'bg-secondary text-red-800';
+      case 'Active': return 'bg-secondary text-green-800';
+      case 'Expired': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Critical': return 'bg-red-100 text-red-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-green-100 text-green-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Critical': return 'bg-secondary text-red-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'Low': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -588,7 +590,7 @@ export default function InventoryManagement() {
                               {medicine.status}
                             </Badge>
                             {medicine.controlledDrug && (
-                              <Badge className="bg-red-100 text-red-800">
+                              <Badge className="bg-secondary text-red-800">
                                 Controlled
                               </Badge>
                             )}
@@ -748,7 +750,7 @@ export default function InventoryManagement() {
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div
-                        className="bg-blue-600 h-2 rounded-full"
+                        className="bg-primary h-2 rounded-full"
                         style={{ width: `${(category.count / 50) * 100}%` }}
                       ></div>
                     </div>

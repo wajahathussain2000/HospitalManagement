@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -574,27 +576,27 @@ export default function ResultEntryValidation() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
-      case 'Validated': return 'bg-green-100 text-green-800';
-      case 'Critical': return 'bg-red-100 text-red-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
+      case 'Validated': return 'bg-secondary text-green-800';
+      case 'Critical': return 'bg-secondary text-red-800';
       case 'Rejected': return 'bg-gray-100 text-gray-800';
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Normal': return 'bg-green-100 text-green-800';
-      case 'Low': return 'bg-blue-100 text-blue-800';
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Normal': return 'bg-secondary text-green-800';
+      case 'Low': return 'bg-secondary text-blue-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Warning': return 'bg-yellow-100 text-yellow-800';
-      case 'Critical': return 'bg-red-100 text-red-800';
+      case 'Warning': return 'bg-secondary text-yellow-800';
+      case 'Critical': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'Critical': return 'bg-red-100 text-red-800';
-      case 'High': return 'bg-orange-100 text-orange-800';
-      case 'Normal': return 'bg-green-100 text-green-800';
-      case 'Low': return 'bg-blue-100 text-blue-800';
+      case 'Critical': return 'bg-secondary text-red-800';
+      case 'High': return 'bg-secondary text-orange-800';
+      case 'Normal': return 'bg-secondary text-green-800';
+      case 'Low': return 'bg-secondary text-blue-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -876,7 +878,7 @@ export default function ResultEntryValidation() {
               <ScrollArea className="h-96">
                 <div className="space-y-4">
                   {resultData.critical.map((result) => (
-                    <div key={result.id} className="border rounded-lg p-4 bg-red-50">
+                    <div key={result.id} className="border rounded-lg p-4 bg-secondary">
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex-1">
                           <div className="flex items-center space-x-2 mb-2">
@@ -903,7 +905,7 @@ export default function ResultEntryValidation() {
                           </div>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <Button size="sm" variant="outline" className="bg-red-100 text-red-800">
+                          <Button size="sm" variant="outline" className="bg-secondary text-red-800">
                             <Phone className="h-4 w-4 mr-1" />
                             Call
                           </Button>

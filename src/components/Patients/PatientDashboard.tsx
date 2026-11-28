@@ -1,3 +1,5 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -121,37 +123,37 @@ export function PatientDashboard({
 
   const getRiskColor = (riskLevel?: string) => {
     switch (riskLevel) {
-      case 'high': return 'bg-red-100 text-red-800 border-red-200';
-      case 'medium': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'low': return 'bg-green-100 text-green-800 border-green-200';
+      case 'high': return 'bg-secondary text-red-800 border-border';
+      case 'medium': return 'bg-secondary text-yellow-800 border-border';
+      case 'low': return 'bg-secondary text-green-800 border-border';
       default: return 'bg-gray-100 text-gray-800 border-gray-200';
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      case 'active': return 'bg-secondary text-emerald-800 border-border';
       case 'inactive': return 'bg-gray-100 text-gray-800 border-gray-200';
       default: return 'bg-gray-100 text-gray-800 border-gray-200';
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+    <div className="min-h-screen bg-card">
       <div className="space-y-8 p-6">
         {/* Enhanced Patient Header */}
-        <Card className="border-0 shadow-xl bg-gradient-to-r from-white to-blue-50/50">
+        <Card className="border-0 shadow-xl bg-card">
           <CardContent className="p-8">
             <div className="flex items-start justify-between">
               <div className="flex items-start space-x-6">
                 <div className="relative">
                   <Avatar className="h-24 w-24 border-4 border-white shadow-lg">
-                    <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-2xl font-bold">
+                    <AvatarFallback className="bg-card text-white text-2xl font-bold">
                       {patient.name.split(' ').map(n => n[0]).join('').toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                   <div className="absolute -bottom-2 -right-2 bg-white rounded-full p-2 shadow-lg">
-                    <div className={`h-4 w-4 rounded-full ${patient.status === 'active' ? 'bg-emerald-500' : 'bg-gray-400'}`}></div>
+                    <div className={`h-4 w-4 rounded-full ${patient.status === 'active' ? 'bg-primary' : 'bg-gray-400'}`}></div>
                   </div>
               </div>
                 
@@ -170,25 +172,25 @@ export function PatientDashboard({
                   
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                     <div className="bg-white/70 backdrop-blur-sm rounded-lg p-3 border border-white/50">
-                      <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">Patient ID</p>
+                      <p className="text-xs font-medium text-gray-600 ">Patient ID</p>
                       <p className="text-lg font-semibold text-gray-900">{patient.id}</p>
                     </div>
                     <div className="bg-white/70 backdrop-blur-sm rounded-lg p-3 border border-white/50">
-                      <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">Age</p>
+                      <p className="text-xs font-medium text-gray-600 ">Age</p>
                       <p className="text-lg font-semibold text-gray-900">{patient.age} years</p>
                     </div>
                     <div className="bg-white/70 backdrop-blur-sm rounded-lg p-3 border border-white/50">
-                      <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">DOB</p>
+                      <p className="text-xs font-medium text-gray-600 ">DOB</p>
                       <p className="text-lg font-semibold text-gray-900">{patient.dateOfBirth}</p>
                     </div>
                     <div className="bg-white/70 backdrop-blur-sm rounded-lg p-3 border border-white/50">
-                      <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">Total Visits</p>
+                      <p className="text-xs font-medium text-gray-600 ">Total Visits</p>
                       <p className="text-lg font-semibold text-gray-900">{patient.totalVisits || 0}</p>
                     </div>
                   </div>
 
                   {patient.outstandingBalance && patient.outstandingBalance > 0 && (
-                    <div className="bg-red-50 border border-red-200 rounded-lg p-3 flex items-center space-x-2">
+                    <div className="bg-secondary border border-border rounded-lg p-3 flex items-center space-x-2">
                       <AlertCircle className="h-5 w-5 text-red-600" />
                       <span className="text-sm font-medium text-red-800">
                         Outstanding Balance: ${patient.outstandingBalance.toFixed(2)}
@@ -202,14 +204,14 @@ export function PatientDashboard({
                 <Button 
                   variant="outline" 
                   onClick={onEdit}
-                  className="bg-white/80 backdrop-blur-sm border-blue-200 hover:bg-blue-50 text-blue-700"
+                  className="bg-white/80 backdrop-blur-sm border-border hover:bg-secondary text-blue-700"
                 >
                 <Edit className="h-4 w-4 mr-2" />
                 Edit Patient
               </Button>
                 <Button 
                   onClick={onScheduleAppointment}
-                  className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg"
+                  className="bg-card hover: hover: text-white shadow-lg"
                 >
                 <Calendar className="h-4 w-4 mr-2" />
                 Schedule Appointment
@@ -223,7 +225,7 @@ export function PatientDashboard({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Enhanced Contact Information */}
           <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg">
+            <CardHeader className="bg-card text-white rounded-t-lg">
               <CardTitle className="flex items-center text-lg">
                 <Users className="h-5 w-5 mr-2" />
                 Contact Information
@@ -231,8 +233,8 @@ export function PatientDashboard({
           </CardHeader>
             <CardContent className="p-6 space-y-4">
               <div className="space-y-4">
-                <div className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
-                  <div className="bg-blue-100 p-2 rounded-lg">
+                <div className="flex items-center space-x-3 p-3 bg-secondary rounded-lg">
+                  <div className="bg-secondary p-2 rounded-lg">
                     <Phone className="h-4 w-4 text-blue-600" />
                   </div>
                   <div>
@@ -241,8 +243,8 @@ export function PatientDashboard({
                   </div>
                 </div>
                 
-                <div className="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
-                  <div className="bg-green-100 p-2 rounded-lg">
+                <div className="flex items-center space-x-3 p-3 bg-secondary rounded-lg">
+                  <div className="bg-secondary p-2 rounded-lg">
                     <Mail className="h-4 w-4 text-green-600" />
             </div>
                   <div>
@@ -251,8 +253,8 @@ export function PatientDashboard({
             </div>
             </div>
             
-                <div className="flex items-start space-x-3 p-3 bg-purple-50 rounded-lg">
-                  <div className="bg-purple-100 p-2 rounded-lg">
+                <div className="flex items-start space-x-3 p-3 bg-secondary rounded-lg">
+                  <div className="bg-secondary p-2 rounded-lg">
                     <MapPin className="h-4 w-4 text-purple-600" />
                   </div>
                   <div>
@@ -267,7 +269,7 @@ export function PatientDashboard({
                   <AlertCircle className="h-4 w-4 mr-2 text-orange-500" />
                   Emergency Contact
                 </h4>
-                <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                <div className="bg-secondary p-4 rounded-lg border border-border">
                   <p className="font-medium text-gray-900">{patient.emergencyContact.name}</p>
                   <p className="text-sm text-gray-600">{patient.emergencyContact.phone}</p>
                   <p className="text-xs text-orange-600 font-medium">{patient.emergencyContact.relation}</p>
@@ -278,7 +280,7 @@ export function PatientDashboard({
 
           {/* Enhanced Insurance Information */}
           <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <CardHeader className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-t-lg">
+            <CardHeader className="bg-card text-white rounded-t-lg">
               <CardTitle className="flex items-center text-lg">
                 <Shield className="h-5 w-5 mr-2" />
                 Insurance & Billing
@@ -286,7 +288,7 @@ export function PatientDashboard({
           </CardHeader>
             <CardContent className="p-6 space-y-4">
               <div className="space-y-4">
-                <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-200">
+                <div className="bg-secondary p-4 rounded-lg border border-border">
                   <p className="text-sm font-medium text-gray-600 mb-1">Primary Insurance</p>
                   <p className="text-lg font-semibold text-gray-900">{patient.insurance}</p>
                   {patient.preferredProvider && (
@@ -295,7 +297,7 @@ export function PatientDashboard({
                 </div>
                 
                 {patient.nextAppointment && (
-                  <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                  <div className="bg-secondary p-4 rounded-lg border border-border">
                     <div className="flex items-center justify-between">
               <div>
                         <p className="text-sm font-medium text-blue-800">Next Appointment</p>
@@ -311,7 +313,7 @@ export function PatientDashboard({
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="w-full bg-white hover:bg-emerald-50 border-emerald-200 text-emerald-700"
+                  className="w-full bg-white hover:bg-secondary border-border text-emerald-700"
                   onClick={onVerifyCoverage}
                 >
                   <Shield className="h-4 w-4 mr-2" />
@@ -320,7 +322,7 @@ export function PatientDashboard({
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="w-full bg-white hover:bg-blue-50 border-blue-200 text-blue-700"
+                  className="w-full bg-white hover:bg-secondary border-border text-blue-700"
                   onClick={onDownloadCard}
                 >
                   <Download className="h-4 w-4 mr-2" />
@@ -332,7 +334,7 @@ export function PatientDashboard({
 
           {/* Enhanced Quick Actions */}
           <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <CardHeader className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-t-lg">
+            <CardHeader className="bg-card text-white rounded-t-lg">
               <CardTitle className="flex items-center text-lg">
                 <Zap className="h-5 w-5 mr-2" />
                 Quick Actions
@@ -342,7 +344,7 @@ export function PatientDashboard({
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="w-full justify-start bg-white hover:bg-purple-50 border-purple-200 text-purple-700"
+                className="w-full justify-start bg-white hover:bg-secondary border-border text-purple-700"
                 onClick={onViewMedicalHistory}
               >
                 <FileText className="h-4 w-4 mr-3" />
@@ -352,7 +354,7 @@ export function PatientDashboard({
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="w-full justify-start bg-white hover:bg-red-50 border-red-200 text-red-700"
+                className="w-full justify-start bg-white hover:bg-secondary border-border text-red-700"
                 onClick={onVitalSigns}
               >
                 <Heart className="h-4 w-4 mr-3" />
@@ -362,7 +364,7 @@ export function PatientDashboard({
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="w-full justify-start bg-white hover:bg-blue-50 border-blue-200 text-blue-700"
+                className="w-full justify-start bg-white hover:bg-secondary border-border text-blue-700"
                 onClick={onProgressNotes}
               >
                 <FileText className="h-4 w-4 mr-3" />
@@ -372,7 +374,7 @@ export function PatientDashboard({
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="w-full justify-start bg-white hover:bg-green-50 border-green-200 text-green-700"
+                className="w-full justify-start bg-white hover:bg-secondary border-border text-green-700"
                 onClick={onTreatmentPlan}
               >
                 <Calendar className="h-4 w-4 mr-3" />
@@ -382,7 +384,7 @@ export function PatientDashboard({
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="w-full justify-start bg-white hover:bg-orange-50 border-orange-200 text-orange-700"
+                className="w-full justify-start bg-white hover:bg-secondary border-border text-orange-700"
                 onClick={onSendMessage}
               >
                 <MessageSquare className="h-4 w-4 mr-3" />
@@ -398,28 +400,28 @@ export function PatientDashboard({
           <TabsList className="bg-white shadow-lg border border-gray-200 p-1 rounded-xl">
             <TabsTrigger 
               value="overview" 
-              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white rounded-lg px-6"
+              className="data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg px-6"
             >
               <Activity className="h-4 w-4 mr-2" />
               Overview
             </TabsTrigger>
             <TabsTrigger 
               value="appointments"
-              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white rounded-lg px-6"
+              className="data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg px-6"
             >
               <Calendar className="h-4 w-4 mr-2" />
               Appointments
             </TabsTrigger>
             <TabsTrigger 
               value="medical"
-              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white rounded-lg px-6"
+              className="data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg px-6"
             >
               <Stethoscope className="h-4 w-4 mr-2" />
               Medical Info
             </TabsTrigger>
             <TabsTrigger 
               value="documents"
-              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white rounded-lg px-6"
+              className="data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg px-6"
             >
               <FileText className="h-4 w-4 mr-2" />
               Documents
@@ -430,7 +432,7 @@ export function PatientDashboard({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Enhanced Upcoming Appointments */}
               <Card className="border-0 shadow-lg">
-                <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg">
+                <CardHeader className="bg-card text-white rounded-t-lg">
                   <CardTitle className="flex items-center text-lg">
                   <Calendar className="h-5 w-5 mr-2" />
                   Upcoming Appointments
@@ -440,9 +442,9 @@ export function PatientDashboard({
                 {upcomingAppointments.length > 0 ? (
                     <div className="space-y-4">
                     {upcomingAppointments.map((appointment, index) => (
-                        <div key={index} className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+                        <div key={index} className="flex items-center justify-between p-4 bg-card rounded-xl border border-border">
                           <div className="flex items-start space-x-3">
-                            <div className="bg-blue-100 p-2 rounded-lg">
+                            <div className="bg-secondary p-2 rounded-lg">
                               <Calendar className="h-4 w-4 text-blue-600" />
                             </div>
                         <div>
@@ -451,7 +453,7 @@ export function PatientDashboard({
                               <p className="text-xs text-blue-600">{appointment.provider}</p>
                             </div>
                         </div>
-                          <Badge className={`${appointment.status === 'confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-yellow-100 text-yellow-800'} border-0`}>
+                          <Badge className={`${appointment.status === 'confirmed' ? 'bg-secondary text-emerald-800' : 'bg-secondary text-yellow-800'} border-0`}>
                           {appointment.status}
                         </Badge>
                       </div>
@@ -471,7 +473,7 @@ export function PatientDashboard({
 
               {/* Enhanced Medical Alerts */}
               <Card className="border-0 shadow-lg">
-                <CardHeader className="bg-gradient-to-r from-red-600 to-pink-600 text-white rounded-t-lg">
+                <CardHeader className="bg-card text-white rounded-t-lg">
                   <CardTitle className="flex items-center text-lg">
                   <AlertCircle className={cn("h-5 w-5", isRTL ? "ml-2" : "mr-2")} />
                   {t('patient.medicalAlerts')}
@@ -480,7 +482,7 @@ export function PatientDashboard({
                 <CardContent className="p-6">
                   <div className="space-y-4">
                   {patient.medicalInfo.allergies.length > 0 && (
-                      <div className="p-4 bg-red-50 border border-red-200 rounded-xl">
+                      <div className="p-4 bg-secondary border border-border rounded-xl">
                         <div className="flex items-center space-x-2 mb-2">
                           <AlertCircle className="h-4 w-4 text-red-600" />
                           <p className="font-semibold text-red-800">{t('patient.allergies')}</p>
@@ -490,7 +492,7 @@ export function PatientDashboard({
                   )}
                   
                   {translatedPatient.medicalInfo.conditions.length > 0 && (
-                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
+                      <div className="p-4 bg-secondary border border-border rounded-xl">
                         <div className="flex items-center space-x-2 mb-2">
                           <Stethoscope className="h-4 w-4 text-yellow-600" />
                           <p className="font-semibold text-yellow-800">{t('patient.medicalConditions')}</p>
@@ -503,7 +505,7 @@ export function PatientDashboard({
                   )}
                   
                   {patient.medicalInfo.medications.length > 0 && (
-                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                      <div className="p-4 bg-secondary border border-border rounded-xl">
                         <div className="flex items-center space-x-2 mb-2">
                           <Heart className="h-4 w-4 text-blue-600" />
                           <p className="font-semibold text-blue-800">Current Medications</p>
@@ -517,7 +519,7 @@ export function PatientDashboard({
 
                     {patient.medicalInfo.allergies.length === 0 && patient.medicalInfo.conditions.length === 0 && patient.medicalInfo.medications.length === 0 && (
                       <div className="text-center py-8">
-                        <div className="bg-green-100 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                        <div className="bg-secondary rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
                           <Award className="h-8 w-8 text-green-600" />
                         </div>
                         <p className="text-gray-500 font-medium">No medical alerts</p>
@@ -532,7 +534,7 @@ export function PatientDashboard({
 
         <TabsContent value="appointments">
             <Card className="border-0 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg">
+              <CardHeader className="bg-card text-white rounded-t-lg">
                 <CardTitle className="flex items-center text-lg">
                   <Calendar className="h-5 w-5 mr-2" />
                   Appointment History
@@ -543,7 +545,7 @@ export function PatientDashboard({
                 {patient.appointments.map((appointment, index) => (
                     <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
                       <div className="flex items-start space-x-3">
-                        <div className="bg-blue-100 p-2 rounded-lg">
+                        <div className="bg-secondary p-2 rounded-lg">
                           <Calendar className="h-4 w-4 text-blue-600" />
                         </div>
                     <div>
@@ -552,7 +554,7 @@ export function PatientDashboard({
                       <p className="text-sm text-gray-500">with {appointment.provider}</p>
                     </div>
                       </div>
-                      <Badge className={`${appointment.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-yellow-100 text-yellow-800'} border-0`}>
+                      <Badge className={`${appointment.status === 'completed' ? 'bg-secondary text-emerald-800' : 'bg-secondary text-yellow-800'} border-0`}>
                       {appointment.status}
                     </Badge>
                   </div>
@@ -565,7 +567,7 @@ export function PatientDashboard({
         <TabsContent value="medical">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <Card className="border-0 shadow-lg">
-                <CardHeader className="bg-gradient-to-r from-red-600 to-pink-600 text-white rounded-t-lg">
+                <CardHeader className="bg-card text-white rounded-t-lg">
                   <CardTitle className="flex items-center text-lg">
                     <AlertCircle className="h-5 w-5 mr-2" />
                     Allergies
@@ -575,14 +577,14 @@ export function PatientDashboard({
                 {patient.medicalInfo.allergies.length > 0 ? (
                     <div className="space-y-3">
                     {patient.medicalInfo.allergies.map((allergy, index) => (
-                        <Badge key={index} variant="destructive" className="mr-2 mb-2 bg-red-100 text-red-800 border-red-200">
+                        <Badge key={index} variant="destructive" className="mr-2 mb-2 bg-secondary text-red-800 border-border">
                         {allergy}
                       </Badge>
                     ))}
                   </div>
                 ) : (
                     <div className="text-center py-8">
-                      <div className="bg-green-100 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                      <div className="bg-secondary rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
                         <Award className="h-8 w-8 text-green-600" />
                       </div>
                       <p className="text-gray-500 font-medium">No known allergies</p>
@@ -592,7 +594,7 @@ export function PatientDashboard({
             </Card>
 
               <Card className="border-0 shadow-lg">
-                <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg">
+                <CardHeader className="bg-card text-white rounded-t-lg">
                   <CardTitle className="flex items-center text-lg">
                     <Heart className="h-5 w-5 mr-2" />
                     Current Medications
@@ -602,7 +604,7 @@ export function PatientDashboard({
                 {patient.medicalInfo.medications.length > 0 ? (
                     <div className="space-y-3">
                     {patient.medicalInfo.medications.map((medication, index) => (
-                        <div key={index} className="text-sm p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div key={index} className="text-sm p-3 bg-secondary border border-border rounded-lg">
                         {medication}
                       </div>
                     ))}
@@ -619,7 +621,7 @@ export function PatientDashboard({
             </Card>
 
               <Card className="border-0 shadow-lg">
-                <CardHeader className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-t-lg">
+                <CardHeader className="bg-card text-white rounded-t-lg">
                   <CardTitle className="flex items-center text-lg">
                     <Stethoscope className="h-5 w-5 mr-2" />
                     Medical Conditions
@@ -629,14 +631,14 @@ export function PatientDashboard({
                 {patient.medicalInfo.conditions.length > 0 ? (
                     <div className="space-y-3">
                     {patient.medicalInfo.conditions.map((condition, index) => (
-                        <div key={index} className="text-sm p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                        <div key={index} className="text-sm p-3 bg-secondary border border-border rounded-lg">
                         {condition}
                       </div>
                     ))}
                   </div>
                 ) : (
                     <div className="text-center py-8">
-                      <div className="bg-green-100 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                      <div className="bg-secondary rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
                         <Award className="h-8 w-8 text-green-600" />
                       </div>
                       <p className="text-gray-500 font-medium">No known conditions</p>
@@ -649,7 +651,7 @@ export function PatientDashboard({
 
         <TabsContent value="documents">
             <Card className="border-0 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-t-lg">
+              <CardHeader className="bg-card text-white rounded-t-lg">
                 <CardTitle className="flex items-center justify-between text-lg">
                   <div className="flex items-center">
                     <FileText className="h-5 w-5 mr-2" />
@@ -670,7 +672,7 @@ export function PatientDashboard({
                 {recentDocuments.map((document, index) => (
                     <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
                       <div className="flex items-center space-x-4">
-                        <div className="bg-blue-100 p-3 rounded-lg">
+                        <div className="bg-secondary p-3 rounded-lg">
                           <FileText className="h-5 w-5 text-blue-600" />
                         </div>
                       <div>
@@ -682,7 +684,7 @@ export function PatientDashboard({
                         <Button 
                           variant="ghost" 
                           size="sm" 
-                          className="text-blue-600 hover:bg-blue-50"
+                          className="text-blue-600 hover:bg-secondary"
                           onClick={() => onViewDocument(document.name)}
                         >
                           <Eye className="h-4 w-4 mr-1" />

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -369,9 +371,9 @@ export default function DoctorProfile() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
-      case 'Expired': return 'bg-red-100 text-red-800';
-      case 'Pending': return 'bg-yellow-100 text-yellow-800';
+      case 'Active': return 'bg-secondary text-green-800';
+      case 'Expired': return 'bg-secondary text-red-800';
+      case 'Pending': return 'bg-secondary text-yellow-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -415,10 +417,10 @@ export default function DoctorProfile() {
                   <p className="text-sm text-gray-500">{doctorProfile.professionalInfo.department} Department</p>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Badge className="bg-blue-100 text-blue-800">
+                  <Badge className="bg-secondary text-blue-800">
                     {doctorProfile.professionalInfo.experience} years experience
                   </Badge>
-                  <Badge className="bg-green-100 text-green-800">
+                  <Badge className="bg-secondary text-green-800">
                     License: {doctorProfile.professionalInfo.licenseNumber}
                   </Badge>
                 </div>

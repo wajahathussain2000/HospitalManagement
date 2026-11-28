@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -129,7 +131,7 @@ export function VoiceTranscription({ onTranscription }: VoiceTranscriptionProps)
           </CardTitle>
           <div className="flex items-center space-x-2">
             {isRecording && (
-              <Badge variant="destructive" className="animate-pulse">
+              <Badge variant="destructive" className="">
                 Recording
               </Badge>
             )}
@@ -209,7 +211,7 @@ export function VoiceTranscription({ onTranscription }: VoiceTranscriptionProps)
         </div>
 
         {!isSpeechRecognitionSupported() && (
-          <div className="text-sm text-amber-600 bg-amber-50 p-3 rounded-lg">
+          <div className="text-sm text-amber-600 bg-secondary p-3 rounded-lg">
             Speech recognition is not supported in this browser. Please use Chrome, Edge, or Safari for voice transcription.
           </div>
         )}

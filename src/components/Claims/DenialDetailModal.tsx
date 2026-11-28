@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -89,11 +91,11 @@ export function DenialDetailModal({ claim, isOpen, onClose }: DenialDetailModalP
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <div className="bg-secondary border border-border rounded-lg p-4">
                     <h4 className="font-medium text-blue-900 mb-2">Success Probability</h4>
                     <div className="flex items-center space-x-2">
                       <div className="bg-blue-200 rounded-full h-2 flex-1">
-                        <div className="bg-blue-600 h-2 rounded-full" style={{ width: '78%' }}></div>
+                        <div className="bg-primary h-2 rounded-full" style={{ width: '78%' }}></div>
                       </div>
                       <span className="text-blue-900 font-medium">78%</span>
                     </div>

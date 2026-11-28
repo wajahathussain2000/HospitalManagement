@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useMemo } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -52,10 +54,10 @@ export function ClaimsStats({ claims }: ClaimsStatsProps) {
 
   const getStatColor = (color: string) => {
     switch (color) {
-      case 'green': return 'text-green-600 bg-green-50';
-      case 'yellow': return 'text-yellow-600 bg-yellow-50';
-      case 'red': return 'text-red-600 bg-red-50';
-      case 'blue': return 'text-blue-600 bg-blue-50';
+      case 'green': return 'text-green-600 bg-secondary';
+      case 'yellow': return 'text-yellow-600 bg-secondary';
+      case 'red': return 'text-red-600 bg-secondary';
+      case 'blue': return 'text-blue-600 bg-secondary';
       default: return 'text-gray-600 bg-gray-50';
     }
   };

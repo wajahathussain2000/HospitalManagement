@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -324,10 +326,10 @@ export default function ClinicalDecisionSupport() {
                         <TableCell>
                           <Badge className={
                             rec.evidenceLevel === 'A' 
-                              ? 'bg-green-500 text-white'
+                              ? 'bg-primary text-white'
                               : rec.evidenceLevel === 'B'
-                              ? 'bg-blue-500 text-white'
-                              : 'bg-yellow-500 text-black'
+                              ? 'bg-primary text-white'
+                              : 'bg-primary text-black'
                           }>
                             Level {rec.evidenceLevel}
                           </Badge>

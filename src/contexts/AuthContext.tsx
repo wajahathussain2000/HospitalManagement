@@ -1,3 +1,5 @@
+'use client';
+
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { LoginCredentials, RegisterCredentials } from '@/types/auth';
 import { User, UserRole } from '@/entities';
@@ -384,7 +386,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       
       // Validate input
       if (!email || !password) {
-        console.error('AuthContext - Missing credentials:', { email: !!email, password: !!password });
+        console.error('AuthContext - Missing credentials:', { email: email, password: password });
         setIsLoading(false);
         return false;
       }

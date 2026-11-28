@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
@@ -554,18 +556,18 @@ export default function AnalyticsAI() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Good': return 'bg-green-100 text-green-800';
-      case 'Warning': return 'bg-yellow-100 text-yellow-800';
-      case 'Critical': return 'bg-red-100 text-red-800';
-      case 'Active': return 'bg-green-100 text-green-800';
+      case 'Good': return 'bg-secondary text-green-800';
+      case 'Warning': return 'bg-secondary text-yellow-800';
+      case 'Critical': return 'bg-secondary text-red-800';
+      case 'Active': return 'bg-secondary text-green-800';
       case 'Inactive': return 'bg-gray-100 text-gray-800';
-      case 'Scheduled': return 'bg-blue-100 text-blue-800';
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-blue-100 text-blue-800';
-      case 'Improving': return 'bg-green-100 text-green-800';
-      case 'Declining': return 'bg-red-100 text-red-800';
-      case 'Stable': return 'bg-blue-100 text-blue-800';
+      case 'Scheduled': return 'bg-secondary text-blue-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'Low': return 'bg-secondary text-blue-800';
+      case 'Improving': return 'bg-secondary text-green-800';
+      case 'Declining': return 'bg-secondary text-red-800';
+      case 'Stable': return 'bg-secondary text-blue-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -792,7 +794,7 @@ export default function AnalyticsAI() {
                           <div className="flex items-center space-x-2 mb-2">
                             <h3 className="font-medium text-gray-900">{metric.name}</h3>
                             <Badge variant="outline">{metric.category}</Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {metric.change}
                             </Badge>
                           </div>
@@ -844,7 +846,7 @@ export default function AnalyticsAI() {
                           <div className="flex items-center space-x-2 mb-2">
                             <h3 className="font-medium text-gray-900">{prediction.name}</h3>
                             <Badge variant="outline">{prediction.type}</Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {prediction.confidence}% confidence
                             </Badge>
                           </div>
@@ -902,7 +904,7 @@ export default function AnalyticsAI() {
                             <Badge className={getStatusColor(report.status)}>
                               {report.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {report.frequency}
                             </Badge>
                           </div>
@@ -957,7 +959,7 @@ export default function AnalyticsAI() {
                             <Badge className={getStatusColor(dashboard.status)}>
                               {dashboard.status}
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {dashboard.widgets} widgets
                             </Badge>
                           </div>
@@ -1009,7 +1011,7 @@ export default function AnalyticsAI() {
                             <Badge className={getStatusColor(insight.impact)}>
                               {insight.impact} Impact
                             </Badge>
-                            <Badge className="bg-blue-100 text-blue-800">
+                            <Badge className="bg-secondary text-blue-800">
                               {insight.confidence}% confidence
                             </Badge>
                           </div>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -201,13 +203,13 @@ export default function InventoryManagement() {
   const getStatusBadge = (item: InventoryItem) => {
     switch (item.status) {
       case 'In Stock':
-        return <Badge className="bg-green-100 text-green-800">In Stock</Badge>;
+        return <Badge className="bg-secondary text-green-800">In Stock</Badge>;
       case 'Low Stock':
-        return <Badge className="bg-yellow-100 text-yellow-800">Low Stock</Badge>;
+        return <Badge className="bg-secondary text-yellow-800">Low Stock</Badge>;
       case 'Out of Stock':
-        return <Badge className="bg-red-100 text-red-800">Out of Stock</Badge>;
+        return <Badge className="bg-secondary text-red-800">Out of Stock</Badge>;
       case 'Expired':
-        return <Badge className="bg-orange-100 text-orange-800">Expired</Badge>;
+        return <Badge className="bg-secondary text-orange-800">Expired</Badge>;
       case 'Damaged':
         return <Badge className="bg-gray-100 text-gray-800">Damaged</Badge>;
       default:
@@ -526,7 +528,7 @@ export default function InventoryManagement() {
                 <TableRow key={item.id}>
                   <TableCell>
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                      <div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
                         <Package className="h-5 w-5 text-blue-600" />
                       </div>
                       <div>

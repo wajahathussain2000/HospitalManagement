@@ -1,3 +1,5 @@
+'use client';
+
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -42,9 +44,9 @@ const aiInsights = [
 export function AIInsights() {
   const getImpactColor = (impact: string) => {
     switch (impact) {
-      case 'High': return 'bg-red-100 text-red-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-green-100 text-green-800';
+      case 'High': return 'bg-secondary text-red-800';
+      case 'Medium': return 'bg-secondary text-yellow-800';
+      case 'Low': return 'bg-secondary text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -57,7 +59,7 @@ export function AIInsights() {
             <Bot className="h-5 w-5 text-blue-600" />
             <CardTitle className="text-lg font-semibold">AI Insights</CardTitle>
           </div>
-          <Badge className="bg-blue-100 text-blue-800">
+          <Badge className="bg-secondary text-blue-800">
             4 New
           </Badge>
         </div>
@@ -69,7 +71,7 @@ export function AIInsights() {
             return (
               <div key={index} className="border rounded-lg p-4 hover:bg-gray-50 transition-colors">
                 <div className="flex items-start space-x-3">
-                  <div className="bg-blue-50 p-2 rounded-lg">
+                  <div className="bg-secondary p-2 rounded-lg">
                     <IconComponent className="h-4 w-4 text-blue-600" />
                   </div>
                   <div className="flex-1 min-w-0">

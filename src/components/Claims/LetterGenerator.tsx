@@ -1,3 +1,5 @@
+'use client';
+
 
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -266,19 +268,19 @@ Attachments:
                 <CardContent>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-start space-x-2">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                       <span>Review all bracketed placeholders and replace with actual information</span>
                     </div>
                     <div className="flex items-start space-x-2">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                       <span>Customize the clinical justification section with specific patient details</span>
                     </div>
                     <div className="flex items-start space-x-2">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                       <span>Attach all referenced supporting documentation</span>
                     </div>
                     <div className="flex items-start space-x-2">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                       <span>Submit within the appeal deadline (typically 30-365 days depending on payer)</span>
                     </div>
                   </div>

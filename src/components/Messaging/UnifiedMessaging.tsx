@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -89,7 +91,7 @@ export default function UnifiedMessaging() {
               <div
                 key={conv.id}
                 className={`p-4 border-b cursor-pointer hover:bg-gray-50 ${
-                  selectedConversation?.id === conv.id ? 'bg-blue-50' : ''
+                  selectedConversation?.id === conv.id ? 'bg-secondary' : ''
                 }`}
                 onClick={() => setSelectedConversation(conv)}
               >
@@ -107,7 +109,7 @@ export default function UnifiedMessaging() {
                   </div>
                   <div className="flex flex-col items-end gap-1">
                     {conv.unreadCount > 0 && (
-                      <Badge className="bg-blue-500 text-white">{conv.unreadCount}</Badge>
+                      <Badge className="bg-primary text-white">{conv.unreadCount}</Badge>
                     )}
                     <span className="text-xs text-muted-foreground">
                       {conv.lastMessageAt ? format(conv.lastMessageAt, 'HH:mm') : ''}
@@ -147,7 +149,7 @@ export default function UnifiedMessaging() {
                       >
                         <div className={`max-w-[70%] rounded-lg p-3 ${
                           msg.senderId === 'U001' 
-                            ? 'bg-blue-500 text-white' 
+                            ? 'bg-primary text-white' 
                             : 'bg-gray-100 text-gray-900'
                         }`}>
                           <p className="text-sm">{msg.content}</p>

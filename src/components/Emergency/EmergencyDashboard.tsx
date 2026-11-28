@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -107,13 +109,13 @@ export default function EmergencyDashboard() {
       case TriageLevel.RESUSCITATION:
         return 'bg-red-500 text-white';
       case TriageLevel.EMERGENT:
-        return 'bg-orange-500 text-white';
+        return 'bg-primary text-white';
       case TriageLevel.URGENT:
-        return 'bg-yellow-500 text-black';
+        return 'bg-primary text-black';
       case TriageLevel.LESS_URGENT:
-        return 'bg-green-500 text-white';
+        return 'bg-primary text-white';
       case TriageLevel.NON_URGENT:
-        return 'bg-blue-500 text-white';
+        return 'bg-primary text-white';
       default:
         return 'bg-gray-500 text-white';
     }
@@ -139,11 +141,11 @@ export default function EmergencyDashboard() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'waiting':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-secondary text-yellow-800';
       case 'in_treatment':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-secondary text-blue-800';
       case 'admitted':
-        return 'bg-green-100 text-green-800';
+        return 'bg-secondary text-green-800';
       case 'discharged':
         return 'bg-gray-100 text-gray-800';
       default:
@@ -301,12 +303,12 @@ export default function EmergencyDashboard() {
                       (Date.now() - patient.arrivalTime.getTime()) / 60000
                     );
                     return (
-                      <TableRow key={patient.id} className={patient.triageLevel === TriageLevel.RESUSCITATION ? 'bg-red-50' : ''}>
+                      <TableRow key={patient.id} className={patient.triageLevel === TriageLevel.RESUSCITATION ? 'bg-secondary' : ''}>
                         <TableCell>
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-lg">{patient.priority}</span>
                             {patient.triageLevel === TriageLevel.RESUSCITATION && (
-                              <Bell className="h-4 w-4 text-red-500 animate-pulse" />
+                              <Bell className="h-4 w-4 text-red-500 " />
                             )}
                           </div>
                         </TableCell>
@@ -376,7 +378,7 @@ export default function EmergencyDashboard() {
       </Card>
 
       {/* Patient Detail Dialog */}
-      <Dialog open={!!selectedPatient && !isAdmitDialogOpen} onOpenChange={() => setSelectedPatient(null)}>
+      <Dialog open={selectedPatient && !isAdmitDialogOpen} onOpenChange={() => setSelectedPatient(null)}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           {selectedPatient && (
             <>

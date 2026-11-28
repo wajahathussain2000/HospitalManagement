@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -483,10 +485,10 @@ export default function TelemedicineConsultation() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'In Progress': return 'bg-blue-100 text-blue-800';
-      case 'Scheduled': return 'bg-yellow-100 text-yellow-800';
-      case 'Cancelled': return 'bg-red-100 text-red-800';
+      case 'Completed': return 'bg-secondary text-green-800';
+      case 'In Progress': return 'bg-secondary text-blue-800';
+      case 'Scheduled': return 'bg-secondary text-yellow-800';
+      case 'Cancelled': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -502,10 +504,10 @@ export default function TelemedicineConsultation() {
 
   const getQualityColor = (quality: string) => {
     switch (quality) {
-      case 'Excellent': return 'bg-green-100 text-green-800';
-      case 'Good': return 'bg-blue-100 text-blue-800';
-      case 'Fair': return 'bg-yellow-100 text-yellow-800';
-      case 'Poor': return 'bg-red-100 text-red-800';
+      case 'Excellent': return 'bg-secondary text-green-800';
+      case 'Good': return 'bg-secondary text-blue-800';
+      case 'Fair': return 'bg-secondary text-yellow-800';
+      case 'Poor': return 'bg-secondary text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -598,7 +600,7 @@ export default function TelemedicineConsultation() {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-4">
                           <Avatar className="h-12 w-12">
-                            <AvatarFallback className="bg-blue-100 text-blue-800">
+                            <AvatarFallback className="bg-secondary text-blue-800">
                               {session.patient.name.split(' ').map(n => n[0]).join('')}
                             </AvatarFallback>
                           </Avatar>
@@ -829,7 +831,7 @@ export default function TelemedicineConsultation() {
             <DialogTitle className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                  <AvatarFallback className="bg-secondary text-blue-800">
                     {selectedPatient?.patient.name.split(' ').map(n => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>
@@ -933,7 +935,7 @@ export default function TelemedicineConsultation() {
                             <div key={msg.id} className={`flex ${msg.sender === 'doctor' ? 'justify-end' : 'justify-start'}`}>
                               <div className={`max-w-xs p-3 rounded-lg ${
                                 msg.sender === 'doctor' 
-                                  ? 'bg-blue-100 text-blue-900' 
+                                  ? 'bg-secondary text-blue-900' 
                                   : 'bg-gray-100 text-gray-900'
                               }`}>
                                 <div className="text-sm font-medium">{msg.senderName}</div>

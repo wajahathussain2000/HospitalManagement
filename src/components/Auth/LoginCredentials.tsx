@@ -1,3 +1,5 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -204,14 +206,14 @@ export default function LoginCredentials() {
   };
 
   const getRoleColor = (role: string) => {
-    if (role.includes('Admin')) return 'bg-red-100 text-red-800';
-    if (role.includes('Doctor')) return 'bg-blue-100 text-blue-800';
-    if (role.includes('Lab')) return 'bg-green-100 text-green-800';
-    if (role.includes('Pharmacy')) return 'bg-purple-100 text-purple-800';
-    if (role.includes('Nurse')) return 'bg-pink-100 text-pink-800';
-    if (role.includes('Reception')) return 'bg-yellow-100 text-yellow-800';
-    if (role.includes('Radiology')) return 'bg-indigo-100 text-indigo-800';
-    if (role.includes('Accountant')) return 'bg-orange-100 text-orange-800';
+    if (role.includes('Admin')) return 'bg-secondary text-red-800';
+    if (role.includes('Doctor')) return 'bg-secondary text-blue-800';
+    if (role.includes('Lab')) return 'bg-secondary text-green-800';
+    if (role.includes('Pharmacy')) return 'bg-secondary text-purple-800';
+    if (role.includes('Nurse')) return 'bg-secondary text-pink-800';
+    if (role.includes('Reception')) return 'bg-secondary text-yellow-800';
+    if (role.includes('Radiology')) return 'bg-secondary text-indigo-800';
+    if (role.includes('Accountant')) return 'bg-secondary text-orange-800';
     if (role.includes('Patient')) return 'bg-gray-100 text-gray-800';
     return 'bg-gray-100 text-gray-800';
   };
@@ -565,7 +567,7 @@ export default function LoginCredentials() {
         ))}
       </div>
 
-      <Card className="bg-blue-50 border-blue-200">
+      <Card className="bg-secondary border-border">
         <CardContent className="p-6">
           <h3 className="text-lg font-semibold text-blue-900 mb-2">Quick Access</h3>
           <p className="text-blue-800 mb-4">
@@ -602,7 +604,7 @@ export default function LoginCredentials() {
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-4">
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <div className="bg-secondary border border-border rounded-lg p-4">
               <div className="flex items-start gap-2">
                 <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
                 <p className="text-sm text-yellow-800">
